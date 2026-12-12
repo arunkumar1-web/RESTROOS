@@ -19,22 +19,16 @@
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- TOP NAVIGATION BAR (Hidden in Direct Guest Table Mode ?table=N) -->
+  <!-- TOP NAVIGATION BAR (Clean Tabs Only) -->
   <header id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Brand + Active Restaurant Switcher -->
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm cursor-pointer" onclick="switchTab('sales')">
+        <!-- Brand Logo Only -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('sales')">
+          <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
             <span id="brand-initial">A</span>
           </div>
-          <div>
-            <div id="nav-rest-name" class="font-bold text-slate-900 leading-tight text-sm sm:text-base cursor-pointer" onclick="switchTab('sales')">Aarya Restaurant</div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
-              <span>Active:</span>
-              <select id="global-rest-select" onchange="selectActiveRestaurant(this.value)" class="bg-slate-100 text-slate-800 font-semibold rounded px-1.5 py-0.5 text-[11px] outline-none"></select>
-            </div>
-          </div>
+          <span id="nav-rest-name" class="font-bold text-slate-900 text-sm sm:text-base whitespace-nowrap">Aarya Restaurant</span>
         </div>
 
         <!-- Tabs -->
@@ -64,7 +58,6 @@
            target="_blank" rel="noopener"
            class="hidden xl:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
           <span>WhatsApp</span>
-          <span id="nav-wa-display" class="opacity-90">8298717243</span>
         </a>
       </div>
     </div>
@@ -432,17 +425,27 @@
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Restaurant Owner Workspace (Authenticated)</span>
             <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Aarya Restaurant — Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Apne restaurant ka menu, item price, stock status, aur table details yahan se manage karein.
+              Apne restaurant ki details, menu, item price, aur stock status yahan se dekhein aur manage karein.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="owner-session-badge" class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
-              Logged in as: aarya_owner
-            </span>
             <button onclick="logoutSession()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-3.5 py-2 rounded-xl text-xs cursor-pointer">
               Lock / Logout
             </button>
           </div>
+        </div>
+
+        <!-- Restaurant Profile & Credentials Card (Inside Owner Panel Only) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg">My Restaurant Details & Credentials</h3>
+              <p class="text-xs text-slate-500">Aapke restaurant ki profile, login credentials aur contact details yahan dikh rahi hain.</p>
+            </div>
+            <span id="owner-status-pill" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Active</span>
+          </div>
+
+          <div id="owner-rest-details-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm"></div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -854,9 +857,8 @@
         document.getElementById("auth-modal-title").textContent = "Platform Admin Login";
         document.getElementById("auth-modal-desc").textContent = "Platform Admin open karne ke liye Admin ID aur Password daalein.";
       } else {
-        const activeR = getActiveRestaurant();
         document.getElementById("auth-modal-title").textContent = "Restaurant Owner Login";
-        document.getElementById("auth-modal-desc").textContent = `Apne restaurant ka Owner Login ID aur Password daalein (Current selection: ${activeR.name}).`;
+        document.getElementById("auth-modal-desc").textContent = "Apne restaurant ka Owner Login ID aur Password daalein.";
       }
       document.getElementById("auth-username").value = "";
       document.getElementById("auth-password").value = "";
@@ -977,13 +979,11 @@
 
     function syncRestaurantSelectors() {
       const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
-      ["global-rest-select", "admin-edit-rest-select"].forEach(selId => {
-        const el = document.getElementById(selId);
-        if (el) {
-          el.innerHTML = optionsHtml;
-          el.value = activeRestId;
-        }
-      });
+      const el = document.getElementById("admin-edit-rest-select");
+      if (el) {
+        el.innerHTML = optionsHtml;
+        el.value = activeRestId;
+      }
     }
 
     function syncBranding() {
@@ -995,7 +995,6 @@
       document.getElementById("brand-initial").textContent = (r.name || "A").charAt(0).toUpperCase();
       document.getElementById("nav-rest-name").textContent = r.name;
       document.getElementById("nav-wa-link").href = waBase;
-      document.getElementById("nav-wa-display").textContent = phone;
 
       document.getElementById("hero-wa-link").href = `${waBase}?text=${encodeURIComponent("Namaste, mujhe QR Table Ordering System ka setup karwana hai.")}`;
       document.getElementById("hero-wa-phone").textContent = phoneDisp;
@@ -1013,11 +1012,7 @@
       document.getElementById("kds-wa-badge").textContent = `wa.me/${phone}`;
 
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
-      document.getElementById("owner-panel-sub").textContent = `Owner: ${r.owner || "—"} • ${r.city || ""} • Plan: ${r.plan || "—"}`;
-      document.getElementById("owner-session-badge").textContent =
-        sessionAuth.role === "admin"
-          ? "Admin View (All Restaurants)"
-          : `Owner ID: ${r.ownerAuth ? r.ownerAuth.userId : ""}`;
+      document.getElementById("owner-panel-sub").textContent = "Apne restaurant ki details, menu, item price, aur stock status yahan se dekhein aur manage karein.";
       document.getElementById("kpi-wa").textContent = phoneDisp;
 
       document.getElementById("footer-rest-name").textContent = r.name;
@@ -1557,6 +1552,37 @@
       document.getElementById("kpi-orders").textContent = r.orders.length;
       document.getElementById("kpi-sales").textContent = `₹${totalSales.toLocaleString("en-IN")}`;
       document.getElementById("kpi-tables").textContent = r.tables.length;
+
+      const statusPill = document.getElementById("owner-status-pill");
+      statusPill.textContent = r.status || "Active";
+      statusPill.className = (r.status || "Active") === "Active"
+        ? "text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full"
+        : "text-xs font-bold bg-rose-100 text-rose-800 px-3 py-1 rounded-full";
+
+      const auth = r.ownerAuth || { userId: "—", password: "—" };
+      document.getElementById("owner-rest-details-grid").innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] text-slate-500 font-semibold">Restaurant Name</div>
+          <div class="font-bold text-slate-900 mt-0.5">${r.name || "—"}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${r.tagline || ""}</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] text-slate-500 font-semibold">Owner & Location</div>
+          <div class="font-bold text-slate-900 mt-0.5">${r.owner || "—"}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${r.city || "—"} ${r.address ? "• " + r.address : ""}</div>
+        </div>
+        <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3 font-mono">
+          <div class="text-[11px] text-amber-800 font-sans font-semibold">Owner Login Credentials</div>
+          <div class="text-xs text-slate-900 mt-0.5">ID: <strong>${auth.userId}</strong></div>
+          <div class="text-xs text-amber-900 mt-0.5">Pass: <strong>${auth.password}</strong></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] text-slate-500 font-semibold">WhatsApp, UPI & Plan</div>
+          <div class="font-mono font-bold text-slate-900 text-xs mt-0.5">${formatPhoneDisplay(sanitizePhone(r.whatsapp))}</div>
+          <div class="font-mono text-xs text-slate-600 mt-0.5">${r.upi || "—"}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${r.plan || "—"}</div>
+        </div>
+      `;
 
       const tbody = document.getElementById("owner-menu-tbody");
       tbody.innerHTML = r.menu.map(item => `
