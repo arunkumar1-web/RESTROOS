@@ -11,6 +11,20 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .qr-scan-frame {
+      background-image:
+        linear-gradient(to right, #f59e0b 4px, transparent 4px),
+        linear-gradient(to bottom, #f59e0b 4px, transparent 4px),
+        linear-gradient(to left, #f59e0b 4px, transparent 4px),
+        linear-gradient(to bottom, #f59e0b 4px, transparent 4px),
+        linear-gradient(to right, #f59e0b 4px, transparent 4px),
+        linear-gradient(to top, #f59e0b 4px, transparent 4px),
+        linear-gradient(to left, #f59e0b 4px, transparent 4px),
+        linear-gradient(to top, #f59e0b 4px, transparent 4px);
+      background-size: 20px 20px;
+      background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+      background-repeat: no-repeat;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; }
@@ -64,7 +78,7 @@
 
   <!-- GUEST MODE BANNER (Only shown when opened via ?table=N) -->
   <div id="guest-only-bar" class="hidden bg-amber-950 text-amber-100 text-xs py-2 px-4 text-center no-print">
-    <span>Scanning Table QR Mode • Direct Restaurant WhatsApp Ordering Active</span>
+    <span>Scanning Table QR Mode • 1. Food Ordering & 2. Google Reviews Active</span>
     <button onclick="exitGuestMode()" class="ml-3 underline text-amber-300 hover:text-white font-medium">
       Switch to Sales / Menu View
     </button>
@@ -83,13 +97,13 @@
                 <span>RESTROOS • Restaurant Management Platform</span>
               </div>
               <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                Apne restaurant ko digital banayein — <span class="text-amber-400">table QR order seedha owner ke WhatsApp par.</span>
+                Apne restaurant ko digital banayein — <span class="text-amber-400">table QR se ordering aur Google reviews dono.</span>
               </h1>
               <p class="text-amber-300 font-bold text-base sm:text-xl">
                 Manage Smart. Serve Better. Grow Faster.
               </p>
               <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                RESTROOS ke saath har restaurant ka apna Owner Panel, apna WhatsApp ordering number, live digital menu, aur kitchen board hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
+                RESTROOS ke saath har restaurant ka apna Owner Panel, apna WhatsApp ordering number, live digital menu, aur Google Review boost flow hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
               </p>
               <div class="flex flex-wrap gap-3 pt-2">
                 <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
@@ -112,7 +126,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-amber-600">How RESTROOS Works</span>
                     <h3 class="font-bold text-lg">4 Simple Steps</h3>
                   </div>
-                  <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Owner-First</span>
+                  <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dual-Action QR</span>
                 </div>
                 <ol class="space-y-3 text-sm">
                   <li class="flex gap-3">
@@ -121,15 +135,15 @@
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
-                    <div><strong>Owner ID & WhatsApp Setup:</strong> Restaurant name, owner ID/pass aur owner ka WhatsApp number set hota hai.</div>
+                    <div><strong>Owner ID, WhatsApp & Review Link:</strong> Restaurant name, owner ID/pass, WhatsApp number aur Google Review link set hota hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
-                    <div><strong>Guest Scans Table QR:</strong> Guest menu se order karta hai aur ticket kitchen board par aata hai.</div>
+                    <div><strong>Action 1 — Smart Ordering:</strong> Guest table QR scan karke order banata hai jo seedha owner WhatsApp par jaata hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
-                    <div><strong>Order Goes to Owner WhatsApp:</strong> Order seedha usi restaurant ke owner ke WhatsApp par jaata hai.</div>
+                    <div><strong>Action 2 — Google Reviews:</strong> Guest ek tap mein 5-star experience chunte hue seedha restaurant ke Google Review page par jaata hai.</div>
                   </li>
                 </ol>
               </div>
@@ -176,13 +190,13 @@
             </span>
             <div>
               <div class="text-xs font-bold uppercase text-amber-600">Plan 2 • Complete Setup</div>
-              <h3 class="text-xl font-bold mt-1">Full QR Ordering + Kitchen + Owner WhatsApp</h3>
+              <h3 class="text-xl font-bold mt-1">QR Ordering + Google Reviews + Owner WhatsApp</h3>
               <div class="mt-4 flex items-baseline gap-1">
                 <span class="text-3xl font-extrabold">₹24,999</span>
                 <span class="text-xs text-slate-500">one-time setup + training</span>
               </div>
               <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                <li>✓ Everything in Plan 1 (up to 20 Table QRs)</li>
+                <li>✓ Dual-purpose Table QR: Ordering + Google Reviews</li>
                 <li>✓ Orders go directly to Restaurant Owner's WhatsApp</li>
                 <li>✓ Kitchen Display Screen (New / Cooking / Ready)</li>
                 <li>✓ Dedicated Owner Login & Restaurant Profile</li>
@@ -277,6 +291,12 @@
             </div>
 
             <div>
+              <label for="req-review-link" class="block font-bold text-slate-700 mb-1">Google Review Link (Optional)</label>
+              <input id="req-review-link" type="url" placeholder="https://g.page/r/..."
+                     class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono text-xs" />
+            </div>
+
+            <div>
               <label for="req-notes" class="block font-bold text-slate-700 mb-1">Address / Menu & Setup Notes</label>
               <textarea id="req-notes" rows="3" placeholder="Address, cuisine type, ya koi extra requirement likhein..."
                         class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500"></textarea>
@@ -316,28 +336,40 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: GUEST MOBILE MENU & OWNER WHATSAPP ORDER ==================== -->
+    <!-- ==================== TAB 2: GUEST MOBILE MENU (1. ORDERING + 2. GOOGLE REVIEWS) ==================== -->
     <section id="tab-guest" class="tab-section hidden">
       <div class="max-w-2xl mx-auto px-4 py-6 pb-32">
-        <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-2xl p-5 shadow-md">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-amber-900 text-white rounded-2xl p-5 shadow-lg border border-amber-500/30">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="inline-flex items-center gap-1.5 bg-black/20 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1.5">
+              <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1.5">
                 <span id="guest-table-badge">Table 1</span>
                 <span>•</span>
                 <span id="guest-zone-badge">Main Hall</span>
               </div>
               <h1 id="guest-rest-name" class="text-2xl font-extrabold tracking-tight">Restaurant</h1>
-              <p id="guest-rest-tagline" class="text-amber-100 text-xs sm:text-sm mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
+              <p id="guest-rest-tagline" class="text-amber-200/90 text-xs sm:text-sm mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
             </div>
             <div class="text-right no-print">
-              <label for="table-select" class="block text-[10px] uppercase tracking-wider text-amber-100 mb-1">Table</label>
+              <label for="table-select" class="block text-[10px] uppercase tracking-wider text-amber-200 mb-1">Table</label>
               <select id="table-select" onchange="changeGuestTable(this.value)" class="bg-white/95 text-slate-900 text-xs font-bold rounded-lg px-2.5 py-1.5 outline-none"></select>
             </div>
           </div>
+
+          <!-- 2 Core QR Actions Bar: 1. Order Food & 2. Google Review -->
+          <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/10">
+            <button type="button" onclick="scrollToMenuSection()"
+                    class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+              <span>1. Order Food</span>
+            </button>
+            <button type="button" onclick="scrollToGoogleReviewSection()"
+                    class="bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <span>2. ★ Google Review</span>
+            </button>
+          </div>
         </div>
 
-        <div class="mt-4 space-y-3">
+        <div id="guest-menu-controls" class="mt-4 space-y-3">
           <input id="menu-search" type="text" oninput="renderGuestMenu()" placeholder="Search biryani, kebabs, chai..."
                  class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
 
@@ -355,9 +387,13 @@
 
         <div id="guest-menu-list" class="mt-4 space-y-3"></div>
 
+        <!-- ACTION 1 CHECKOUT: ORDER TO OWNER WHATSAPP -->
         <div id="checkout-box" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="font-extrabold text-base">Your Order Summary</h2>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">QR Action #1 • Food Ordering</span>
+              <h2 class="font-extrabold text-base">Your Order Summary</h2>
+            </div>
             <span id="checkout-table-label" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Table 1</span>
           </div>
 
@@ -418,6 +454,41 @@
             Open Owner WhatsApp Again
           </a>
         </div>
+
+        <!-- ACTION 2: GOOGLE REVIEW BOOSTER CARD -->
+        <div id="google-review-box" class="mt-6 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl border border-amber-400/40 p-5 shadow-lg space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">QR Action #2 • Google Reviews</span>
+              <h2 class="text-lg font-extrabold">Enjoyed Your Meal? Rate Us on Google!</h2>
+            </div>
+            <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/30 font-bold px-2.5 py-1 rounded-full">★ 4.9 / 5</span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Aapka ek Google review <strong id="review-rest-name-inline" class="text-white">this restaurant</strong> ko naye guests tak pahunchane mein madad karta hai. Rating chunein aur seedha Google Review par jayein:
+          </p>
+
+          <div id="star-rating-row" class="flex items-center justify-center gap-2 py-1">
+            <button type="button" onclick="selectReviewStar(1)" class="star-btn text-2xl transition hover:scale-110 cursor-pointer" data-star="1">★</button>
+            <button type="button" onclick="selectReviewStar(2)" class="star-btn text-2xl transition hover:scale-110 cursor-pointer" data-star="2">★</button>
+            <button type="button" onclick="selectReviewStar(3)" class="star-btn text-2xl transition hover:scale-110 cursor-pointer" data-star="3">★</button>
+            <button type="button" onclick="selectReviewStar(4)" class="star-btn text-2xl transition hover:scale-110 cursor-pointer" data-star="4">★</button>
+            <button type="button" onclick="selectReviewStar(5)" class="star-btn text-2xl transition hover:scale-110 cursor-pointer" data-star="5">★</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a id="guest-google-review-btn" href="#" target="_blank" rel="noopener"
+               class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm text-center shadow transition">
+              Write Google Review Now ↗
+            </a>
+            <button type="button" onclick="copySuggestedReview()"
+                    class="bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15 font-bold py-3 px-3.5 rounded-xl text-xs whitespace-nowrap cursor-pointer">
+              Copy Sample Review
+            </button>
+          </div>
+          <p id="review-copy-msg" class="hidden text-[11px] text-emerald-300 font-semibold text-center">✓ Sample review copied! Google Review box mein paste karein.</p>
+        </div>
       </div>
 
       <div id="sticky-cart-bar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900 text-white px-4 py-3 shadow-2xl border-t border-slate-800">
@@ -446,9 +517,9 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-extrabold">Table QR Code Generator (Zero 404 Safe)</h2>
+              <h2 class="text-xl font-extrabold">Attractive Dual-Purpose Table QR Studio (Ordering + Google Reviews)</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Active restaurant (<strong id="qr-rest-name">Restaurant</strong>) ke liye table QR codes generate aur print karein.
+                Active restaurant (<strong id="qr-rest-name">Restaurant</strong>) ke liye premium table QR stand cards generate aur print karein. Ek hi scan se <strong>1. Ordering</strong> aur <strong>2. Google Review</strong> dono ka access milta hai.
               </p>
             </div>
             <div class="flex gap-2">
@@ -520,7 +591,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
             <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Aapke restaurant ki details, WhatsApp ordering number, menu, prices, aur stock yahan load hain.
+              Aapke restaurant ki details, WhatsApp ordering number, Google Review link, menu, prices, aur stock yahan load hain.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -535,7 +606,7 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h3 class="font-extrabold text-base sm:text-lg">My Restaurant Details & Credentials</h3>
-              <p class="text-xs text-slate-500">Login karte hi aapke restaurant ki profile aur owner WhatsApp details yahan dikhti hain.</p>
+              <p class="text-xs text-slate-500">Login karte hi aapke restaurant ki profile, owner WhatsApp aur Google Review link yahan dikhti hain.</p>
             </div>
             <span id="owner-status-pill" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Active</span>
           </div>
@@ -569,6 +640,10 @@
               <div>
                 <label class="block font-bold text-slate-700 mb-1">City & Address</label>
                 <input id="owner-edit-city" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block font-bold text-slate-700 mb-1">Google Review URL (QR Action #2)</label>
+                <input id="owner-edit-review-url" type="url" placeholder="https://search.google.com/local/writereview?placeid=..." class="w-full border border-amber-300 bg-amber-50/30 rounded-xl px-3 py-2 font-mono text-xs" />
               </div>
             </div>
             <div class="flex items-center justify-end gap-3">
@@ -649,9 +724,9 @@
         <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-amber-400">RESTROOS • Super / Platform Admin Control</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs & WhatsApp Routing</h2>
+            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs, WhatsApp & Google Reviews</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Yahan se aap naya restaurant create karte waqt sabhi details + owner ka WhatsApp number + login ID/password set kar sakte hain.
+              Yahan se aap naya restaurant create karte waqt sabhi details + owner ka WhatsApp number + login ID/password + Google Review link set kar sakte hain.
             </p>
           </div>
           <div class="flex items-center gap-3">
@@ -711,6 +786,10 @@
                 <option value="Plan 3 — Care Plan (₹2,499/mo)">Plan 3 — Care Plan (₹2,499/mo)</option>
               </select>
             </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">Google Review URL (QR Action #2)</label>
+              <input id="add-rest-review-url" type="url" placeholder="https://search.google.com/local/writereview?placeid=..." class="w-full border border-amber-300 bg-amber-50/30 rounded-xl px-3.5 py-2 font-mono text-xs" />
+            </div>
           </div>
           <div class="flex items-center justify-between pt-2">
             <span id="admin-create-msg" class="text-xs font-bold text-emerald-700 hidden">✓ New restaurant & owner account created!</span>
@@ -725,7 +804,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <h3 class="text-lg font-extrabold">Edit Existing Restaurant Details & Owner Credentials</h3>
-              <p class="text-xs text-slate-500">Kisi bhi restaurant ki detail, owner WhatsApp number, ya login ID/password yahan se update karein.</p>
+              <p class="text-xs text-slate-500">Kisi bhi restaurant ki detail, owner WhatsApp number, Google Review link, ya login ID/password yahan se update karein.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="admin-edit-rest-select" class="text-xs font-bold text-slate-700">Select Restaurant:</label>
@@ -784,6 +863,10 @@
                 <option value="Active">Active</option>
                 <option value="Paused">Paused</option>
               </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">Google Review URL (QR Action #2)</label>
+              <input id="edit-rest-review-url" type="url" placeholder="https://search.google.com/local/writereview?placeid=..." class="w-full border border-amber-300 bg-amber-50/30 rounded-xl px-3.5 py-2 font-mono text-xs" />
             </div>
           </div>
 
@@ -875,24 +958,47 @@
     </div>
   </footer>
 
-  <!-- MODAL FOR SINGLE TABLE QR STAND CARD -->
-  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center border-4 border-amber-400 shadow-2xl space-y-4">
-      <div>
-        <h3 id="modal-rest-name" class="text-2xl font-extrabold text-slate-900">Restaurant</h3>
-        <p id="modal-rest-tagline" class="text-xs text-slate-500 mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
+  <!-- ATTRACTIVE DUAL-ACTION QR STAND CARD MODAL (1. ORDERING + 2. GOOGLE REVIEWS) -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-amber-950 text-white rounded-3xl max-w-sm w-full p-6 text-center border-2 border-amber-400 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+        <span>RESTROOS SMART STAND</span>
       </div>
-      <div id="modal-qr-box" class="flex justify-center py-2"></div>
+
       <div>
-        <div id="modal-table-title" class="text-3xl font-extrabold text-slate-900">Table 1</div>
-        <p id="modal-table-sub" class="text-xs text-slate-500 mt-1">Main Hall • 4 Seats</p>
-        <p class="text-xs text-slate-600 mt-2">Apne phone camera se QR scan karein, dishes select karein aur seedha restaurant WhatsApp par order bhejein.</p>
+        <h3 id="modal-rest-name" class="text-2xl font-extrabold tracking-tight text-white">Restaurant</h3>
+        <p id="modal-rest-tagline" class="text-xs text-amber-200/85 mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
       </div>
-      <div class="flex gap-2 pt-2 no-print">
-        <button onclick="window.print()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs">
+
+      <!-- Centerpiece Scannable QR -->
+      <div class="mx-auto w-fit p-4 rounded-2xl bg-white shadow-xl ring-4 ring-amber-400/30 qr-scan-frame">
+        <div id="modal-qr-box" class="flex justify-center"></div>
+      </div>
+
+      <div>
+        <span id="modal-table-title" class="inline-block bg-amber-500 text-slate-950 text-xl font-extrabold px-4 py-1 rounded-full shadow">
+          Table 1
+        </span>
+        <p id="modal-table-sub" class="text-xs text-slate-300 mt-1.5 font-medium">Main Hall • 4 Seats</p>
+      </div>
+
+      <!-- 2 Key Purposes Highlighted on Stand -->
+      <div class="grid grid-cols-2 gap-2 text-left text-[11px]">
+        <div class="bg-white/10 border border-white/10 rounded-xl p-2.5">
+          <div class="font-extrabold text-amber-400">1. Order Food</div>
+          <div class="text-slate-300 mt-0.5">Scan & order to Owner WhatsApp</div>
+        </div>
+        <div class="bg-white/10 border border-white/10 rounded-xl p-2.5">
+          <div class="font-extrabold text-emerald-400">2. Google Review ★</div>
+          <div class="text-slate-300 mt-0.5">Tap to rate & review on Google</div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1 no-print">
+        <button onclick="window.print()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
           Print Stand Card
         </button>
-        <button onclick="closeQrModal()" class="flex-1 bg-slate-900 text-white font-semibold py-2.5 rounded-xl text-xs">
+        <button onclick="closeQrModal()" class="flex-1 bg-white/15 hover:bg-white/25 text-white font-semibold py-2.5 rounded-xl text-xs cursor-pointer">
           Close
         </button>
       </div>
@@ -980,6 +1086,7 @@
         upi: "aaryarestaurant@upi",
         city: "Hyderabad, Telangana",
         address: "Main Dining & Family Hall",
+        googleReviewUrl: "",
         plan: "Plan 2 — Complete Setup (₹24,999)",
         status: "Active",
         menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
@@ -998,6 +1105,7 @@
         ...r,
         tagline: r.tagline || PLATFORM_INFO.tagline,
         whatsapp: sanitizePhone(r.whatsapp),
+        googleReviewUrl: r.googleReviewUrl || "",
         menu: Array.isArray(r.menu) && r.menu.length > 0 ? r.menu : JSON.parse(JSON.stringify(DEFAULT_MENU)),
         tables: Array.isArray(r.tables) && r.tables.length > 0 ? r.tables : JSON.parse(JSON.stringify(DEFAULT_TABLES)),
         orders: Array.isArray(r.orders) ? r.orders : [],
@@ -1009,6 +1117,7 @@
     }
 
     let rawRestaurants = JSON.parse(
+      localStorage.getItem("restroos_restaurants_v6") ||
       localStorage.getItem("restroos_restaurants_v5") ||
       localStorage.getItem("restroos_restaurants_v4") ||
       localStorage.getItem("aarya_restaurants_v3")
@@ -1016,6 +1125,7 @@
 
     let restaurants = rawRestaurants.map(normalizeRestaurantRecord);
     let activeRestId =
+      localStorage.getItem("restroos_active_rest_v6") ||
       localStorage.getItem("restroos_active_rest_v5") ||
       localStorage.getItem("restroos_active_rest_v4") ||
       localStorage.getItem("aarya_active_rest_v3") ||
@@ -1027,6 +1137,7 @@
     let dietFilter = "ALL";
     let isDirectGuestMode = false;
     let pendingProtectedTab = null;
+    let selectedReviewStar = 5;
 
     let sessionAuth = JSON.parse(sessionStorage.getItem("restroos_session_auth_v3") || "null") || {
       role: null,
@@ -1045,6 +1156,44 @@
 
     function hasAdminAccess() {
       return sessionAuth.role === "admin";
+    }
+
+    function getGoogleReviewLink(r) {
+      const custom = (r.googleReviewUrl || "").trim();
+      if (custom) return custom;
+      const q = encodeURIComponent(`${r.name || ""} ${r.city || ""} google review`.trim());
+      return `https://www.google.com/search?q=${q}`;
+    }
+
+    function selectReviewStar(star) {
+      selectedReviewStar = star;
+      document.querySelectorAll(".star-btn").forEach(btn => {
+        const val = parseInt(btn.dataset.star, 10);
+        if (val <= star) {
+          btn.classList.add("text-amber-400");
+          btn.classList.remove("text-slate-600");
+        } else {
+          btn.classList.remove("text-amber-400");
+          btn.classList.add("text-slate-600");
+        }
+      });
+    }
+
+    function copySuggestedReview() {
+      const r = getActiveRestaurant();
+      const sample = `Amazing food and quick service at ${r.name}! Loved dining at Table ${currentTable}. Definitely coming back!`;
+      navigator.clipboard?.writeText(sample);
+      const msg = document.getElementById("review-copy-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
+    function scrollToMenuSection() {
+      document.getElementById("guest-menu-controls")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToGoogleReviewSection() {
+      document.getElementById("google-review-box")?.scrollIntoView({ behavior: "smooth" });
     }
 
     function openAuthModal(targetRole) {
@@ -1133,8 +1282,8 @@
     }
 
     function saveState() {
-      localStorage.setItem("restroos_restaurants_v5", JSON.stringify(restaurants));
-      localStorage.setItem("restroos_active_rest_v5", activeRestId);
+      localStorage.setItem("restroos_restaurants_v6", JSON.stringify(restaurants));
+      localStorage.setItem("restroos_active_rest_v6", activeRestId);
     }
 
     function formatPhoneDisplay(digits) {
@@ -1168,6 +1317,7 @@
       const tablesCount = document.getElementById("req-tables").value.trim() || "Not specified";
       const plan = document.getElementById("req-plan").value;
       const upi = document.getElementById("req-upi").value.trim() || "Not provided";
+      const reviewUrl = document.getElementById("req-review-link").value.trim() || "Not provided";
       const notes = document.getElementById("req-notes").value.trim() || "None";
 
       const bodyLines = [
@@ -1183,6 +1333,7 @@
         `Approximate Tables: ${tablesCount}`,
         `Selected Plan: ${plan}`,
         `UPI ID: ${upi}`,
+        `Google Review Link: ${reviewUrl}`,
         `Notes / Address: ${notes}`
       ];
 
@@ -1236,10 +1387,13 @@
       const ownerPhone = sanitizePhone(r.whatsapp);
       const ownerPhoneDisp = formatPhoneDisplay(ownerPhone);
       const waBase = ownerPhone ? `https://wa.me/${ownerPhone}` : "#";
+      const reviewUrl = getGoogleReviewLink(r);
 
       document.getElementById("guest-rest-name").textContent = r.name;
       document.getElementById("guest-rest-tagline").textContent = r.tagline || PLATFORM_INFO.tagline;
       document.getElementById("guest-wa-btn-phone").textContent = ownerPhoneDisp;
+      document.getElementById("review-rest-name-inline").textContent = r.name;
+      document.getElementById("guest-google-review-btn").href = reviewUrl;
 
       document.getElementById("qr-rest-name").textContent = r.name;
       document.getElementById("upi-id-input").value = r.upi || "";
@@ -1249,7 +1403,7 @@
       document.getElementById("kds-wa-badge").textContent = ownerPhone ? `wa.me/${ownerPhone}` : "WhatsApp Not Set";
 
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
-      document.getElementById("owner-panel-sub").textContent = `Orders go to Owner WhatsApp: ${ownerPhoneDisp} • Menu, prices & details managed here.`;
+      document.getElementById("owner-panel-sub").textContent = `Orders go to Owner WhatsApp: ${ownerPhoneDisp} • Menu, prices, review link & details managed here.`;
       document.getElementById("kpi-wa").textContent = ownerPhoneDisp;
 
       document.getElementById("modal-rest-name").textContent = r.name;
@@ -1265,6 +1419,8 @@
       if (window.location.protocol === "file:") {
         document.getElementById("url-warning").classList.remove("hidden");
       }
+
+      selectReviewStar(selectedReviewStar);
 
       if (!isNaN(tableParam) && tableParam > 0) {
         currentTable = tableParam;
@@ -1607,23 +1763,26 @@
       grid.innerHTML = r.tables.map(t => {
         const tableUrl = `${cleanBase}?table=${t.number}`;
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col items-center text-center space-y-3">
+          <div class="bg-gradient-to-b from-slate-900 to-slate-800 text-white rounded-2xl border border-amber-400/40 p-4 shadow-md flex flex-col items-center text-center space-y-3">
             <div class="w-full flex items-center justify-between text-xs">
-              <span class="font-extrabold text-slate-900">Table ${t.number}</span>
-              <span class="text-slate-500">${t.zone} • ${t.seats} seats</span>
+              <span class="bg-amber-500 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">Table ${t.number}</span>
+              <span class="text-slate-300 text-[11px]">${t.zone} • ${t.seats} seats</span>
             </div>
-            <div id="qr-container-${t.number}" class="p-2 bg-white border border-slate-100 rounded-xl"></div>
-            <div class="w-full text-[10px] font-mono text-slate-500 truncate bg-slate-50 px-2 py-1 rounded">
-              ?table=${t.number}
+            <div class="p-2.5 bg-white rounded-2xl shadow-inner qr-scan-frame">
+              <div id="qr-container-${t.number}" class="flex justify-center"></div>
             </div>
-            <div class="w-full grid grid-cols-2 gap-2 pt-1 no-print">
+            <div class="w-full grid grid-cols-2 gap-1.5 text-[10px] font-bold">
+              <span class="bg-amber-500/15 text-amber-300 border border-amber-400/25 py-1 rounded-lg">1. Ordering</span>
+              <span class="bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 py-1 rounded-lg">2. Google Review</span>
+            </div>
+            <div class="w-full grid grid-cols-2 gap-2 pt-0.5 no-print">
               <button onclick="openQrModal(${t.number}, '${tableUrl.replace(/'/g, "\\'")}')"
-                class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2 rounded-xl">
+                class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold py-2 rounded-xl cursor-pointer">
                 Stand Card
               </button>
               <button onclick="openGuestTable(${t.number})"
-                class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-2 rounded-xl">
-                Open Menu
+                class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold py-2 rounded-xl cursor-pointer">
+                Open Hub
               </button>
             </div>
           </div>
@@ -1636,8 +1795,8 @@
           el.innerHTML = "";
           new QRCode(el, {
             text: `${cleanBase}?table=${t.number}`,
-            width: 120,
-            height: 120,
+            width: 118,
+            height: 118,
             colorDark: "#0f172a",
             colorLight: "#ffffff"
           });
@@ -1652,7 +1811,7 @@
       document.getElementById("modal-table-sub").textContent = `${t.zone} • ${t.seats} Seats`;
       const box = document.getElementById("modal-qr-box");
       box.innerHTML = "";
-      new QRCode(box, { text: url, width: 190, height: 190, colorDark: "#0f172a", colorLight: "#ffffff" });
+      new QRCode(box, { text: url, width: 184, height: 184, colorDark: "#0f172a", colorLight: "#ffffff" });
       document.getElementById("qr-modal").classList.remove("hidden");
     }
 
@@ -1807,6 +1966,7 @@
       r.whatsapp = nextWa;
       r.upi = document.getElementById("owner-edit-upi").value.trim();
       r.city = document.getElementById("owner-edit-city").value.trim();
+      r.googleReviewUrl = document.getElementById("owner-edit-review-url").value.trim();
 
       saveState();
       syncAllUI();
@@ -1848,9 +2008,9 @@
           <div class="text-xs text-amber-900 mt-0.5">Pass: <strong>${auth.password}</strong></div>
         </div>
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3">
-          <div class="text-[11px] text-emerald-800 font-semibold">Owner WhatsApp, UPI & Plan</div>
+          <div class="text-[11px] text-emerald-800 font-semibold">Owner WhatsApp & Google Review</div>
           <div class="font-mono font-bold text-emerald-950 text-xs mt-0.5">${formatPhoneDisplay(r.whatsapp)}</div>
-          <div class="font-mono text-xs text-slate-600 mt-0.5">${r.upi || "—"}</div>
+          <div class="font-mono text-[11px] text-slate-600 truncate mt-0.5">${r.googleReviewUrl ? r.googleReviewUrl : "Auto Google Search Review"}</div>
           <div class="text-[11px] text-slate-500 mt-0.5">${r.plan || "—"}</div>
         </div>
       `;
@@ -1861,6 +2021,7 @@
       document.getElementById("owner-edit-whatsapp").value = r.whatsapp || "";
       document.getElementById("owner-edit-upi").value = r.upi || "";
       document.getElementById("owner-edit-city").value = r.city || "";
+      document.getElementById("owner-edit-review-url").value = r.googleReviewUrl || "";
 
       const tbody = document.getElementById("owner-menu-tbody");
       tbody.innerHTML = r.menu.map(item => `
@@ -1896,6 +2057,7 @@
       document.getElementById("edit-rest-address").value = r.address || "";
       document.getElementById("edit-rest-plan").value = r.plan || "Plan 2 — Complete Setup (₹24,999)";
       document.getElementById("edit-rest-status").value = r.status || "Active";
+      document.getElementById("edit-rest-review-url").value = r.googleReviewUrl || "";
     }
 
     function saveEditedRestaurantDetails() {
@@ -1938,6 +2100,7 @@
       r.address = document.getElementById("edit-rest-address").value.trim();
       r.plan = document.getElementById("edit-rest-plan").value;
       r.status = document.getElementById("edit-rest-status").value;
+      r.googleReviewUrl = document.getElementById("edit-rest-review-url").value.trim();
 
       activeRestId = r.id;
       saveState();
@@ -1959,6 +2122,7 @@
       const city = document.getElementById("add-rest-city").value.trim();
       const address = document.getElementById("add-rest-address").value.trim();
       const plan = document.getElementById("add-rest-plan").value;
+      const googleReviewUrl = document.getElementById("add-rest-review-url").value.trim();
 
       if (!name || !owner || !whatsapp || !rawOwnerId || !rawOwnerPass) {
         alert("Restaurant Name, Owner Name, Owner WhatsApp Number, Owner Login ID aur Password — sabhi zaroori fields fill karein.");
@@ -1983,6 +2147,7 @@
         upi: upi || `${slug}@upi`,
         city: city || "India",
         address: address || "",
+        googleReviewUrl,
         plan,
         status: "Active",
         menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
@@ -1998,6 +2163,7 @@
       document.getElementById("add-rest-upi").value = "";
       document.getElementById("add-rest-city").value = "";
       document.getElementById("add-rest-address").value = "";
+      document.getElementById("add-rest-review-url").value = "";
 
       activeRestId = id;
       saveState();
@@ -2045,7 +2211,9 @@
     }
 
     function resetAllDemoData() {
+      localStorage.removeItem("restroos_restaurants_v6");
       localStorage.removeItem("restroos_restaurants_v5");
+      localStorage.removeItem("restroos_active_rest_v6");
       localStorage.removeItem("restroos_active_rest_v5");
       localStorage.removeItem("restroos_restaurants_v4");
       localStorage.removeItem("restroos_active_rest_v4");
