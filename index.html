@@ -591,7 +591,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
             <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Aapke restaurant ki details, WhatsApp ordering number, Google Review link, menu, prices, aur stock yahan load hain.
+              Aapke restaurant ki details, WhatsApp ordering number, Google Review link, menu, food photos, prices, aur stock yahan load hain.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -674,8 +674,15 @@
           </div>
         </div>
 
+        <!-- ADD NEW MENU ITEM WITH FOOD IMAGE UPLOAD -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h3 class="font-extrabold text-lg">Add New Menu Item</h3>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-lg">Add New Menu Item & Dish Photo</h3>
+              <p class="text-xs text-slate-500">Apni dish ka naam, price aur photo upload karein — guest menu mein dish ke saath turant dikhegi.</p>
+            </div>
+          </div>
+
           <div class="grid sm:grid-cols-6 gap-3">
             <input id="new-dish-name" type="text" placeholder="Dish name (e.g. Paneer Butter Masala)" class="sm:col-span-2 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
             <select id="new-dish-cat" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
@@ -689,21 +696,44 @@
               <option value="false">🔴 Non-Veg</option>
             </select>
             <input id="new-dish-price" type="number" placeholder="Price ₹" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
-            <button onclick="addNewDish()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+            <button onclick="addNewDish()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
               + Add Dish
             </button>
           </div>
+
+          <div class="grid sm:grid-cols-12 gap-3 items-center pt-1">
+            <div class="sm:col-span-8">
+              <input id="new-dish-desc" type="text" placeholder="Short description (optional, e.g. Rich creamy gravy with soft paneer cubes)"
+                     class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-4 flex items-center gap-3">
+              <label class="flex-1 flex items-center justify-between gap-2 border border-dashed border-amber-400 bg-amber-50/40 hover:bg-amber-50 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <span id="new-dish-img-label">📷 Upload Food Photo</span>
+                <input id="new-dish-image" type="file" accept="image/*" onchange="handleNewDishImageChange(event)" class="hidden" />
+              </label>
+              <div id="new-dish-img-preview-wrap" class="hidden relative shrink-0">
+                <img id="new-dish-img-preview" src="" alt="Preview" class="w-11 h-11 rounded-xl object-cover border border-slate-200" />
+                <button type="button" onclick="clearNewDishImage()" title="Remove image"
+                        class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center cursor-pointer">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
+        <!-- MANAGE MENU, PHOTOS, PRICES & STOCK -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="font-extrabold text-lg">Manage Menu, Prices & Stock</h3>
+            <h3 class="font-extrabold text-lg">Manage Menu, Photos, Prices & Stock</h3>
             <button onclick="resetAllDemoData()" class="text-xs text-rose-600 hover:underline font-semibold">Reset Default Demo Data</button>
           </div>
+          <input id="row-dish-photo-input" type="file" accept="image/*" onchange="handleRowDishImageUpload(event)" class="hidden" />
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="border-b border-slate-200 text-slate-500">
                 <tr>
+                  <th class="py-2.5 pr-4">Photo</th>
                   <th class="py-2.5 pr-4">Dish</th>
                   <th class="py-2.5 pr-4">Category</th>
                   <th class="py-2.5 pr-4">Price (₹)</th>
@@ -1013,22 +1043,22 @@
     };
 
     const DEFAULT_MENU = [
-      { id: 1, name: "Chicken 65", category: "Starters & Kebabs", veg: false, price: 259, desc: "Crisp-fried chicken tossed with curry leaves, green chilli and spices.", inStock: true },
-      { id: 2, name: "Mutton Seekh Kebab", category: "Starters & Kebabs", veg: false, price: 349, desc: "Minced mutton skewered and grilled over charcoal.", inStock: true },
-      { id: 3, name: "Paneer Tikka", category: "Starters & Kebabs", veg: true, price: 279, desc: "Soft paneer cubes marinated in spiced yoghurt and chargrilled.", inStock: true },
-      { id: 4, name: "Crispy Corn", category: "Starters & Kebabs", veg: true, price: 199, desc: "Golden corn kernels tossed with pepper, spring onion and chaat masala.", inStock: true },
-      { id: 5, name: "Hyderabadi Chicken Dum Biryani", category: "Biryanis & Rice", veg: false, price: 299, desc: "Slow-cooked on dum with basmati, saffron and whole spices. Served with raita.", inStock: true },
-      { id: 6, name: "Mutton Dum Biryani", category: "Biryanis & Rice", veg: false, price: 399, desc: "Tender mutton layered with fragrant rice and sealed on dum.", inStock: true },
-      { id: 7, name: "Veg Zafrani Pulao", category: "Biryanis & Rice", veg: true, price: 249, desc: "Saffron-scented basmati with garden vegetables and fried onions.", inStock: true },
-      { id: 8, name: "Curd Rice", category: "Biryanis & Rice", veg: true, price: 129, desc: "Cool creamy rice tempered with mustard seeds and curry leaves.", inStock: true },
-      { id: 9, name: "Mirchi ka Salan", category: "Curries & Breads", veg: true, price: 179, desc: "Green chillies in a rich peanut, sesame and tamarind gravy.", inStock: true },
-      { id: 10, name: "Butter Chicken", category: "Curries & Breads", veg: false, price: 329, desc: "Tandoori chicken in a smooth tomato-butter gravy.", inStock: true },
-      { id: 11, name: "Butter Naan", category: "Curries & Breads", veg: true, price: 49, desc: "Soft tandoor-baked naan brushed with butter.", inStock: true },
-      { id: 12, name: "Dal Tadka", category: "Curries & Breads", veg: true, price: 189, desc: "Yellow dal tempered with garlic, cumin and red chilli.", inStock: true },
-      { id: 13, name: "Irani Chai", category: "Beverages & Desserts", veg: true, price: 40, desc: "Strong, creamy, slow-brewed chai.", inStock: true },
-      { id: 14, name: "Osmania Biscuits Plate", category: "Beverages & Desserts", veg: true, price: 60, desc: "Buttery, lightly salty biscuits made for chai.", inStock: true },
-      { id: 15, name: "Double ka Meetha", category: "Beverages & Desserts", veg: true, price: 119, desc: "Fried bread soaked in saffron milk, topped with nuts.", inStock: true },
-      { id: 16, name: "Qubani ka Meetha", category: "Beverages & Desserts", veg: true, price: 129, desc: "Stewed apricot dessert served with cream.", inStock: true }
+      { id: 1, name: "Chicken 65", category: "Starters & Kebabs", veg: false, price: 259, desc: "Crisp-fried chicken tossed with curry leaves, green chilli and spices.", image: "", inStock: true },
+      { id: 2, name: "Mutton Seekh Kebab", category: "Starters & Kebabs", veg: false, price: 349, desc: "Minced mutton skewered and grilled over charcoal.", image: "", inStock: true },
+      { id: 3, name: "Paneer Tikka", category: "Starters & Kebabs", veg: true, price: 279, desc: "Soft paneer cubes marinated in spiced yoghurt and chargrilled.", image: "", inStock: true },
+      { id: 4, name: "Crispy Corn", category: "Starters & Kebabs", veg: true, price: 199, desc: "Golden corn kernels tossed with pepper, spring onion and chaat masala.", image: "", inStock: true },
+      { id: 5, name: "Hyderabadi Chicken Dum Biryani", category: "Biryanis & Rice", veg: false, price: 299, desc: "Slow-cooked on dum with basmati, saffron and whole spices. Served with raita.", image: "", inStock: true },
+      { id: 6, name: "Mutton Dum Biryani", category: "Biryanis & Rice", veg: false, price: 399, desc: "Tender mutton layered with fragrant rice and sealed on dum.", image: "", inStock: true },
+      { id: 7, name: "Veg Zafrani Pulao", category: "Biryanis & Rice", veg: true, price: 249, desc: "Saffron-scented basmati with garden vegetables and fried onions.", image: "", inStock: true },
+      { id: 8, name: "Curd Rice", category: "Biryanis & Rice", veg: true, price: 129, desc: "Cool creamy rice tempered with mustard seeds and curry leaves.", image: "", inStock: true },
+      { id: 9, name: "Mirchi ka Salan", category: "Curries & Breads", veg: true, price: 179, desc: "Green chillies in a rich peanut, sesame and tamarind gravy.", image: "", inStock: true },
+      { id: 10, name: "Butter Chicken", category: "Curries & Breads", veg: false, price: 329, desc: "Tandoori chicken in a smooth tomato-butter gravy.", image: "", inStock: true },
+      { id: 11, name: "Butter Naan", category: "Curries & Breads", veg: true, price: 49, desc: "Soft tandoor-baked naan brushed with butter.", image: "", inStock: true },
+      { id: 12, name: "Dal Tadka", category: "Curries & Breads", veg: true, price: 189, desc: "Yellow dal tempered with garlic, cumin and red chilli.", image: "", inStock: true },
+      { id: 13, name: "Irani Chai", category: "Beverages & Desserts", veg: true, price: 40, desc: "Strong, creamy, slow-brewed chai.", image: "", inStock: true },
+      { id: 14, name: "Osmania Biscuits Plate", category: "Beverages & Desserts", veg: true, price: 60, desc: "Buttery, lightly salty biscuits made for chai.", image: "", inStock: true },
+      { id: 15, name: "Double ka Meetha", category: "Beverages & Desserts", veg: true, price: 119, desc: "Fried bread soaked in saffron milk, topped with nuts.", image: "", inStock: true },
+      { id: 16, name: "Qubani ka Meetha", category: "Beverages & Desserts", veg: true, price: 129, desc: "Stewed apricot dessert served with cream.", image: "", inStock: true }
     ];
 
     const DEFAULT_TABLES = Array.from({ length: 8 }, (_, i) => ({
@@ -1095,12 +1125,15 @@
 
     function normalizeRestaurantRecord(r, index) {
       const slug = (r.name || `rest${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${index + 1}`;
+      const normalizedMenu = Array.isArray(r.menu) && r.menu.length > 0
+        ? r.menu.map(m => ({ ...m, image: m.image || "" }))
+        : JSON.parse(JSON.stringify(DEFAULT_MENU));
       return {
         ...r,
         tagline: r.tagline || PLATFORM_INFO.tagline,
         whatsapp: sanitizePhone(r.whatsapp),
         googleReviewUrl: r.googleReviewUrl || "",
-        menu: Array.isArray(r.menu) && r.menu.length > 0 ? r.menu : JSON.parse(JSON.stringify(DEFAULT_MENU)),
+        menu: normalizedMenu,
         tables: Array.isArray(r.tables) && r.tables.length > 0 ? r.tables : JSON.parse(JSON.stringify(DEFAULT_TABLES)),
         orders: Array.isArray(r.orders) ? r.orders : [],
         ownerAuth: {
@@ -1132,11 +1165,110 @@
     let isDirectGuestMode = false;
     let pendingProtectedTab = null;
     let selectedReviewStar = 5;
+    let pendingNewDishImage = "";
+    let pendingRowPhotoDishId = null;
 
     let sessionAuth = JSON.parse(sessionStorage.getItem("restroos_session_auth_v3") || "null") || {
       role: null,
       boundRestId: null
     };
+
+    function compressImageFile(file, maxSize = 480, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("Please select a valid image file."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else if (height >= width && height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleNewDishImageChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        pendingNewDishImage = await compressImageFile(file, 480, 0.78);
+        document.getElementById("new-dish-img-preview").src = pendingNewDishImage;
+        document.getElementById("new-dish-img-preview-wrap").classList.remove("hidden");
+        document.getElementById("new-dish-img-label").textContent = "✓ Photo Selected";
+      } catch (err) {
+        alert(err.message || "Image upload nahi ho saki.");
+      }
+    }
+
+    function clearNewDishImage() {
+      pendingNewDishImage = "";
+      const input = document.getElementById("new-dish-image");
+      if (input) input.value = "";
+      document.getElementById("new-dish-img-preview").src = "";
+      document.getElementById("new-dish-img-preview-wrap").classList.add("hidden");
+      document.getElementById("new-dish-img-label").textContent = "📷 Upload Food Photo";
+    }
+
+    function triggerRowDishImageUpload(dishId) {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
+      pendingRowPhotoDishId = dishId;
+      const input = document.getElementById("row-dish-photo-input");
+      input.value = "";
+      input.click();
+    }
+
+    async function handleRowDishImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || pendingRowPhotoDishId === null) return;
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
+
+      try {
+        const dataUrl = await compressImageFile(file, 480, 0.78);
+        const r = getActiveRestaurant();
+        const item = r.menu.find(m => m.id === pendingRowPhotoDishId);
+        if (item) {
+          item.image = dataUrl;
+          saveState();
+          renderOwnerPanel();
+          renderGuestMenu();
+        }
+      } catch (err) {
+        alert(err.message || "Photo upload nahi ho saki.");
+      } finally {
+        pendingRowPhotoDishId = null;
+      }
+    }
+
+    function removeDishImage(dishId) {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
+      const r = getActiveRestaurant();
+      const item = r.menu.find(m => m.id === dishId);
+      if (item) {
+        item.image = "";
+        saveState();
+        renderOwnerPanel();
+        renderGuestMenu();
+      }
+    }
 
     function persistSession() {
       sessionStorage.setItem("restroos_session_auth_v3", JSON.stringify(sessionAuth));
@@ -1276,8 +1408,12 @@
     }
 
     function saveState() {
-      localStorage.setItem("restroos_restaurants_v6", JSON.stringify(restaurants));
-      localStorage.setItem("restroos_active_rest_v6", activeRestId);
+      try {
+        localStorage.setItem("restroos_restaurants_v6", JSON.stringify(restaurants));
+        localStorage.setItem("restroos_active_rest_v6", activeRestId);
+      } catch (e) {
+        alert("Browser storage full ho gayi hai. Kripya kuch purani photos hata dein.");
+      }
     }
 
     function formatPhoneDisplay(digits) {
@@ -1397,7 +1533,7 @@
       document.getElementById("kds-wa-badge").textContent = ownerPhone ? `wa.me/${ownerPhone}` : "WhatsApp Not Set";
 
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
-      document.getElementById("owner-panel-sub").textContent = `Orders go to Owner WhatsApp: ${ownerPhoneDisp} • Menu, prices, review link & details managed here.`;
+      document.getElementById("owner-panel-sub").textContent = `Orders go to Owner WhatsApp: ${ownerPhoneDisp} • Menu, food photos, prices, review link & details managed here.`;
       document.getElementById("kpi-wa").textContent = ownerPhoneDisp;
 
       document.getElementById("modal-rest-name").textContent = r.name;
@@ -1563,14 +1699,19 @@
       list.innerHTML = filtered.map(item => {
         const qty = cart[item.id] || 0;
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-4 ${!item.inStock ? 'opacity-60' : ''}">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="text-xs">${item.veg ? '🟢' : '🔴'}</span>
-                <h3 class="font-bold text-sm sm:text-base text-slate-900">${item.name}</h3>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-3 ${!item.inStock ? 'opacity-60' : ''}">
+            <div class="flex items-start gap-3 min-w-0">
+              ${item.image ? `
+                <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0" />
+              ` : ""}
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs shrink-0">${item.veg ? '🟢' : '🔴'}</span>
+                  <h3 class="font-bold text-sm sm:text-base text-slate-900 truncate">${item.name}</h3>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${item.desc || ''}</p>
+                <div class="font-extrabold text-sm text-slate-900 pt-0.5">₹${item.price}</div>
               </div>
-              <p class="text-xs text-slate-500 leading-relaxed">${item.desc || ''}</p>
-              <div class="font-extrabold text-sm text-slate-900 pt-0.5">₹${item.price}</div>
             </div>
             <div class="shrink-0">
               ${!item.inStock ? `
@@ -1914,6 +2055,7 @@
       const category = document.getElementById("new-dish-cat").value;
       const veg = document.getElementById("new-dish-veg").value === "true";
       const price = parseInt(document.getElementById("new-dish-price").value, 10);
+      const desc = document.getElementById("new-dish-desc").value.trim() || "Freshly prepared house specialty.";
 
       if (!name || isNaN(price) || price <= 0) {
         alert("Dish ka naam aur sahi price (₹) daalein.");
@@ -1927,12 +2069,16 @@
         category,
         veg,
         price,
-        desc: "Freshly prepared house specialty.",
+        desc,
+        image: pendingNewDishImage || "",
         inStock: true
       });
 
       document.getElementById("new-dish-name").value = "";
       document.getElementById("new-dish-price").value = "";
+      document.getElementById("new-dish-desc").value = "";
+      clearNewDishImage();
+
       saveState();
       renderCategoryTabs();
       renderOwnerPanel();
@@ -2020,6 +2166,12 @@
       const tbody = document.getElementById("owner-menu-tbody");
       tbody.innerHTML = r.menu.map(item => `
         <tr>
+          <td class="py-3 pr-4">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200" />`
+              : `<div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-400 text-[10px] font-bold flex items-center justify-center border border-slate-200">No Photo</div>`
+            }
+          </td>
           <td class="py-3 pr-4 font-bold">${item.veg ? '🟢' : '🔴'} ${item.name}</td>
           <td class="py-3 pr-4 text-slate-500">${item.category}</td>
           <td class="py-3 pr-4 font-extrabold">₹${item.price}</td>
@@ -2028,10 +2180,12 @@
               ${item.inStock ? 'In Stock' : 'Out of Stock'}
             </span>
           </td>
-          <td class="py-3 text-right space-x-3 whitespace-nowrap">
-            <button onclick="editDishPrice(${item.id})" class="text-xs font-bold text-blue-700 hover:underline">Edit Price</button>
-            <button onclick="toggleDishStock(${item.id})" class="text-xs font-bold text-amber-700 hover:underline">Toggle Stock</button>
-            <button onclick="deleteDish(${item.id})" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>
+          <td class="py-3 text-right space-x-2.5 whitespace-nowrap">
+            <button onclick="triggerRowDishImageUpload(${item.id})" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">${item.image ? 'Change Photo' : 'Upload Photo'}</button>
+            ${item.image ? `<button onclick="removeDishImage(${item.id})" class="text-xs font-bold text-slate-500 hover:underline cursor-pointer">Remove Photo</button>` : ""}
+            <button onclick="editDishPrice(${item.id})" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">Edit Price</button>
+            <button onclick="toggleDishStock(${item.id})" class="text-xs font-bold text-amber-700 hover:underline cursor-pointer">Toggle Stock</button>
+            <button onclick="deleteDish(${item.id})" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Delete</button>
           </td>
         </tr>
       `).join("");
