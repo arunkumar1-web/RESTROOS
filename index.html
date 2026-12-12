@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarya Restaurant — QR Ordering, Owner & Admin Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR (Hidden in Direct Guest Table Mode ?table=N) -->
+  <header id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand + Active Restaurant Switcher -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm cursor-pointer" onclick="switchTab('sales')">
+            <span id="brand-initial">A</span>
+          </div>
+          <div>
+            <div id="nav-rest-name" class="font-bold text-slate-900 leading-tight text-sm sm:text-base cursor-pointer" onclick="switchTab('sales')">Aarya Restaurant</div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span>Active:</span>
+              <select id="global-rest-select" onchange="selectActiveRestaurant(this.value)" class="bg-slate-100 text-slate-800 font-semibold rounded px-1.5 py-0.5 text-[11px] outline-none"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+          <button onclick="switchTab('sales')" data-tab="sales" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            Sales Website
+          </button>
+          <button onclick="switchTab('guest')" data-tab="guest" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            Guest Menu (Live)
+          </button>
+          <button onclick="switchTab('qr')" data-tab="qr" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            QR & Tables
+          </button>
+          <button onclick="switchTab('kds')" data-tab="kds" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            Kitchen & WhatsApp
+          </button>
+          <button onclick="switchTab('owner')" data-tab="owner" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            Owner Panel
+          </button>
+          <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            Platform Admin
+          </button>
+        </nav>
+
+        <!-- Direct WhatsApp CTA -->
+        <a id="nav-wa-link" href="https://wa.me/918298717243?text=Namaste%2C%20mujhe%20Aarya%20Restaurant%20QR%20Ordering%20system%20ke%20baare%20mein%20jankari%20chahiye."
+           target="_blank" rel="noopener"
+           class="hidden xl:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+          <span>WhatsApp</span>
+          <span id="nav-wa-display" class="opacity-90">8298717243</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- GUEST MODE BANNER (Only shown when opened via ?table=N) -->
+  <div id="guest-only-bar" class="hidden bg-amber-950 text-amber-100 text-xs py-2 px-4 text-center no-print">
+    <span>Scanning Table QR Mode • Direct WhatsApp Ordering Active</span>
+    <button onclick="exitGuestMode()" class="ml-3 underline text-amber-300 hover:text-white font-medium">
+      Switch to Owner / Admin View
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1">
+
+    <!-- ==================== TAB 1: SALES & PRICING WEBSITE ==================== -->
+    <section id="tab-sales" class="tab-section">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                <span>Zero App Download • Direct Table QR to WhatsApp & Kitchen</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Table par QR lagao, <span class="text-amber-400">seedha phone se order</span> aur WhatsApp alert pao.
+              </h1>
+              <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Apne restaurant ko smart banayein. Guest table QR scan karke menu dekhta hai, order karta hai, kitchen screen par ticket aata hai, aur aapko WhatsApp par turant order detail milti hai.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
+                  Try Live Table 1 Menu
+                </button>
+                <a id="hero-wa-link" href="https://wa.me/918298717243?text=Namaste%2C%20mujhe%20QR%20Table%20Ordering%20System%20ka%20setup%20karwana%20hai."
+                   target="_blank" rel="noopener"
+                   class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition inline-flex items-center gap-2">
+                  <span>Book Setup on WhatsApp (<span id="hero-wa-phone">+91 8298717243</span>)</span>
+                </a>
+              </div>
+              <p class="text-xs text-slate-400">
+                * Active restaurant demo: <strong id="sales-active-rest" class="text-slate-200">Aarya Restaurant</strong>. Platform Admin se saari restaurant details aur Owner Panel se menu/stock manage karein.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">How It Works</span>
+                    <h3 class="font-bold text-lg">4 Simple Steps</h3>
+                  </div>
+                  <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">5-Min Demo</span>
+                </div>
+                <ol class="space-y-3 text-sm">
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                    <div><strong>Guest Scans Table QR:</strong> Bina koi app download kiye seedha menu khulta hai.</div>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                    <div><strong>Selects Dishes & Notes:</strong> "Less spicy" ya custom note ke saath order place karta hai.</div>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                    <div><strong>WhatsApp & Kitchen Ticket:</strong> Order seedha restaurant WhatsApp aur kitchen board par jaata hai.</div>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                    <div><strong>Direct Payment:</strong> Paisa seedha restaurant ke counter ya UPI QR par aata hai.</div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Simple & Transparent Plans</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Restaurant QR Setup & Care Pricing</h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Apne restaurant ke size ke hisaab se plan chunein. All prices exclude GST (18% if applicable).
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-slate-500">Plan 1 • Starter</div>
+              <h3 class="text-xl font-bold mt-1">Digital QR Menu Only</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold">₹4,999</span>
+                <span class="text-xs text-slate-500">one-time setup</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li>✓ Digital mobile menu with Veg/Non-Veg tags</li>
+                <li>✓ Up to 10 Table QR codes ready to print</li>
+                <li>✓ Zero app install for customers</li>
+                <li>✓ Easy price & item updates</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%201%20(Digital%20QR%20Menu%20-%20%E2%82%B94%2C999)%20mein%20interest%20hai."
+               target="_blank" rel="noopener"
+               class="mt-6 block text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+              Choose Plan 1
+            </a>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-amber-500 p-6 shadow-lg flex flex-col justify-between relative">
+            <span class="absolute -top-3 right-5 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
+              Most Popular
+            </span>
+            <div>
+              <div class="text-xs font-bold uppercase text-amber-600">Plan 2 • Complete Setup</div>
+              <h3 class="text-xl font-bold mt-1">Full QR Ordering + Kitchen + WhatsApp</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold">₹24,999</span>
+                <span class="text-xs text-slate-500">one-time setup + training</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li>✓ Everything in Plan 1 (up to 20 Table QRs)</li>
+                <li>✓ Live Guest Cart, Cooking Notes & Direct UPI QR</li>
+                <li>✓ Kitchen Display Screen (New / Cooking / Ready)</li>
+                <li>✓ WhatsApp Order Alerts & Daily Sales Summary</li>
+                <li>✓ Owner Panel & Platform Admin Controls</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%202%20(Complete%20QR%20Ordering%20Setup%20-%20%E2%82%B924%2C999)%20book%20karna%20hai."
+               target="_blank" rel="noopener"
+               class="mt-6 block text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">
+              Book Complete Setup
+            </a>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-emerald-700">Plan 3 • Peace of Mind</div>
+              <h3 class="text-xl font-bold mt-1">Monthly Care & Support</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold">₹2,499</span>
+                <span class="text-xs text-slate-500">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li>✓ Cloud hosting & SSL security</li>
+                <li>✓ Nightly automated database backups</li>
+                <li>✓ Up to 10 menu & price updates every month</li>
+                <li>✓ Priority phone & WhatsApp support (10 AM–10 PM)</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%203%20(Monthly%20Care%20Plan%20-%20%E2%82%B92%2C499%2Fmo)%20ke%20baare%20mein%20jaanna%20hai."
+               target="_blank" rel="noopener"
+               class="mt-6 block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+              Ask About Care Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GUEST MOBILE MENU & DIRECT WHATSAPP ORDER ==================== -->
+    <section id="tab-guest" class="tab-section hidden">
+      <div class="max-w-2xl mx-auto px-4 py-6 pb-32">
+        <!-- Restaurant & Table Header -->
+        <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-2xl p-5 shadow-md">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 bg-black/20 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1.5">
+                <span id="guest-table-badge">Table 1</span>
+                <span>•</span>
+                <span id="guest-zone-badge">Main Hall</span>
+              </div>
+              <h1 id="guest-rest-name" class="text-2xl font-extrabold tracking-tight">Aarya Restaurant</h1>
+              <p id="guest-rest-tagline" class="text-amber-100 text-xs sm:text-sm mt-0.5">Fresh Flavours, Smart Table Ordering</p>
+            </div>
+            <div class="text-right no-print">
+              <label for="table-select" class="block text-[10px] uppercase tracking-wider text-amber-100 mb-1">Table</label>
+              <select id="table-select" onchange="changeGuestTable(this.value)" class="bg-white/95 text-slate-900 text-xs font-bold rounded-lg px-2.5 py-1.5 outline-none"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Veg/Non-Veg Filter -->
+        <div class="mt-4 space-y-3">
+          <input id="menu-search" type="text" oninput="renderGuestMenu()" placeholder="Search biryani, kebabs, chai..."
+                 class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex gap-1.5">
+              <button onclick="setDietFilter('ALL')" id="filter-ALL" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All</button>
+              <button onclick="setDietFilter('VEG')" id="filter-VEG" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">🟢 Veg Only</button>
+              <button onclick="setDietFilter('NONVEG')" id="filter-NONVEG" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">🔴 Non-Veg</button>
+            </div>
+            <span class="text-xs text-slate-500">Inclusive of taxes</span>
+          </div>
+
+          <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+        </div>
+
+        <div id="guest-menu-list" class="mt-4 space-y-3"></div>
+
+        <!-- Order Checkout & Direct WhatsApp Card -->
+        <div id="checkout-box" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="font-extrabold text-base">Your Order Summary</h2>
+            <span id="checkout-table-label" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Table 1</span>
+          </div>
+
+          <div id="cart-items-container" class="space-y-2.5 text-sm">
+            <p class="text-slate-400 text-xs py-3 text-center">Abhi cart khaali hai. Upar menu se dishes add karein.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Cooking Instructions (Optional)</label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button type="button" onclick="addQuickNote('Less spicy')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ Less spicy</button>
+              <button type="button" onclick="addQuickNote('Extra spicy')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ Extra spicy</button>
+              <button type="button" onclick="addQuickNote('No onion')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ No onion</button>
+              <button type="button" onclick="addQuickNote('Serve together')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ Serve together</button>
+            </div>
+            <input id="order-note" type="text" placeholder="e.g. Less spicy, extra raita..."
+                   class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs outline-none focus:border-amber-500" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Your Name (Optional)</label>
+              <input id="guest-name" type="text" placeholder="Enter your name"
+                     class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Payment Method</label>
+              <select id="payment-method" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-amber-500 bg-white">
+                <option value="Pay at Counter">Pay at Counter (Cash / Card)</option>
+                <option value="Scan Restaurant UPI QR">Scan Restaurant UPI QR</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-semibold text-slate-600">Total Payable</span>
+              <span id="cart-total-amount" class="text-xl font-extrabold text-slate-900">₹0</span>
+            </div>
+
+            <button onclick="placeOrderAndOpenWhatsApp()"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+              <span>Order on WhatsApp (<span id="guest-wa-btn-phone">+91 8298717243</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="order-success-card" class="hidden mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Order Ready for WhatsApp</span>
+            <span id="last-order-id" class="text-xs font-bold bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">#AR-101</span>
+          </div>
+          <p class="text-xs text-emerald-900">
+            Aapka order ticket kitchen board par add ho gaya hai aur WhatsApp link tayyar hai:
+          </p>
+          <a id="fallback-wa-link" href="https://wa.me/918298717243" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs">
+            Open WhatsApp Again
+          </a>
+        </div>
+      </div>
+
+      <div id="sticky-cart-bar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900 text-white px-4 py-3 shadow-2xl border-t border-slate-800">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+          <div>
+            <div id="sticky-cart-count" class="text-xs text-amber-400 font-bold">0 items selected</div>
+            <div id="sticky-cart-total" class="text-base font-extrabold">₹0</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="document.getElementById('checkout-box').scrollIntoView({behavior:'smooth'})"
+                    class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl">
+              Review
+            </button>
+            <button onclick="placeOrderAndOpenWhatsApp()"
+                    class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl cursor-pointer">
+              Send on WhatsApp ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QR CODE & TABLE STAND STUDIO ==================== -->
+    <section id="tab-qr" class="tab-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold">Table QR Code Generator (Zero 404 Safe)</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Active restaurant (<strong id="qr-rest-name">Aarya Restaurant</strong>) ke liye table QR codes generate aur print karein.
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="addNewTable()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                + Add Table
+              </button>
+              <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                Print All QRs
+              </button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 pt-2">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Live Website URL (Auto-detected)</label>
+              <div class="flex gap-2">
+                <input id="base-url-input" type="text" oninput="renderTablesGrid()"
+                       class="flex-1 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono bg-slate-50" />
+                <button onclick="resetToCurrentUrl()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap">
+                  Use Current URL
+                </button>
+              </div>
+              <p id="url-warning" class="hidden text-xs text-amber-700 mt-1.5 font-medium">
+                Note: Abhi local/preview file khuli hai. GitHub Pages link open karke "Use Current URL" dabayein.
+              </p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Restaurant UPI ID (Active)</label>
+              <input id="upi-id-input" type="text" readonly
+                     class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-slate-100 text-slate-700" />
+            </div>
+          </div>
+        </div>
+
+        <div id="tables-qr-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KITCHEN DISPLAY (KDS) & WHATSAPP PREVIEW ==================== -->
+    <section id="tab-kds" class="tab-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold">Live Kitchen Display System (KDS)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Active restaurant: <strong id="kds-rest-name">Aarya Restaurant</strong></p>
+          </div>
+          <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+            + Place Test Order
+          </button>
+        </div>
+
+        <div id="kds-tickets-grid" class="grid md:grid-cols-3 gap-5"></div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-base">WhatsApp Order Message Format (<span id="kds-wa-phone">+91 8298717243</span>)</h3>
+            <span id="kds-wa-badge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">wa.me/918298717243</span>
+          </div>
+          <pre id="last-wa-message-preview" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto whitespace-pre-wrap font-mono"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: RESTAURANT OWNER PANEL ==================== -->
+    <section id="tab-owner" class="tab-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Restaurant Owner Workspace</span>
+            <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Aarya Restaurant — Owner Panel</h2>
+            <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
+              Apne restaurant ka menu, item price, stock status, aur table details yahan se manage karein.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500">Editing Restaurant:</span>
+            <select id="owner-rest-select" onchange="selectActiveRestaurant(this.value)" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50"></select>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-semibold">Orders Logged</div>
+            <div id="kpi-orders" class="text-2xl font-extrabold mt-1">0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-semibold">Total Order Value</div>
+            <div id="kpi-sales" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-semibold">Active Tables</div>
+            <div id="kpi-tables" class="text-2xl font-extrabold mt-1">0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-semibold">Owner WhatsApp Line</div>
+            <div id="kpi-wa" class="text-lg font-extrabold text-amber-600 mt-1">+91 8298717243</div>
+          </div>
+        </div>
+
+        <!-- Add New Dish Form -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-lg">Add New Menu Item</h3>
+          <div class="grid sm:grid-cols-6 gap-3">
+            <input id="new-dish-name" type="text" placeholder="Dish name (e.g. Paneer Butter Masala)" class="sm:col-span-2 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+            <select id="new-dish-cat" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+              <option value="Starters & Kebabs">Starters & Kebabs</option>
+              <option value="Biryanis & Rice">Biryanis & Rice</option>
+              <option value="Curries & Breads">Curries & Breads</option>
+              <option value="Beverages & Desserts">Beverages & Desserts</option>
+            </select>
+            <select id="new-dish-veg" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+              <option value="true">🟢 Veg</option>
+              <option value="false">🔴 Non-Veg</option>
+            </select>
+            <input id="new-dish-price" type="number" placeholder="Price ₹" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
+            <button onclick="addNewDish()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+              + Add Dish
+            </button>
+          </div>
+        </div>
+
+        <!-- Manage Menu Items Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-extrabold text-lg">Manage Menu, Prices & Stock</h3>
+            <button onclick="resetAllDemoData()" class="text-xs text-rose-600 hover:underline font-semibold">Reset Default Demo Data</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 text-slate-500">
+                <tr>
+                  <th class="py-2.5 pr-4">Dish</th>
+                  <th class="py-2.5 pr-4">Category</th>
+                  <th class="py-2.5 pr-4">Price (₹)</th>
+                  <th class="py-2.5 pr-4">Stock Status</th>
+                  <th class="py-2.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="owner-menu-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PLATFORM ADMIN PANEL (MANAGE ALL RESTAURANTS & DETAILS) ==================== -->
+    <section id="tab-admin" class="tab-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Super / Platform Admin Control</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants Management & Full Details Editor</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Yahan se aap saare restaurants ko manage kar sakte hain, unki koi bhi detail change kar sakte hain, aur naye restaurants add kar sakte hain.
+            </p>
+          </div>
+          <div class="bg-white/10 px-4 py-2.5 rounded-xl text-xs">
+            Total Restaurants: <strong id="admin-total-rests" class="text-amber-300 text-sm">1</strong>
+          </div>
+        </div>
+
+        <!-- Edit Selected Restaurant Full Details Form -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-lg font-extrabold">Edit Restaurant All Details</h3>
+              <p class="text-xs text-slate-500">Jo restaurant select karenge, uski saari details yahan update aur save ho sakti hain.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="admin-edit-rest-select" class="text-xs font-bold text-slate-700">Select Restaurant:</label>
+              <select id="admin-edit-rest-select" onchange="loadRestaurantIntoAdminForm(this.value)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50"></select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Restaurant Name</label>
+              <input id="edit-rest-name" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Tagline / Subtitle</label>
+              <input id="edit-rest-tagline" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner Name</label>
+              <input id="edit-rest-owner" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">WhatsApp Order Number (with country code)</label>
+              <input id="edit-rest-whatsapp" type="text" placeholder="918298717243" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">UPI ID</label>
+              <input id="edit-rest-upi" type="text" placeholder="restaurant@upi" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">City / Location</label>
+              <input id="edit-rest-city" type="text" placeholder="Hyderabad, Telangana" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Address / Zone Notes</label>
+              <input id="edit-rest-address" type="text" placeholder="Main Road, Near Metro..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Subscription Plan</label>
+              <select id="edit-rest-plan" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white">
+                <option value="Plan 1 — Starter (₹4,999)">Plan 1 — Starter (₹4,999)</option>
+                <option value="Plan 2 — Complete Setup (₹24,999)">Plan 2 — Complete Setup (₹24,999)</option>
+                <option value="Plan 3 — Care Plan (₹2,499/mo)">Plan 3 — Care Plan (₹2,499/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Account Status</label>
+              <select id="edit-rest-status" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white">
+                <option value="Active">Active</option>
+                <option value="Paused">Paused</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <span id="admin-save-msg" class="text-xs font-bold text-emerald-700 hidden">✓ Details saved successfully!</span>
+            <button onclick="saveEditedRestaurantDetails()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+              Save All Restaurant Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Add New Restaurant Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold">Add New Restaurant to Platform</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <input id="add-rest-name" type="text" placeholder="New Restaurant Name" class="border border-slate-200 rounded-xl px-3.5 py-2" />
+            <input id="add-rest-owner" type="text" placeholder="Owner Name" class="border border-slate-200 rounded-xl px-3.5 py-2" />
+            <input id="add-rest-whatsapp" type="text" placeholder="WhatsApp (e.g. 918298717243)" class="border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
+            <input id="add-rest-city" type="text" placeholder="City (e.g. Hyderabad)" class="border border-slate-200 rounded-xl px-3.5 py-2" />
+          </div>
+          <div class="flex justify-end">
+            <button onclick="createNewRestaurant()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+              + Add Restaurant
+            </button>
+          </div>
+        </div>
+
+        <!-- All Restaurants Directory Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-lg font-extrabold mb-4">All Restaurants Directory</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 text-slate-500">
+                <tr>
+                  <th class="py-2.5 pr-4">Restaurant</th>
+                  <th class="py-2.5 pr-4">Owner & City</th>
+                  <th class="py-2.5 pr-4">WhatsApp & UPI</th>
+                  <th class="py-2.5 pr-4">Plan & Status</th>
+                  <th class="py-2.5 text-right">Manage</th>
+                </tr>
+              </thead>
+              <tbody id="admin-restaurants-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 no-print">
+    <div>
+      <strong id="footer-rest-name">Aarya Restaurant</strong> • QR Table Ordering, Owner & Admin System • WhatsApp Support:
+      <a id="footer-wa-link" href="https://wa.me/918298717243" target="_blank" rel="noopener" class="text-emerald-700 font-bold hover:underline">+91 8298717243</a>
+    </div>
+  </footer>
+
+  <!-- MODAL FOR SINGLE TABLE QR STAND CARD -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center border-4 border-amber-400 shadow-2xl space-y-4">
+      <div>
+        <h3 id="modal-rest-name" class="text-2xl font-extrabold text-slate-900">Aarya Restaurant</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Scan • Order on Phone • Zero App Needed</p>
+      </div>
+      <div id="modal-qr-box" class="flex justify-center py-2"></div>
+      <div>
+        <div id="modal-table-title" class="text-3xl font-extrabold text-slate-900">Table 1</div>
+        <p id="modal-table-sub" class="text-xs text-slate-500 mt-1">Main Hall • 4 Seats</p>
+        <p class="text-xs text-slate-600 mt-2">Apne phone camera se QR scan karein, dishes select karein aur seedha WhatsApp par order bhejein.</p>
+      </div>
+      <div class="flex gap-2 pt-2 no-print">
+        <button onclick="window.print()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs">
+          Print Stand Card
+        </button>
+        <button onclick="closeQrModal()" class="flex-1 bg-slate-900 text-white font-semibold py-2.5 rounded-xl text-xs">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_MENU = [
+      { id: 1, name: "Chicken 65", category: "Starters & Kebabs", veg: false, price: 259, desc: "Crisp-fried chicken tossed with curry leaves, green chilli and spices.", inStock: true },
+      { id: 2, name: "Mutton Seekh Kebab", category: "Starters & Kebabs", veg: false, price: 349, desc: "Minced mutton skewered and grilled over charcoal.", inStock: true },
+      { id: 3, name: "Paneer Tikka", category: "Starters & Kebabs", veg: true, price: 279, desc: "Soft paneer cubes marinated in spiced yoghurt and chargrilled.", inStock: true },
+      { id: 4, name: "Crispy Corn", category: "Starters & Kebabs", veg: true, price: 199, desc: "Golden corn kernels tossed with pepper, spring onion and chaat masala.", inStock: true },
+      { id: 5, name: "Hyderabadi Chicken Dum Biryani", category: "Biryanis & Rice", veg: false, price: 299, desc: "Slow-cooked on dum with basmati, saffron and whole spices. Served with raita.", inStock: true },
+      { id: 6, name: "Mutton Dum Biryani", category: "Biryanis & Rice", veg: false, price: 399, desc: "Tender mutton layered with fragrant rice and sealed on dum.", inStock: true },
+      { id: 7, name: "Veg Zafrani Pulao", category: "Biryanis & Rice", veg: true, price: 249, desc: "Saffron-scented basmati with garden vegetables and fried onions.", inStock: true },
+      { id: 8, name: "Curd Rice", category: "Biryanis & Rice", veg: true, price: 129, desc: "Cool creamy rice tempered with mustard seeds and curry leaves.", inStock: true },
+      { id: 9, name: "Mirchi ka Salan", category: "Curries & Breads", veg: true, price: 179, desc: "Green chillies in a rich peanut, sesame and tamarind gravy.", inStock: true },
+      { id: 10, name: "Butter Chicken", category: "Curries & Breads", veg: false, price: 329, desc: "Tandoori chicken in a smooth tomato-butter gravy.", inStock: true },
+      { id: 11, name: "Butter Naan", category: "Curries & Breads", veg: true, price: 49, desc: "Soft tandoor-baked naan brushed with butter.", inStock: true },
+      { id: 12, name: "Dal Tadka", category: "Curries & Breads", veg: true, price: 189, desc: "Yellow dal tempered with garlic, cumin and red chilli.", inStock: true },
+      { id: 13, name: "Irani Chai", category: "Beverages & Desserts", veg: true, price: 40, desc: "Strong, creamy, slow-brewed chai.", inStock: true },
+      { id: 14, name: "Osmania Biscuits Plate", category: "Beverages & Desserts", veg: true, price: 60, desc: "Buttery, lightly salty biscuits made for chai.", inStock: true },
+      { id: 15, name: "Double ka Meetha", category: "Beverages & Desserts", veg: true, price: 119, desc: "Fried bread soaked in saffron milk, topped with nuts.", inStock: true },
+      { id: 16, name: "Qubani ka Meetha", category: "Beverages & Desserts", veg: true, price: 129, desc: "Stewed apricot dessert served with cream.", inStock: true }
+    ];
+
+    const DEFAULT_TABLES = Array.from({ length: 8 }, (_, i) => ({
+      number: i + 1,
+      seats: i % 2 === 0 ? 4 : 6,
+      zone: i < 5 ? "Main Hall" : "Family Section"
+    }));
+
+    const DEFAULT_ORDERS = [
+      {
+        id: "AR-101",
+        table: 3,
+        time: "7:05 PM",
+        status: "Cooking",
+        note: "Less spicy",
+        payment: "Pay at Counter",
+        items: [
+          { name: "Hyderabadi Chicken Dum Biryani", qty: 2, price: 299 },
+          { name: "Irani Chai", qty: 2, price: 40 }
+        ],
+        total: 678
+      },
+      {
+        id: "AR-102",
+        table: 5,
+        time: "7:10 PM",
+        status: "New",
+        note: "",
+        payment: "Scan Restaurant UPI QR",
+        items: [
+          { name: "Paneer Tikka", qty: 1, price: 279 },
+          { name: "Butter Naan", qty: 3, price: 49 }
+        ],
+        total: 426
+      }
+    ];
+
+    const DEFAULT_RESTAURANTS = [
+      {
+        id: "rest-aarya",
+        name: "Aarya Restaurant",
+        tagline: "Fresh Flavours, Smart Table Ordering",
+        owner: "Aarya Hospitality",
+        whatsapp: "918298717243",
+        upi: "aaryarestaurant@upi",
+        city: "Hyderabad, Telangana",
+        address: "Main Dining & Family Hall",
+        plan: "Plan 2 — Complete Setup (₹24,999)",
+        status: "Active",
+        menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
+        tables: JSON.parse(JSON.stringify(DEFAULT_TABLES)),
+        orders: JSON.parse(JSON.stringify(DEFAULT_ORDERS))
+      }
+    ];
+
+    let restaurants = JSON.parse(localStorage.getItem("aarya_restaurants_v2")) || JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS));
+    let activeRestId = localStorage.getItem("aarya_active_rest_v2") || restaurants[0].id;
+    let cart = {};
+    let currentTable = 1;
+    let activeCategory = "All";
+    let dietFilter = "ALL";
+    let isDirectGuestMode = false;
+
+    function getActiveRestaurant() {
+      return restaurants.find(r => r.id === activeRestId) || restaurants[0];
+    }
+
+    function saveState() {
+      localStorage.setItem("aarya_restaurants_v2", JSON.stringify(restaurants));
+      localStorage.setItem("aarya_active_rest_v2", activeRestId);
+    }
+
+    function sanitizePhone(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      return digits || "918298717243";
+    }
+
+    function formatPhoneDisplay(digits) {
+      return digits.startsWith("91") && digits.length === 12
+        ? `+91 ${digits.slice(2)}`
+        : `+${digits}`;
+    }
+
+    function getCleanBaseUrl() {
+      if (window.location.protocol === "file:") {
+        return "https://arunkumar1-web.github.io/aarya-restaurant/";
+      }
+      return window.location.origin + window.location.pathname;
+    }
+
+    function selectActiveRestaurant(id) {
+      if (!restaurants.some(r => r.id === id)) return;
+      activeRestId = id;
+      cart = {};
+      activeCategory = "All";
+      currentTable = 1;
+      saveState();
+      syncAllUI();
+    }
+
+    function syncRestaurantSelectors() {
+      const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      ["global-rest-select", "owner-rest-select", "admin-edit-rest-select"].forEach(selId => {
+        const el = document.getElementById(selId);
+        if (el) {
+          el.innerHTML = optionsHtml;
+          el.value = activeRestId;
+        }
+      });
+    }
+
+    function syncBranding() {
+      const r = getActiveRestaurant();
+      const phone = sanitizePhone(r.whatsapp);
+      const phoneDisp = formatPhoneDisplay(phone);
+      const waBase = `https://wa.me/${phone}`;
+
+      document.getElementById("brand-initial").textContent = (r.name || "A").charAt(0).toUpperCase();
+      document.getElementById("nav-rest-name").textContent = r.name;
+      document.getElementById("nav-wa-link").href = waBase;
+      document.getElementById("nav-wa-display").textContent = phone;
+
+      document.getElementById("hero-wa-link").href = `${waBase}?text=${encodeURIComponent("Namaste, mujhe QR Table Ordering System ka setup karwana hai.")}`;
+      document.getElementById("hero-wa-phone").textContent = phoneDisp;
+      document.getElementById("sales-active-rest").textContent = r.name;
+
+      document.getElementById("guest-rest-name").textContent = r.name;
+      document.getElementById("guest-rest-tagline").textContent = r.tagline || "Fresh Flavours, Smart Table Ordering";
+      document.getElementById("guest-wa-btn-phone").textContent = phoneDisp;
+
+      document.getElementById("qr-rest-name").textContent = r.name;
+      document.getElementById("upi-id-input").value = r.upi || "";
+
+      document.getElementById("kds-rest-name").textContent = r.name;
+      document.getElementById("kds-wa-phone").textContent = phoneDisp;
+      document.getElementById("kds-wa-badge").textContent = `wa.me/${phone}`;
+
+      document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
+      document.getElementById("owner-panel-sub").textContent = `Owner: ${r.owner || "—"} • ${r.city || ""} • Plan: ${r.plan || "—"}`;
+      document.getElementById("kpi-wa").textContent = phoneDisp;
+
+      document.getElementById("footer-rest-name").textContent = r.name;
+      document.getElementById("footer-wa-link").href = waBase;
+      document.getElementById("footer-wa-link").textContent = phoneDisp;
+      document.getElementById("modal-rest-name").textContent = r.name;
+    }
+
+    function init() {
+      const params = new URLSearchParams(window.location.search);
+      const tableParam = parseInt(params.get("table"), 10);
+
+      document.getElementById("base-url-input").value = getCleanBaseUrl();
+      if (window.location.protocol === "file:") {
+        document.getElementById("url-warning").classList.remove("hidden");
+      }
+
+      if (!isNaN(tableParam) && tableParam > 0) {
+        currentTable = tableParam;
+        isDirectGuestMode = true;
+        document.getElementById("main-navbar").classList.add("hidden");
+        document.getElementById("guest-only-bar").classList.remove("hidden");
+        switchTab("guest");
+      } else {
+        switchTab("sales");
+      }
+
+      syncAllUI();
+    }
+
+    function syncAllUI() {
+      syncRestaurantSelectors();
+      syncBranding();
+      populateTableSelect();
+      updateGuestHeader();
+      renderCategoryTabs();
+      renderGuestMenu();
+      renderCart();
+      renderTablesGrid();
+      renderKDS();
+      renderOwnerPanel();
+      renderAdminPanel();
+    }
+
+    function exitGuestMode() {
+      isDirectGuestMode = false;
+      document.getElementById("main-navbar").classList.remove("hidden");
+      document.getElementById("guest-only-bar").classList.add("hidden");
+      switchTab("sales");
+    }
+
+    function openGuestTable(tableNum) {
+      currentTable = parseInt(tableNum, 10) || 1;
+      document.getElementById("table-select").value = currentTable;
+      updateGuestHeader();
+      switchTab("guest");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add("bg-amber-500", "text-slate-950");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+        } else {
+          btn.classList.remove("bg-amber-500", "text-slate-950");
+          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        }
+      });
+
+      if (tabName === "qr") renderTablesGrid();
+      if (tabName === "kds") renderKDS();
+      if (tabName === "owner") renderOwnerPanel();
+      if (tabName === "admin") renderAdminPanel();
+      updateStickyBar();
+    }
+
+    function populateTableSelect() {
+      const r = getActiveRestaurant();
+      const select = document.getElementById("table-select");
+      select.innerHTML = r.tables.map(t => `<option value="${t.number}">Table ${t.number}</option>`).join("");
+      select.value = currentTable;
+    }
+
+    function changeGuestTable(val) {
+      currentTable = parseInt(val, 10) || 1;
+      updateGuestHeader();
+    }
+
+    function updateGuestHeader() {
+      const r = getActiveRestaurant();
+      const tObj = r.tables.find(t => t.number === currentTable) || { number: currentTable, zone: "Main Hall" };
+      document.getElementById("guest-table-badge").textContent = `Table ${tObj.number}`;
+      document.getElementById("guest-zone-badge").textContent = tObj.zone;
+      document.getElementById("checkout-table-label").textContent = `Table ${tObj.number}`;
+    }
+
+    function setDietFilter(filter) {
+      dietFilter = filter;
+      ["ALL", "VEG", "NONVEG"].forEach(f => {
+        const btn = document.getElementById("filter-" + f);
+        btn.className = f === filter
+          ? "diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white"
+          : "diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700";
+      });
+      renderGuestMenu();
+    }
+
+    function renderCategoryTabs() {
+      const r = getActiveRestaurant();
+      const cats = ["All", ...new Set(r.menu.map(i => i.category))];
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = cats.map(c => `
+        <button onclick="selectCategory('${c.replace(/'/g, "\\'")}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+            activeCategory === c ? "bg-amber-500 text-slate-950" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+          }">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderGuestMenu();
+    }
+
+    function renderGuestMenu() {
+      const r = getActiveRestaurant();
+      const query = document.getElementById("menu-search").value.toLowerCase().trim();
+      const filtered = r.menu.filter(item => {
+        if (activeCategory !== "All" && item.category !== activeCategory) return false;
+        if (dietFilter === "VEG" && !item.veg) return false;
+        if (dietFilter === "NONVEG" && item.veg) return false;
+        if (query && !item.name.toLowerCase().includes(query) && !(item.desc || "").toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      const list = document.getElementById("guest-menu-list");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">Koi dish nahi mili. Filter change karke dekhein.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-4 ${!item.inStock ? 'opacity-60' : ''}">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs">${item.veg ? '🟢' : '🔴'}</span>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900">${item.name}</h3>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">${item.desc || ''}</p>
+              <div class="font-extrabold text-sm text-slate-900 pt-0.5">₹${item.price}</div>
+            </div>
+            <div class="shrink-0">
+              ${!item.inStock ? `
+                <span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-3 py-1.5 rounded-xl">Out of Stock</span>
+              ` : qty === 0 ? `
+                <button onclick="updateCart(${item.id}, 1)"
+                  class="bg-amber-50 hover:bg-amber-500 text-amber-800 hover:text-slate-950 border border-amber-300 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer">
+                  + ADD
+                </button>
+              ` : `
+                <div class="inline-flex items-center bg-amber-500 text-slate-950 rounded-xl font-extrabold text-xs overflow-hidden shadow-sm">
+                  <button onclick="updateCart(${item.id}, -1)" class="px-3 py-2 hover:bg-amber-400 cursor-pointer">−</button>
+                  <span class="px-2.5 py-2">${qty}</span>
+                  <button onclick="updateCart(${item.id}, 1)" class="px-3 py-2 hover:bg-amber-400 cursor-pointer">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCart(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderGuestMenu();
+      renderCart();
+    }
+
+    function addQuickNote(text) {
+      const input = document.getElementById("order-note");
+      input.value = input.value ? `${input.value}, ${text}` : text;
+    }
+
+    function getCartDetails() {
+      const r = getActiveRestaurant();
+      let totalQty = 0;
+      let totalAmount = 0;
+      const list = [];
+      for (const [idStr, qty] of Object.entries(cart)) {
+        const item = r.menu.find(m => m.id === parseInt(idStr, 10));
+        if (item) {
+          totalQty += qty;
+          totalAmount += item.price * qty;
+          list.push({ id: item.id, name: item.name, qty, price: item.price, subtotal: item.price * qty });
+        }
+      }
+      return { totalQty, totalAmount, list };
+    }
+
+    function renderCart() {
+      const { totalAmount, list } = getCartDetails();
+      const container = document.getElementById("cart-items-container");
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-slate-400 text-xs py-3 text-center">Abhi cart khaali hai. Upar menu se dishes add karein.</p>`;
+      } else {
+        container.innerHTML = list.map(item => `
+          <div class="flex items-center justify-between gap-2 py-1">
+            <div>
+              <span class="font-bold text-slate-800">${item.qty} × ${item.name}</span>
+              <span class="text-xs text-slate-400 ml-1">(₹${item.price} each)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-900">₹${item.subtotal}</span>
+              <button onclick="updateCart(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs">−</button>
+              <button onclick="updateCart(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("cart-total-amount").textContent = `₹${totalAmount}`;
+      updateStickyBar();
+    }
+
+    function updateStickyBar() {
+      const { totalQty, totalAmount } = getCartDetails();
+      const bar = document.getElementById("sticky-cart-bar");
+      const guestVisible = !document.getElementById("tab-guest").classList.contains("hidden");
+      if (guestVisible && totalQty > 0) {
+        bar.classList.remove("hidden");
+        document.getElementById("sticky-cart-count").textContent = `${totalQty} item${totalQty > 1 ? 's' : ''} • Table ${currentTable}`;
+        document.getElementById("sticky-cart-total").textContent = `₹${totalAmount}`;
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function formatWhatsAppOrderMessage(orderObj) {
+      const r = getActiveRestaurant();
+      const lines = [
+        `*New Order — ${r.name}*`,
+        `Order ID: #${orderObj.id}`,
+        `Table: Table ${orderObj.table}`,
+        orderObj.guestName ? `Guest: ${orderObj.guestName}` : null,
+        `Time: ${orderObj.time}`,
+        ``,
+        `*Items:*`,
+        ...orderObj.items.map(i => `• ${i.qty} x ${i.name} = ₹${i.qty * i.price}`),
+        ``,
+        orderObj.note ? `Note: ${orderObj.note}` : null,
+        `Payment: ${orderObj.payment}`,
+        `*Total Amount: ₹${orderObj.total}*`
+      ].filter(Boolean);
+      return lines.join("\n");
+    }
+
+    function placeOrderAndOpenWhatsApp() {
+      const r = getActiveRestaurant();
+      const { totalQty, totalAmount, list } = getCartDetails();
+      if (totalQty === 0) {
+        alert("Pehle menu se kam se kam ek dish select karein!");
+        return;
+      }
+
+      const note = document.getElementById("order-note").value.trim();
+      const guestName = document.getElementById("guest-name").value.trim();
+      const payment = document.getElementById("payment-method").value;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const orderId = "AR-" + (100 + r.orders.length + 1);
+
+      const newOrder = {
+        id: orderId,
+        table: currentTable,
+        guestName,
+        time: timeStr,
+        status: "New",
+        note,
+        payment,
+        items: list.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        total: totalAmount
+      };
+
+      r.orders.unshift(newOrder);
+      saveState();
+
+      const phone = sanitizePhone(r.whatsapp);
+      const waText = formatWhatsAppOrderMessage(newOrder);
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`;
+
+      document.getElementById("last-order-id").textContent = `#${orderId}`;
+      document.getElementById("fallback-wa-link").href = waUrl;
+      document.getElementById("order-success-card").classList.remove("hidden");
+
+      cart = {};
+      document.getElementById("order-note").value = "";
+      renderGuestMenu();
+      renderCart();
+      renderKDS();
+      renderOwnerPanel();
+
+      window.open(waUrl, "_blank");
+    }
+
+    function resetToCurrentUrl() {
+      document.getElementById("base-url-input").value = getCleanBaseUrl();
+      renderTablesGrid();
+    }
+
+    function addNewTable() {
+      const r = getActiveRestaurant();
+      const nextNum = r.tables.length > 0 ? Math.max(...r.tables.map(t => t.number)) + 1 : 1;
+      r.tables.push({ number: nextNum, seats: 4, zone: "Main Hall" });
+      saveState();
+      populateTableSelect();
+      renderTablesGrid();
+      renderOwnerPanel();
+    }
+
+    function renderTablesGrid() {
+      const r = getActiveRestaurant();
+      const baseRaw = document.getElementById("base-url-input").value.trim() || getCleanBaseUrl();
+      const cleanBase = baseRaw.split("?")[0];
+      const grid = document.getElementById("tables-qr-grid");
+
+      grid.innerHTML = r.tables.map(t => {
+        const tableUrl = `${cleanBase}?table=${t.number}`;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col items-center text-center space-y-3">
+            <div class="w-full flex items-center justify-between text-xs">
+              <span class="font-extrabold text-slate-900">Table ${t.number}</span>
+              <span class="text-slate-500">${t.zone} • ${t.seats} seats</span>
+            </div>
+            <div id="qr-container-${t.number}" class="p-2 bg-white border border-slate-100 rounded-xl"></div>
+            <div class="w-full text-[10px] font-mono text-slate-500 truncate bg-slate-50 px-2 py-1 rounded">
+              ?table=${t.number}
+            </div>
+            <div class="w-full grid grid-cols-2 gap-2 pt-1 no-print">
+              <button onclick="openQrModal(${t.number}, '${tableUrl.replace(/'/g, "\\'")}')"
+                class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2 rounded-xl">
+                Stand Card
+              </button>
+              <button onclick="openGuestTable(${t.number})"
+                class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-2 rounded-xl">
+                Open Menu
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      r.tables.forEach(t => {
+        const el = document.getElementById(`qr-container-${t.number}`);
+        if (el) {
+          el.innerHTML = "";
+          new QRCode(el, {
+            text: `${cleanBase}?table=${t.number}`,
+            width: 120,
+            height: 120,
+            colorDark: "#0f172a",
+            colorLight: "#ffffff"
+          });
+        }
+      });
+    }
+
+    function openQrModal(tableNum, url) {
+      const r = getActiveRestaurant();
+      const t = r.tables.find(x => x.number === tableNum) || { number: tableNum, zone: "Main Hall", seats: 4 };
+      document.getElementById("modal-table-title").textContent = `Table ${t.number}`;
+      document.getElementById("modal-table-sub").textContent = `${t.zone} • ${t.seats} Seats`;
+      const box = document.getElementById("modal-qr-box");
+      box.innerHTML = "";
+      new QRCode(box, { text: url, width: 190, height: 190, colorDark: "#0f172a", colorLight: "#ffffff" });
+      document.getElementById("qr-modal").classList.remove("hidden");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.add("hidden");
+    }
+
+    function advanceOrderStatus(orderId) {
+      const r = getActiveRestaurant();
+      const order = r.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const flow = ["New", "Cooking", "Ready", "Served"];
+      order.status = flow[(flow.indexOf(order.status) + 1) % flow.length];
+      saveState();
+      renderKDS();
+    }
+
+    function renderKDS() {
+      const r = getActiveRestaurant();
+      const grid = document.getElementById("kds-tickets-grid");
+      grid.innerHTML = r.orders.map(o => {
+        const badgeClass =
+          o.status === "New" ? "bg-blue-100 text-blue-800" :
+          o.status === "Cooking" ? "bg-amber-100 text-amber-800" :
+          o.status === "Ready" ? "bg-emerald-100 text-emerald-800" :
+          "bg-slate-100 text-slate-600";
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <span class="font-extrabold text-lg">Table ${o.table}</span>
+                  <span class="text-xs text-slate-400 ml-2">#${o.id} • ${o.time}</span>
+                </div>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${badgeClass}">${o.status}</span>
+              </div>
+              <ul class="mt-3 space-y-1.5 text-sm">
+                ${o.items.map(i => `<li class="font-medium">${i.qty} × ${i.name}</li>`).join("")}
+              </ul>
+              ${o.note ? `<div class="mt-3 text-xs bg-amber-50 text-amber-900 px-3 py-1.5 rounded-lg font-medium">Note: ${o.note}</div>` : ""}
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-extrabold text-sm">₹${o.total}</span>
+              <button onclick="advanceOrderStatus('${o.id}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                Next Status ›
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const latest = r.orders[0];
+      document.getElementById("last-wa-message-preview").textContent = latest
+        ? formatWhatsAppOrderMessage(latest)
+        : "No orders yet.";
+    }
+
+    function toggleDishStock(id) {
+      const r = getActiveRestaurant();
+      const item = r.menu.find(m => m.id === id);
+      if (item) {
+        item.inStock = !item.inStock;
+        saveState();
+        renderOwnerPanel();
+        renderGuestMenu();
+      }
+    }
+
+    function editDishPrice(id) {
+      const r = getActiveRestaurant();
+      const item = r.menu.find(m => m.id === id);
+      if (!item) return;
+      const nextPriceRaw = prompt(`"${item.name}" ka naya price (₹) daalein:`, item.price);
+      if (nextPriceRaw === null) return;
+      const nextPrice = parseInt(nextPriceRaw, 10);
+      if (isNaN(nextPrice) || nextPrice <= 0) {
+        alert("Sahi price (₹) daalein.");
+        return;
+      }
+      item.price = nextPrice;
+      saveState();
+      renderOwnerPanel();
+      renderGuestMenu();
+      renderCart();
+    }
+
+    function deleteDish(id) {
+      const r = getActiveRestaurant();
+      r.menu = r.menu.filter(m => m.id !== id);
+      delete cart[id];
+      saveState();
+      renderCategoryTabs();
+      renderOwnerPanel();
+      renderGuestMenu();
+      renderCart();
+    }
+
+    function addNewDish() {
+      const r = getActiveRestaurant();
+      const name = document.getElementById("new-dish-name").value.trim();
+      const category = document.getElementById("new-dish-cat").value;
+      const veg = document.getElementById("new-dish-veg").value === "true";
+      const price = parseInt(document.getElementById("new-dish-price").value, 10);
+
+      if (!name || isNaN(price) || price <= 0) {
+        alert("Dish ka naam aur sahi price (₹) daalein.");
+        return;
+      }
+
+      const nextId = r.menu.length > 0 ? Math.max(...r.menu.map(m => m.id)) + 1 : 1;
+      r.menu.unshift({
+        id: nextId,
+        name,
+        category,
+        veg,
+        price,
+        desc: "Freshly prepared house specialty.",
+        inStock: true
+      });
+
+      document.getElementById("new-dish-name").value = "";
+      document.getElementById("new-dish-price").value = "";
+      saveState();
+      renderCategoryTabs();
+      renderOwnerPanel();
+      renderGuestMenu();
+    }
+
+    function renderOwnerPanel() {
+      const r = getActiveRestaurant();
+      const totalSales = r.orders.reduce((sum, o) => sum + o.total, 0);
+      document.getElementById("kpi-orders").textContent = r.orders.length;
+      document.getElementById("kpi-sales").textContent = `₹${totalSales.toLocaleString("en-IN")}`;
+      document.getElementById("kpi-tables").textContent = r.tables.length;
+
+      const tbody = document.getElementById("owner-menu-tbody");
+      tbody.innerHTML = r.menu.map(item => `
+        <tr>
+          <td class="py-3 pr-4 font-bold">${item.veg ? '🟢' : '🔴'} ${item.name}</td>
+          <td class="py-3 pr-4 text-slate-500">${item.category}</td>
+          <td class="py-3 pr-4 font-extrabold">₹${item.price}</td>
+          <td class="py-3 pr-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${item.inStock ? 'In Stock' : 'Out of Stock'}
+            </span>
+          </td>
+          <td class="py-3 text-right space-x-3 whitespace-nowrap">
+            <button onclick="editDishPrice(${item.id})" class="text-xs font-bold text-blue-700 hover:underline">Edit Price</button>
+            <button onclick="toggleDishStock(${item.id})" class="text-xs font-bold text-amber-700 hover:underline">Toggle Stock</button>
+            <button onclick="deleteDish(${item.id})" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function loadRestaurantIntoAdminForm(id) {
+      const r = restaurants.find(x => x.id === id) || getActiveRestaurant();
+      document.getElementById("admin-edit-rest-select").value = r.id;
+      document.getElementById("edit-rest-name").value = r.name || "";
+      document.getElementById("edit-rest-tagline").value = r.tagline || "";
+      document.getElementById("edit-rest-owner").value = r.owner || "";
+      document.getElementById("edit-rest-whatsapp").value = r.whatsapp || "";
+      document.getElementById("edit-rest-upi").value = r.upi || "";
+      document.getElementById("edit-rest-city").value = r.city || "";
+      document.getElementById("edit-rest-address").value = r.address || "";
+      document.getElementById("edit-rest-plan").value = r.plan || "Plan 2 — Complete Setup (₹24,999)";
+      document.getElementById("edit-rest-status").value = r.status || "Active";
+    }
+
+    function saveEditedRestaurantDetails() {
+      const targetId = document.getElementById("admin-edit-rest-select").value || activeRestId;
+      const r = restaurants.find(x => x.id === targetId);
+      if (!r) return;
+
+      const nextName = document.getElementById("edit-rest-name").value.trim();
+      if (!nextName) {
+        alert("Restaurant name zaroori hai.");
+        return;
+      }
+
+      r.name = nextName;
+      r.tagline = document.getElementById("edit-rest-tagline").value.trim();
+      r.owner = document.getElementById("edit-rest-owner").value.trim();
+      r.whatsapp = sanitizePhone(document.getElementById("edit-rest-whatsapp").value);
+      r.upi = document.getElementById("edit-rest-upi").value.trim();
+      r.city = document.getElementById("edit-rest-city").value.trim();
+      r.address = document.getElementById("edit-rest-address").value.trim();
+      r.plan = document.getElementById("edit-rest-plan").value;
+      r.status = document.getElementById("edit-rest-status").value;
+
+      activeRestId = r.id;
+      saveState();
+      syncAllUI();
+
+      const msg = document.getElementById("admin-save-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
+    function createNewRestaurant() {
+      const name = document.getElementById("add-rest-name").value.trim();
+      const owner = document.getElementById("add-rest-owner").value.trim();
+      const whatsapp = sanitizePhone(document.getElementById("add-rest-whatsapp").value);
+      const city = document.getElementById("add-rest-city").value.trim();
+
+      if (!name) {
+        alert("Naye restaurant ka naam daalein.");
+        return;
+      }
+
+      const id = "rest-" + Date.now();
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 14) || "restaurant";
+      restaurants.push({
+        id,
+        name,
+        tagline: "Fresh Flavours, Smart Table Ordering",
+        owner: owner || "Restaurant Owner",
+        whatsapp,
+        upi: `${slug}@upi`,
+        city: city || "India",
+        address: "",
+        plan: "Plan 2 — Complete Setup (₹24,999)",
+        status: "Active",
+        menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
+        tables: JSON.parse(JSON.stringify(DEFAULT_TABLES)),
+        orders: []
+      });
+
+      document.getElementById("add-rest-name").value = "";
+      document.getElementById("add-rest-owner").value = "";
+      document.getElementById("add-rest-whatsapp").value = "";
+      document.getElementById("add-rest-city").value = "";
+
+      activeRestId = id;
+      saveState();
+      syncAllUI();
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("admin-total-rests").textContent = restaurants.length;
+      loadRestaurantIntoAdminForm(activeRestId);
+
+      const tbody = document.getElementById("admin-restaurants-tbody");
+      tbody.innerHTML = restaurants.map(r => {
+        const isCurrent = r.id === activeRestId;
+        return `
+          <tr class="${isCurrent ? 'bg-amber-50/50' : ''}">
+            <td class="py-3 pr-4">
+              <div class="font-bold text-slate-900">${r.name} ${isCurrent ? '<span class="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full ml-1">Active</span>' : ''}</div>
+              <div class="text-xs text-slate-500">${r.tagline || ''}</div>
+            </td>
+            <td class="py-3 pr-4 text-xs">
+              <div class="font-semibold">${r.owner || '—'}</div>
+              <div class="text-slate-500">${r.city || '—'}</div>
+            </td>
+            <td class="py-3 pr-4 text-xs font-mono">
+              <div>${formatPhoneDisplay(sanitizePhone(r.whatsapp))}</div>
+              <div class="text-slate-500">${r.upi || '—'}</div>
+            </td>
+            <td class="py-3 pr-4 text-xs">
+              <div class="font-semibold">${r.plan || '—'}</div>
+              <span class="inline-block mt-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full ${r.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.status || 'Active'}</span>
+            </td>
+            <td class="py-3 text-right space-x-2 whitespace-nowrap">
+              <button onclick="selectActiveRestaurant('${r.id}'); loadRestaurantIntoAdminForm('${r.id}');" class="text-xs font-bold text-amber-700 hover:underline">Select & Edit</button>
+              <button onclick="selectActiveRestaurant('${r.id}'); switchTab('owner');" class="text-xs font-bold text-blue-700 hover:underline">Owner Panel</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function resetAllDemoData() {
+      localStorage.removeItem("aarya_restaurants_v2");
+      localStorage.removeItem("aarya_active_rest_v2");
+      location.reload();
+    }
+
+    init();
+  </script>
+</body>
+</html>
