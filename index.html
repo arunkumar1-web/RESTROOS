@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aarya Restaurant — QR Ordering, Owner & Admin Platform</title>
+  <title>RESTROOS — Restaurant Management Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -26,9 +26,9 @@
         <!-- Brand Logo Only -->
         <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('sales')">
           <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-            <span id="brand-initial">A</span>
+            <span>R</span>
           </div>
-          <span id="nav-rest-name" class="font-bold text-slate-900 text-sm sm:text-base whitespace-nowrap">Aarya Restaurant</span>
+          <span class="font-extrabold text-slate-900 text-sm sm:text-base whitespace-nowrap tracking-tight">RESTROOS</span>
         </div>
 
         <!-- Tabs -->
@@ -53,11 +53,10 @@
           </button>
         </nav>
 
-        <!-- Direct WhatsApp CTA -->
-        <a id="nav-wa-link" href="https://wa.me/918298717243?text=Namaste%2C%20mujhe%20Aarya%20Restaurant%20QR%20Ordering%20system%20ke%20baare%20mein%20jankari%20chahiye."
-           target="_blank" rel="noopener"
-           class="hidden xl:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
-          <span>WhatsApp</span>
+        <!-- Direct Email Onboarding CTA -->
+        <a href="mailto:arunkumar991040@gmail.com?subject=RESTROOS%20-%20New%20Restaurant%20Onboarding%20Request"
+           class="hidden xl:inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+          <span>Email RESTROOS</span>
         </a>
       </div>
     </div>
@@ -65,7 +64,7 @@
 
   <!-- GUEST MODE BANNER (Only shown when opened via ?table=N) -->
   <div id="guest-only-bar" class="hidden bg-amber-950 text-amber-100 text-xs py-2 px-4 text-center no-print">
-    <span>Scanning Table QR Mode • Direct WhatsApp Ordering Active</span>
+    <span>Scanning Table QR Mode • Direct Restaurant WhatsApp Ordering Active</span>
     <button onclick="exitGuestMode()" class="ml-3 underline text-amber-300 hover:text-white font-medium">
       Switch to Sales / Menu View
     </button>
@@ -74,33 +73,35 @@
   <!-- MAIN CONTENT CONTAINER -->
   <main class="flex-1">
 
-    <!-- ==================== TAB 1: SALES & PRICING WEBSITE ==================== -->
+    <!-- ==================== TAB 1: SALES, ONBOARDING REQUEST & PRICING ==================== -->
     <section id="tab-sales" class="tab-section">
       <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
-                <span>Zero App Download • Direct Table QR to WhatsApp & Kitchen</span>
+              <div class="inline-flex flex-wrap items-center gap-2 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                <span>RESTROOS • Restaurant Management Platform</span>
               </div>
               <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                Table par QR lagao, <span class="text-amber-400">seedha phone se order</span> aur WhatsApp alert pao.
+                Apne restaurant ko digital banayein — <span class="text-amber-400">table QR order seedha owner ke WhatsApp par.</span>
               </h1>
+              <p class="text-amber-300 font-bold text-base sm:text-xl">
+                Manage Smart. Serve Better. Grow Faster.
+              </p>
               <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                Apne restaurant ko smart banayein. Guest table QR scan karke menu dekhta hai, order karta hai, kitchen screen par ticket aata hai, aur aapko WhatsApp par turant order detail milti hai.
+                RESTROOS ke saath har restaurant ka apna Owner Panel, apna WhatsApp ordering number, live digital menu, aur kitchen board hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
               </p>
               <div class="flex flex-wrap gap-3 pt-2">
                 <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
                   Try Live Table 1 Menu
                 </button>
-                <a id="hero-wa-link" href="https://wa.me/918298717243?text=Namaste%2C%20mujhe%20QR%20Table%20Ordering%20System%20ka%20setup%20karwana%20hai."
-                   target="_blank" rel="noopener"
-                   class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition inline-flex items-center gap-2">
-                  <span>Book Setup on WhatsApp (<span id="hero-wa-phone">+91 8298717243</span>)</span>
-                </a>
+                <button onclick="document.getElementById('onboarding-request-box').scrollIntoView({behavior:'smooth'})"
+                        class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
+                  Request Digital Setup
+                </button>
               </div>
               <p class="text-xs text-slate-400">
-                * Active restaurant demo: <strong id="sales-active-rest" class="text-slate-200">Aarya Restaurant</strong>. Har restaurant ke Owner ID & Password Platform Admin se create/manage hote hain.
+                * Platform: <strong class="text-slate-200">RESTROOS</strong> • Category: <strong class="text-slate-200">Restaurant Management Platform</strong> • Contact: <strong class="text-slate-200">arunkumar991040@gmail.com</strong>
               </p>
             </div>
 
@@ -108,27 +109,27 @@
               <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">How It Works</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">How RESTROOS Works</span>
                     <h3 class="font-bold text-lg">4 Simple Steps</h3>
                   </div>
-                  <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">5-Min Demo</span>
+                  <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Owner-First</span>
                 </div>
                 <ol class="space-y-3 text-sm">
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
-                    <div><strong>Guest Scans Table QR:</strong> Bina koi app download kiye seedha menu khulta hai.</div>
+                    <div><strong>Restaurant Request:</strong> Naya restaurant apni details bhar kar request bhejta hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
-                    <div><strong>Selects Dishes & Notes:</strong> "Less spicy" ya custom note ke saath order place karta hai.</div>
+                    <div><strong>Owner ID & WhatsApp Setup:</strong> Restaurant name, owner ID/pass aur owner ka WhatsApp number set hota hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
-                    <div><strong>WhatsApp & Kitchen Ticket:</strong> Order seedha restaurant WhatsApp aur kitchen board par jaata hai.</div>
+                    <div><strong>Guest Scans Table QR:</strong> Guest menu se order karta hai aur ticket kitchen board par aata hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
-                    <div><strong>Direct Payment:</strong> Paisa seedha restaurant ke counter ya UPI QR par aata hai.</div>
+                    <div><strong>Order Goes to Owner WhatsApp:</strong> Order seedha usi restaurant ke owner ke WhatsApp par jaata hai.</div>
                   </li>
                 </ol>
               </div>
@@ -141,7 +142,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Simple & Transparent Plans</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Restaurant QR Setup & Care Pricing</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">RESTROOS Setup & Care Pricing</h2>
           <p class="text-slate-600 text-sm mt-2">
             Apne restaurant ke size ke hisaab se plan chunein. All prices exclude GST (18% if applicable).
           </p>
@@ -163,11 +164,10 @@
                 <li>✓ Easy price & item updates</li>
               </ul>
             </div>
-            <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%201%20(Digital%20QR%20Menu%20-%20%E2%82%B94%2C999)%20mein%20interest%20hai."
-               target="_blank" rel="noopener"
-               class="mt-6 block text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
-              Choose Plan 1
-            </a>
+            <button type="button" onclick="prefillOnboardingPlan('Plan 1 — Starter (₹4,999)')"
+                    class="mt-6 block w-full text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer">
+              Request Plan 1
+            </button>
           </div>
 
           <div class="bg-white rounded-2xl border-2 border-amber-500 p-6 shadow-lg flex flex-col justify-between relative">
@@ -176,24 +176,23 @@
             </span>
             <div>
               <div class="text-xs font-bold uppercase text-amber-600">Plan 2 • Complete Setup</div>
-              <h3 class="text-xl font-bold mt-1">Full QR Ordering + Kitchen + WhatsApp</h3>
+              <h3 class="text-xl font-bold mt-1">Full QR Ordering + Kitchen + Owner WhatsApp</h3>
               <div class="mt-4 flex items-baseline gap-1">
                 <span class="text-3xl font-extrabold">₹24,999</span>
                 <span class="text-xs text-slate-500">one-time setup + training</span>
               </div>
               <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
                 <li>✓ Everything in Plan 1 (up to 20 Table QRs)</li>
-                <li>✓ Live Guest Cart, Cooking Notes & Direct UPI QR</li>
+                <li>✓ Orders go directly to Restaurant Owner's WhatsApp</li>
                 <li>✓ Kitchen Display Screen (New / Cooking / Ready)</li>
-                <li>✓ WhatsApp Order Alerts & Daily Sales Summary</li>
-                <li>✓ Restaurant-wise Owner Credentials & Admin</li>
+                <li>✓ Dedicated Owner Login & Restaurant Profile</li>
+                <li>✓ Platform Admin Onboarding & Credential Control</li>
               </ul>
             </div>
-            <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%202%20(Complete%20QR%20Ordering%20Setup%20-%20%E2%82%B924%2C999)%20book%20karna%20hai."
-               target="_blank" rel="noopener"
-               class="mt-6 block text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">
-              Book Complete Setup
-            </a>
+            <button type="button" onclick="prefillOnboardingPlan('Plan 2 — Complete Setup (₹24,999)')"
+                    class="mt-6 block w-full text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+              Request Complete Setup
+            </button>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
@@ -208,20 +207,116 @@
                 <li>✓ Cloud hosting & SSL security</li>
                 <li>✓ Nightly automated database backups</li>
                 <li>✓ Up to 10 menu & price updates every month</li>
-                <li>✓ Priority phone & WhatsApp support (10 AM–10 PM)</li>
+                <li>✓ Priority support via arunkumar991040@gmail.com</li>
               </ul>
             </div>
-            <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%203%20(Monthly%20Care%20Plan%20-%20%E2%82%B92%2C499%2Fmo)%20ke%20baare%20mein%20jaanna%20hai."
-               target="_blank" rel="noopener"
-               class="mt-6 block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
-              Ask About Care Plan
-            </a>
+            <button type="button" onclick="prefillOnboardingPlan('Plan 3 — Care Plan (₹2,499/mo)')"
+                    class="mt-6 block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer">
+              Request Care Plan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW RESTAURANT DIGITAL ONBOARDING REQUEST FORM (SENDS TO arunkumar991040@gmail.com) -->
+      <div id="onboarding-request-box" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">RESTROOS • Digital Onboarding Request</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Apne Restaurant Ko Digital Banane Ki Request Bhejein</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Niche apni restaurant details fill karke submit karein — request seedha <strong class="text-slate-900">arunkumar991040@gmail.com</strong> par bheji jayegi.
+            </p>
+          </div>
+
+          <form onsubmit="submitOnboardingRequest(event)" class="space-y-4 text-xs sm:text-sm">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="req-rest-name" class="block font-bold text-slate-700 mb-1">Restaurant Name *</label>
+                <input id="req-rest-name" type="text" required placeholder="e.g. Spice Darbar Kitchen"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="req-owner-name" class="block font-bold text-slate-700 mb-1">Owner Full Name *</label>
+                <input id="req-owner-name" type="text" required placeholder="e.g. Vikram Sharma"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="req-whatsapp" class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Will Go Here) *</label>
+                <input id="req-whatsapp" type="text" required placeholder="e.g. 919876543210"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
+              </div>
+              <div>
+                <label for="req-contact-email" class="block font-bold text-slate-700 mb-1">Owner / Restaurant Email *</label>
+                <input id="req-contact-email" type="email" required placeholder="owner@restaurant.com"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="req-city" class="block font-bold text-slate-700 mb-1">City & State *</label>
+                <input id="req-city" type="text" required placeholder="e.g. Hyderabad, Telangana"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="req-tables" class="block font-bold text-slate-700 mb-1">Approximate Tables Count</label>
+                <input id="req-tables" type="number" min="1" placeholder="e.g. 12"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="req-plan" class="block font-bold text-slate-700 mb-1">Preferred Plan</label>
+                <select id="req-plan" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 outline-none focus:border-amber-500 bg-white">
+                  <option value="Plan 2 — Complete Setup (₹24,999)">Plan 2 — Complete Setup (₹24,999)</option>
+                  <option value="Plan 1 — Starter (₹4,999)">Plan 1 — Starter (₹4,999)</option>
+                  <option value="Plan 3 — Care Plan (₹2,499/mo)">Plan 3 — Care Plan (₹2,499/mo)</option>
+                </select>
+              </div>
+              <div>
+                <label for="req-upi" class="block font-bold text-slate-700 mb-1">Restaurant UPI ID (Optional)</label>
+                <input id="req-upi" type="text" placeholder="e.g. spicedarbar@upi"
+                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
+              </div>
+            </div>
+
+            <div>
+              <label for="req-notes" class="block font-bold text-slate-700 mb-1">Address / Menu & Setup Notes</label>
+              <textarea id="req-notes" rows="3" placeholder="Address, cuisine type, ya koi extra requirement likhein..."
+                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span class="text-xs text-slate-500">
+                Direct Recipient: <strong class="text-slate-800">arunkumar991040@gmail.com</strong>
+              </span>
+              <button type="submit"
+                      class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl shadow-md transition cursor-pointer">
+                Submit Request to arunkumar991040@gmail.com
+              </button>
+            </div>
+          </form>
+
+          <!-- Request Summary & Direct Mailto Fallback -->
+          <div id="onboarding-result-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                Request Prepared for arunkumar991040@gmail.com
+              </span>
+              <div class="flex gap-2">
+                <button type="button" onclick="copyOnboardingSummary()"
+                        class="bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold px-3 py-1 rounded-lg cursor-pointer">
+                  Copy Details
+                </button>
+                <a id="onboarding-mailto-link" href="mailto:arunkumar991040@gmail.com"
+                   class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-lg">
+                  Open Email App
+                </a>
+              </div>
+            </div>
+            <pre id="onboarding-summary-text" class="bg-white border border-emerald-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-wrap font-mono"></pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: GUEST MOBILE MENU & DIRECT WHATSAPP ORDER ==================== -->
+    <!-- ==================== TAB 2: GUEST MOBILE MENU & OWNER WHATSAPP ORDER ==================== -->
     <section id="tab-guest" class="tab-section hidden">
       <div class="max-w-2xl mx-auto px-4 py-6 pb-32">
         <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-2xl p-5 shadow-md">
@@ -232,8 +327,8 @@
                 <span>•</span>
                 <span id="guest-zone-badge">Main Hall</span>
               </div>
-              <h1 id="guest-rest-name" class="text-2xl font-extrabold tracking-tight">Aarya Restaurant</h1>
-              <p id="guest-rest-tagline" class="text-amber-100 text-xs sm:text-sm mt-0.5">Fresh Flavours, Smart Table Ordering</p>
+              <h1 id="guest-rest-name" class="text-2xl font-extrabold tracking-tight">Restaurant</h1>
+              <p id="guest-rest-tagline" class="text-amber-100 text-xs sm:text-sm mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
             </div>
             <div class="text-right no-print">
               <label for="table-select" class="block text-[10px] uppercase tracking-wider text-amber-100 mb-1">Table</label>
@@ -305,22 +400,22 @@
 
             <button onclick="placeOrderAndOpenWhatsApp()"
                     class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
-              <span>Order on WhatsApp (<span id="guest-wa-btn-phone">+91 8298717243</span>)</span>
+              <span>Order to Owner WhatsApp (<span id="guest-wa-btn-phone">—</span>)</span>
             </button>
           </div>
         </div>
 
         <div id="order-success-card" class="hidden mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Order Ready for WhatsApp</span>
-            <span id="last-order-id" class="text-xs font-bold bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">#AR-101</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Order Sent to Restaurant Owner WhatsApp</span>
+            <span id="last-order-id" class="text-xs font-bold bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">#ORD-101</span>
           </div>
           <p class="text-xs text-emerald-900">
-            Aapka order ticket kitchen board par add ho gaya hai aur WhatsApp link tayyar hai:
+            Aapka order ticket kitchen board par add ho gaya hai aur restaurant owner ke WhatsApp link tayyar hai:
           </p>
-          <a id="fallback-wa-link" href="https://wa.me/918298717243" target="_blank" rel="noopener"
+          <a id="fallback-wa-link" href="#" target="_blank" rel="noopener"
              class="inline-flex items-center justify-center w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs">
-            Open WhatsApp Again
+            Open Owner WhatsApp Again
           </a>
         </div>
       </div>
@@ -353,7 +448,7 @@
             <div>
               <h2 class="text-xl font-extrabold">Table QR Code Generator (Zero 404 Safe)</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Active restaurant (<strong id="qr-rest-name">Aarya Restaurant</strong>) ke liye table QR codes generate aur print karein.
+                Active restaurant (<strong id="qr-rest-name">Restaurant</strong>) ke liye table QR codes generate aur print karein.
               </p>
             </div>
             <div class="flex gap-2">
@@ -377,7 +472,7 @@
                 </button>
               </div>
               <p id="url-warning" class="hidden text-xs text-amber-700 mt-1.5 font-medium">
-                Note: Abhi local/preview file khuli hai. GitHub Pages link open karke "Use Current URL" dabayein.
+                Note: Abhi local/preview file khuli hai. Live URL open karke "Use Current URL" dabayein.
               </p>
             </div>
             <div>
@@ -398,7 +493,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-xl font-extrabold">Live Kitchen Display System (KDS)</h2>
-            <p class="text-xs sm:text-sm text-slate-600">Active restaurant: <strong id="kds-rest-name">Aarya Restaurant</strong></p>
+            <p class="text-xs sm:text-sm text-slate-600">Active restaurant: <strong id="kds-rest-name">Restaurant</strong></p>
           </div>
           <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
             + Place Test Order
@@ -409,8 +504,8 @@
 
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-base">WhatsApp Order Message Format (<span id="kds-wa-phone">+91 8298717243</span>)</h3>
-            <span id="kds-wa-badge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">wa.me/918298717243</span>
+            <h3 class="font-bold text-base">Owner WhatsApp Order Message (<span id="kds-wa-phone">—</span>)</h3>
+            <span id="kds-wa-badge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">wa.me</span>
           </div>
           <pre id="last-wa-message-preview" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto whitespace-pre-wrap font-mono"></pre>
         </div>
@@ -422,10 +517,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Restaurant Owner Workspace (Authenticated)</span>
-            <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Aarya Restaurant — Owner Panel</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
+            <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Apne restaurant ki details, menu, item price, aur stock status yahan se dekhein aur manage karein.
+              Aapke restaurant ki details, WhatsApp ordering number, menu, prices, aur stock yahan load hain.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -435,17 +530,54 @@
           </div>
         </div>
 
-        <!-- Restaurant Profile & Credentials Card (Inside Owner Panel Only) -->
+        <!-- Restaurant Profile & Credentials Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h3 class="font-extrabold text-base sm:text-lg">My Restaurant Details & Credentials</h3>
-              <p class="text-xs text-slate-500">Aapke restaurant ki profile, login credentials aur contact details yahan dikh rahi hain.</p>
+              <p class="text-xs text-slate-500">Login karte hi aapke restaurant ki profile aur owner WhatsApp details yahan dikhti hain.</p>
             </div>
             <span id="owner-status-pill" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Active</span>
           </div>
 
           <div id="owner-rest-details-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm"></div>
+
+          <!-- Owner Editable Restaurant Details Form -->
+          <div class="pt-3 border-t border-slate-100 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Update My Restaurant Details</h4>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Restaurant Name</label>
+                <input id="owner-edit-name" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tagline</label>
+                <input id="owner-edit-tagline" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Owner Name</label>
+                <input id="owner-edit-owner" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Target)</label>
+                <input id="owner-edit-whatsapp" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-mono" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">UPI ID</label>
+                <input id="owner-edit-upi" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-mono" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">City & Address</label>
+                <input id="owner-edit-city" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-3">
+              <span id="owner-save-msg" class="text-xs font-bold text-emerald-700 hidden">✓ Restaurant details updated!</span>
+              <button onclick="saveOwnerRestaurantProfile()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+                Save Restaurant Profile
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -463,7 +595,7 @@
           </div>
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div class="text-xs text-slate-500 font-semibold">Owner WhatsApp Line</div>
-            <div id="kpi-wa" class="text-lg font-extrabold text-amber-600 mt-1">+91 8298717243</div>
+            <div id="kpi-wa" class="text-lg font-extrabold text-amber-600 mt-1">—</div>
           </div>
         </div>
 
@@ -516,10 +648,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Super / Platform Admin Control (Authenticated)</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants Management & Credentials Editor</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">RESTROOS • Super / Platform Admin Control</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs & WhatsApp Routing</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Yahan se aap saare restaurants ko manage kar sakte hain, unki koi bhi detail ya Owner Login ID & Password create/update kar sakte hain.
+              Yahan se aap naya restaurant create karte waqt sabhi details + owner ka WhatsApp number + login ID/password set kar sakte hain.
             </p>
           </div>
           <div class="flex items-center gap-3">
@@ -532,12 +664,68 @@
           </div>
         </div>
 
+        <!-- Create New Restaurant + Full Owner Details & WhatsApp -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold">Create New Restaurant & Owner Credentials (Fill All Details)</h3>
+            <p class="text-xs text-slate-500">Jo WhatsApp number yahan fill karenge, usi restaurant owner ke WhatsApp par orders jayenge.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Restaurant Name *</label>
+              <input id="add-rest-name" type="text" placeholder="e.g. Royal Biryani House" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner Name *</label>
+              <input id="add-rest-owner" type="text" placeholder="e.g. Rajesh Verma" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Go Here) *</label>
+              <input id="add-rest-whatsapp" type="text" placeholder="e.g. 919876543210" class="w-full border border-emerald-300 bg-emerald-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner Login ID *</label>
+              <input id="add-rest-owner-id" type="text" placeholder="e.g. royal_owner" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner Password *</label>
+              <input id="add-rest-owner-pass" type="text" placeholder="e.g. Royal@123" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">UPI ID</label>
+              <input id="add-rest-upi" type="text" placeholder="e.g. royalbiryani@upi" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">City & State</label>
+              <input id="add-rest-city" type="text" placeholder="e.g. Hyderabad, Telangana" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Address / Zone</label>
+              <input id="add-rest-address" type="text" placeholder="e.g. Banjara Hills Road No 2" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Subscription Plan</label>
+              <select id="add-rest-plan" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white">
+                <option value="Plan 2 — Complete Setup (₹24,999)">Plan 2 — Complete Setup (₹24,999)</option>
+                <option value="Plan 1 — Starter (₹4,999)">Plan 1 — Starter (₹4,999)</option>
+                <option value="Plan 3 — Care Plan (₹2,499/mo)">Plan 3 — Care Plan (₹2,499/mo)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <span id="admin-create-msg" class="text-xs font-bold text-emerald-700 hidden">✓ New restaurant & owner account created!</span>
+            <button onclick="createNewRestaurant()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer ml-auto">
+              + Create Restaurant & Owner Account
+            </button>
+          </div>
+        </div>
+
         <!-- Edit Selected Restaurant Full Details + Owner Credentials Form -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h3 class="text-lg font-extrabold">Edit Restaurant Details & Owner Login Credentials</h3>
-              <p class="text-xs text-slate-500">Jo restaurant select karenge, uski saari details aur owner ka login ID/password yahan update ho sakta hai.</p>
+              <h3 class="text-lg font-extrabold">Edit Existing Restaurant Details & Owner Credentials</h3>
+              <p class="text-xs text-slate-500">Kisi bhi restaurant ki detail, owner WhatsApp number, ya login ID/password yahan se update karein.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="admin-edit-rest-select" class="text-xs font-bold text-slate-700">Select Restaurant:</label>
@@ -560,27 +748,27 @@
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Owner Login ID (Unique)</label>
-              <input id="edit-rest-owner-id" type="text" placeholder="e.g. aarya_owner" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+              <input id="edit-rest-owner-id" type="text" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Owner Password</label>
-              <input id="edit-rest-owner-pass" type="text" placeholder="Set owner password" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+              <input id="edit-rest-owner-pass" type="text" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">WhatsApp Order Number (with country code)</label>
-              <input id="edit-rest-whatsapp" type="text" placeholder="918298717243" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
+              <label class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Go Here)</label>
+              <input id="edit-rest-whatsapp" type="text" class="w-full border border-emerald-300 bg-emerald-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">UPI ID</label>
-              <input id="edit-rest-upi" type="text" placeholder="restaurant@upi" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
+              <input id="edit-rest-upi" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">City / Location</label>
-              <input id="edit-rest-city" type="text" placeholder="Hyderabad, Telangana" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+              <input id="edit-rest-city" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Address / Zone Notes</label>
-              <input id="edit-rest-address" type="text" placeholder="Main Road, Near Metro..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+              <input id="edit-rest-address" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Subscription Plan</label>
@@ -607,24 +795,6 @@
           </div>
         </div>
 
-        <!-- Add New Restaurant + Create Owner Login ID & Password Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h3 class="text-lg font-extrabold">Create New Restaurant & Owner Login Credentials</h3>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
-            <input id="add-rest-name" type="text" placeholder="New Restaurant Name *" class="border border-slate-200 rounded-xl px-3.5 py-2" />
-            <input id="add-rest-owner" type="text" placeholder="Owner Full Name" class="border border-slate-200 rounded-xl px-3.5 py-2" />
-            <input id="add-rest-owner-id" type="text" placeholder="Create Owner Login ID (e.g. spice_owner)" class="border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono" />
-            <input id="add-rest-owner-pass" type="text" placeholder="Create Owner Password (e.g. Pass@123)" class="border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono" />
-            <input id="add-rest-whatsapp" type="text" placeholder="WhatsApp (e.g. 918298717243)" class="border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
-            <input id="add-rest-city" type="text" placeholder="City (e.g. Hyderabad)" class="border border-slate-200 rounded-xl px-3.5 py-2" />
-          </div>
-          <div class="flex justify-end">
-            <button onclick="createNewRestaurant()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
-              + Create Restaurant & Access
-            </button>
-          </div>
-        </div>
-
         <!-- All Restaurants Directory Table -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <h3 class="text-lg font-extrabold mb-4">All Restaurants & Owner Credentials Directory</h3>
@@ -635,7 +805,7 @@
                   <th class="py-2.5 pr-4">Restaurant</th>
                   <th class="py-2.5 pr-4">Owner & City</th>
                   <th class="py-2.5 pr-4">Owner Login ID & Password</th>
-                  <th class="py-2.5 pr-4">WhatsApp & Plan</th>
+                  <th class="py-2.5 pr-4">Owner WhatsApp & Plan</th>
                   <th class="py-2.5 text-right">Manage</th>
                 </tr>
               </thead>
@@ -653,7 +823,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-slate-200 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Protected Access</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">RESTROOS • Protected Access</span>
           <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900">Panel Login</h3>
         </div>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none px-2">✕</button>
@@ -682,7 +852,7 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600 space-y-0.5">
           <div><strong>Platform Admin ID:</strong> <code class="font-mono font-bold">arunkumar991040@gmail.com</code></div>
           <div><strong>Platform Admin Pass:</strong> <code class="font-mono font-bold">Arunk@#99104013</code></div>
-          <div class="text-[10px] text-slate-500 pt-0.5">Restaurant owners ke ID & Password Platform Admin se create hote hain (Default Aarya Owner: <code class="font-mono">aarya_owner</code> / <code class="font-mono">aarya123</code>).</div>
+          <div class="text-[10px] text-slate-500 pt-0.5">Restaurant owners ke ID, Password aur WhatsApp number Platform Admin se create/update hote hain.</div>
         </div>
 
         <div class="flex gap-2 pt-1">
@@ -700,8 +870,8 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 no-print">
     <div>
-      <strong id="footer-rest-name">Aarya Restaurant</strong> • QR Table Ordering, Owner & Admin System • WhatsApp Support:
-      <a id="footer-wa-link" href="https://wa.me/918298717243" target="_blank" rel="noopener" class="text-emerald-700 font-bold hover:underline">+91 8298717243</a>
+      <strong>RESTROOS</strong> • Restaurant Management Platform • Manage Smart. Serve Better. Grow Faster. •
+      <a href="mailto:arunkumar991040@gmail.com" class="text-amber-700 font-bold hover:underline">arunkumar991040@gmail.com</a>
     </div>
   </footer>
 
@@ -709,14 +879,14 @@
   <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center border-4 border-amber-400 shadow-2xl space-y-4">
       <div>
-        <h3 id="modal-rest-name" class="text-2xl font-extrabold text-slate-900">Aarya Restaurant</h3>
-        <p class="text-xs text-slate-500 mt-0.5">Scan • Order on Phone • Zero App Needed</p>
+        <h3 id="modal-rest-name" class="text-2xl font-extrabold text-slate-900">Restaurant</h3>
+        <p id="modal-rest-tagline" class="text-xs text-slate-500 mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
       </div>
       <div id="modal-qr-box" class="flex justify-center py-2"></div>
       <div>
         <div id="modal-table-title" class="text-3xl font-extrabold text-slate-900">Table 1</div>
         <p id="modal-table-sub" class="text-xs text-slate-500 mt-1">Main Hall • 4 Seats</p>
-        <p class="text-xs text-slate-600 mt-2">Apne phone camera se QR scan karein, dishes select karein aur seedha WhatsApp par order bhejein.</p>
+        <p class="text-xs text-slate-600 mt-2">Apne phone camera se QR scan karein, dishes select karein aur seedha restaurant WhatsApp par order bhejein.</p>
       </div>
       <div class="flex gap-2 pt-2 no-print">
         <button onclick="window.print()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs">
@@ -730,6 +900,13 @@
   </div>
 
   <script>
+    const PLATFORM_INFO = {
+      brand: "RESTROOS",
+      category: "Restaurant Management Platform",
+      email: "arunkumar991040@gmail.com",
+      tagline: "Manage Smart. Serve Better. Grow Faster."
+    };
+
     const PLATFORM_ADMIN_AUTH = {
       id: "arunkumar991040@gmail.com",
       password: "Arunk@#99104013"
@@ -762,7 +939,7 @@
 
     const DEFAULT_ORDERS = [
       {
-        id: "AR-101",
+        id: "ORD-101",
         table: 3,
         time: "7:05 PM",
         status: "Cooking",
@@ -775,7 +952,7 @@
         total: 678
       },
       {
-        id: "AR-102",
+        id: "ORD-102",
         table: 5,
         time: "7:10 PM",
         status: "New",
@@ -793,7 +970,7 @@
       {
         id: "rest-aarya",
         name: "Aarya Restaurant",
-        tagline: "Fresh Flavours, Smart Table Ordering",
+        tagline: PLATFORM_INFO.tagline,
         owner: "Aarya Hospitality",
         ownerAuth: {
           userId: "aarya_owner",
@@ -811,10 +988,19 @@
       }
     ];
 
+    function sanitizePhone(raw) {
+      return (raw || "").replace(/\D/g, "");
+    }
+
     function normalizeRestaurantRecord(r, index) {
       const slug = (r.name || `rest${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${index + 1}`;
       return {
         ...r,
+        tagline: r.tagline || PLATFORM_INFO.tagline,
+        whatsapp: sanitizePhone(r.whatsapp),
+        menu: Array.isArray(r.menu) && r.menu.length > 0 ? r.menu : JSON.parse(JSON.stringify(DEFAULT_MENU)),
+        tables: Array.isArray(r.tables) && r.tables.length > 0 ? r.tables : JSON.parse(JSON.stringify(DEFAULT_TABLES)),
+        orders: Array.isArray(r.orders) ? r.orders : [],
         ownerAuth: {
           userId: (r.ownerAuth && r.ownerAuth.userId) ? r.ownerAuth.userId : `${slug}_owner`,
           password: (r.ownerAuth && r.ownerAuth.password) ? r.ownerAuth.password : `${slug}123`
@@ -822,9 +1008,19 @@
       };
     }
 
-    let rawRestaurants = JSON.parse(localStorage.getItem("aarya_restaurants_v3")) || JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS));
+    let rawRestaurants = JSON.parse(
+      localStorage.getItem("restroos_restaurants_v5") ||
+      localStorage.getItem("restroos_restaurants_v4") ||
+      localStorage.getItem("aarya_restaurants_v3")
+    ) || JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS));
+
     let restaurants = rawRestaurants.map(normalizeRestaurantRecord);
-    let activeRestId = localStorage.getItem("aarya_active_rest_v3") || restaurants[0].id;
+    let activeRestId =
+      localStorage.getItem("restroos_active_rest_v5") ||
+      localStorage.getItem("restroos_active_rest_v4") ||
+      localStorage.getItem("aarya_active_rest_v3") ||
+      restaurants[0].id;
+
     let cart = {};
     let currentTable = 1;
     let activeCategory = "All";
@@ -832,13 +1028,13 @@
     let isDirectGuestMode = false;
     let pendingProtectedTab = null;
 
-    let sessionAuth = JSON.parse(sessionStorage.getItem("aarya_session_auth_v1") || "null") || {
+    let sessionAuth = JSON.parse(sessionStorage.getItem("restroos_session_auth_v3") || "null") || {
       role: null,
       boundRestId: null
     };
 
     function persistSession() {
-      sessionStorage.setItem("aarya_session_auth_v1", JSON.stringify(sessionAuth));
+      sessionStorage.setItem("restroos_session_auth_v3", JSON.stringify(sessionAuth));
     }
 
     function hasOwnerAccessForActive() {
@@ -854,11 +1050,11 @@
     function openAuthModal(targetRole) {
       pendingProtectedTab = targetRole;
       if (targetRole === "admin") {
-        document.getElementById("auth-modal-title").textContent = "Platform Admin Login";
+        document.getElementById("auth-modal-title").textContent = "RESTROOS Admin Login";
         document.getElementById("auth-modal-desc").textContent = "Platform Admin open karne ke liye Admin ID aur Password daalein.";
       } else {
         document.getElementById("auth-modal-title").textContent = "Restaurant Owner Login";
-        document.getElementById("auth-modal-desc").textContent = "Apne restaurant ka Owner Login ID aur Password daalein.";
+        document.getElementById("auth-modal-desc").textContent = "Apne restaurant ka Owner Login ID aur Password daalein. Login ke baad aapke restaurant ki details aur WhatsApp config load hogi.";
       }
       document.getElementById("auth-username").value = "";
       document.getElementById("auth-password").value = "";
@@ -895,8 +1091,9 @@
 
       if (pendingProtectedTab === "owner") {
         const matchedRest = restaurants.find(r =>
-          (r.ownerAuth && r.ownerAuth.userId === enteredId && r.ownerAuth.password === enteredPass) ||
-          (r.ownerAuth && r.ownerAuth.userId.toLowerCase() === enteredId.toLowerCase() && r.ownerAuth.password === enteredPass)
+          r.ownerAuth &&
+          (r.ownerAuth.userId === enteredId || r.ownerAuth.userId.toLowerCase() === enteredId.toLowerCase()) &&
+          r.ownerAuth.password === enteredPass
         );
 
         if (matchedRest) {
@@ -936,26 +1133,74 @@
     }
 
     function saveState() {
-      localStorage.setItem("aarya_restaurants_v3", JSON.stringify(restaurants));
-      localStorage.setItem("aarya_active_rest_v3", activeRestId);
-    }
-
-    function sanitizePhone(raw) {
-      const digits = (raw || "").replace(/\D/g, "");
-      return digits || "918298717243";
+      localStorage.setItem("restroos_restaurants_v5", JSON.stringify(restaurants));
+      localStorage.setItem("restroos_active_rest_v5", activeRestId);
     }
 
     function formatPhoneDisplay(digits) {
-      return digits.startsWith("91") && digits.length === 12
-        ? `+91 ${digits.slice(2)}`
-        : `+${digits}`;
+      const clean = sanitizePhone(digits);
+      if (!clean) return "Not Set";
+      return clean.startsWith("91") && clean.length === 12
+        ? `+91 ${clean.slice(2)}`
+        : `+${clean}`;
     }
 
     function getCleanBaseUrl() {
       if (window.location.protocol === "file:") {
-        return "https://arunkumar1-web.github.io/aarya_restaurants_v1/";
+        return "https://arunkumar1-web.github.io/restroos/";
       }
       return window.location.origin + window.location.pathname;
+    }
+
+    function prefillOnboardingPlan(planText) {
+      document.getElementById("req-plan").value = planText;
+      document.getElementById("onboarding-request-box").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("req-rest-name").focus(), 200);
+    }
+
+    function submitOnboardingRequest(event) {
+      event.preventDefault();
+      const restName = document.getElementById("req-rest-name").value.trim();
+      const ownerName = document.getElementById("req-owner-name").value.trim();
+      const whatsapp = sanitizePhone(document.getElementById("req-whatsapp").value);
+      const contactEmail = document.getElementById("req-contact-email").value.trim();
+      const city = document.getElementById("req-city").value.trim();
+      const tablesCount = document.getElementById("req-tables").value.trim() || "Not specified";
+      const plan = document.getElementById("req-plan").value;
+      const upi = document.getElementById("req-upi").value.trim() || "Not provided";
+      const notes = document.getElementById("req-notes").value.trim() || "None";
+
+      const bodyLines = [
+        `Platform: ${PLATFORM_INFO.brand} (${PLATFORM_INFO.category})`,
+        `Tagline: ${PLATFORM_INFO.tagline}`,
+        ``,
+        `--- New Restaurant Onboarding Request ---`,
+        `Restaurant Name: ${restName}`,
+        `Owner Name: ${ownerName}`,
+        `Owner WhatsApp Number: ${formatPhoneDisplay(whatsapp)} (${whatsapp})`,
+        `Contact Email: ${contactEmail}`,
+        `City & State: ${city}`,
+        `Approximate Tables: ${tablesCount}`,
+        `Selected Plan: ${plan}`,
+        `UPI ID: ${upi}`,
+        `Notes / Address: ${notes}`
+      ];
+
+      const bodyText = bodyLines.join("\n");
+      const subjectText = `RESTROOS Onboarding Request - ${restName} (${city})`;
+      const mailtoUrl = `mailto:${PLATFORM_INFO.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+
+      document.getElementById("onboarding-summary-text").textContent = bodyText;
+      document.getElementById("onboarding-mailto-link").href = mailtoUrl;
+      document.getElementById("onboarding-result-box").classList.remove("hidden");
+
+      window.location.href = mailtoUrl;
+    }
+
+    function copyOnboardingSummary() {
+      const txt = document.getElementById("onboarding-summary-text").textContent;
+      navigator.clipboard?.writeText(txt);
+      alert("Request details copied! Aap arunkumar991040@gmail.com par paste karke bhej sakte hain.");
     }
 
     function selectActiveRestaurant(id) {
@@ -978,7 +1223,7 @@
     }
 
     function syncRestaurantSelectors() {
-      const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name} (${formatPhoneDisplay(r.whatsapp)})</option>`).join("");
       const el = document.getElementById("admin-edit-rest-select");
       if (el) {
         el.innerHTML = optionsHtml;
@@ -988,37 +1233,28 @@
 
     function syncBranding() {
       const r = getActiveRestaurant();
-      const phone = sanitizePhone(r.whatsapp);
-      const phoneDisp = formatPhoneDisplay(phone);
-      const waBase = `https://wa.me/${phone}`;
-
-      document.getElementById("brand-initial").textContent = (r.name || "A").charAt(0).toUpperCase();
-      document.getElementById("nav-rest-name").textContent = r.name;
-      document.getElementById("nav-wa-link").href = waBase;
-
-      document.getElementById("hero-wa-link").href = `${waBase}?text=${encodeURIComponent("Namaste, mujhe QR Table Ordering System ka setup karwana hai.")}`;
-      document.getElementById("hero-wa-phone").textContent = phoneDisp;
-      document.getElementById("sales-active-rest").textContent = r.name;
+      const ownerPhone = sanitizePhone(r.whatsapp);
+      const ownerPhoneDisp = formatPhoneDisplay(ownerPhone);
+      const waBase = ownerPhone ? `https://wa.me/${ownerPhone}` : "#";
 
       document.getElementById("guest-rest-name").textContent = r.name;
-      document.getElementById("guest-rest-tagline").textContent = r.tagline || "Fresh Flavours, Smart Table Ordering";
-      document.getElementById("guest-wa-btn-phone").textContent = phoneDisp;
+      document.getElementById("guest-rest-tagline").textContent = r.tagline || PLATFORM_INFO.tagline;
+      document.getElementById("guest-wa-btn-phone").textContent = ownerPhoneDisp;
 
       document.getElementById("qr-rest-name").textContent = r.name;
       document.getElementById("upi-id-input").value = r.upi || "";
 
       document.getElementById("kds-rest-name").textContent = r.name;
-      document.getElementById("kds-wa-phone").textContent = phoneDisp;
-      document.getElementById("kds-wa-badge").textContent = `wa.me/${phone}`;
+      document.getElementById("kds-wa-phone").textContent = ownerPhoneDisp;
+      document.getElementById("kds-wa-badge").textContent = ownerPhone ? `wa.me/${ownerPhone}` : "WhatsApp Not Set";
 
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
-      document.getElementById("owner-panel-sub").textContent = "Apne restaurant ki details, menu, item price, aur stock status yahan se dekhein aur manage karein.";
-      document.getElementById("kpi-wa").textContent = phoneDisp;
+      document.getElementById("owner-panel-sub").textContent = `Orders go to Owner WhatsApp: ${ownerPhoneDisp} • Menu, prices & details managed here.`;
+      document.getElementById("kpi-wa").textContent = ownerPhoneDisp;
 
-      document.getElementById("footer-rest-name").textContent = r.name;
-      document.getElementById("footer-wa-link").href = waBase;
-      document.getElementById("footer-wa-link").textContent = phoneDisp;
       document.getElementById("modal-rest-name").textContent = r.name;
+      document.getElementById("modal-rest-tagline").textContent = r.tagline || PLATFORM_INFO.tagline;
+      document.getElementById("fallback-wa-link").href = waBase;
     }
 
     function init() {
@@ -1296,6 +1532,12 @@
 
     function placeOrderAndOpenWhatsApp() {
       const r = getActiveRestaurant();
+      const ownerPhone = sanitizePhone(r.whatsapp);
+      if (!ownerPhone) {
+        alert(`${r.name} ka Owner WhatsApp number set nahi hai. Kripya Platform Admin ya Owner Panel mein WhatsApp number update karein.`);
+        return;
+      }
+
       const { totalQty, totalAmount, list } = getCartDetails();
       if (totalQty === 0) {
         alert("Pehle menu se kam se kam ek dish select karein!");
@@ -1307,7 +1549,7 @@
       const payment = document.getElementById("payment-method").value;
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const orderId = "AR-" + (100 + r.orders.length + 1);
+      const orderId = "ORD-" + (100 + r.orders.length + 1);
 
       const newOrder = {
         id: orderId,
@@ -1324,9 +1566,8 @@
       r.orders.unshift(newOrder);
       saveState();
 
-      const phone = sanitizePhone(r.whatsapp);
       const waText = formatWhatsAppOrderMessage(newOrder);
-      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`;
+      const waUrl = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(waText)}`;
 
       document.getElementById("last-order-id").textContent = `#${orderId}`;
       document.getElementById("fallback-wa-link").href = waUrl;
@@ -1545,6 +1786,36 @@
       renderGuestMenu();
     }
 
+    function saveOwnerRestaurantProfile() {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
+      const r = getActiveRestaurant();
+      const nextName = document.getElementById("owner-edit-name").value.trim();
+      const nextWa = sanitizePhone(document.getElementById("owner-edit-whatsapp").value);
+
+      if (!nextName) {
+        alert("Restaurant name zaroori hai.");
+        return;
+      }
+      if (!nextWa) {
+        alert("Owner WhatsApp number zaroori hai taaki orders wahan aa sakein.");
+        return;
+      }
+
+      r.name = nextName;
+      r.tagline = document.getElementById("owner-edit-tagline").value.trim() || PLATFORM_INFO.tagline;
+      r.owner = document.getElementById("owner-edit-owner").value.trim();
+      r.whatsapp = nextWa;
+      r.upi = document.getElementById("owner-edit-upi").value.trim();
+      r.city = document.getElementById("owner-edit-city").value.trim();
+
+      saveState();
+      syncAllUI();
+
+      const msg = document.getElementById("owner-save-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
     function renderOwnerPanel() {
       if (!hasOwnerAccessForActive()) return;
       const r = getActiveRestaurant();
@@ -1576,13 +1847,20 @@
           <div class="text-xs text-slate-900 mt-0.5">ID: <strong>${auth.userId}</strong></div>
           <div class="text-xs text-amber-900 mt-0.5">Pass: <strong>${auth.password}</strong></div>
         </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-          <div class="text-[11px] text-slate-500 font-semibold">WhatsApp, UPI & Plan</div>
-          <div class="font-mono font-bold text-slate-900 text-xs mt-0.5">${formatPhoneDisplay(sanitizePhone(r.whatsapp))}</div>
+        <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3">
+          <div class="text-[11px] text-emerald-800 font-semibold">Owner WhatsApp, UPI & Plan</div>
+          <div class="font-mono font-bold text-emerald-950 text-xs mt-0.5">${formatPhoneDisplay(r.whatsapp)}</div>
           <div class="font-mono text-xs text-slate-600 mt-0.5">${r.upi || "—"}</div>
           <div class="text-[11px] text-slate-500 mt-0.5">${r.plan || "—"}</div>
         </div>
       `;
+
+      document.getElementById("owner-edit-name").value = r.name || "";
+      document.getElementById("owner-edit-tagline").value = r.tagline || "";
+      document.getElementById("owner-edit-owner").value = r.owner || "";
+      document.getElementById("owner-edit-whatsapp").value = r.whatsapp || "";
+      document.getElementById("owner-edit-upi").value = r.upi || "";
+      document.getElementById("owner-edit-city").value = r.city || "";
 
       const tbody = document.getElementById("owner-menu-tbody");
       tbody.innerHTML = r.menu.map(item => `
@@ -1629,6 +1907,7 @@
       const nextName = document.getElementById("edit-rest-name").value.trim();
       const nextOwnerId = document.getElementById("edit-rest-owner-id").value.trim();
       const nextOwnerPass = document.getElementById("edit-rest-owner-pass").value.trim();
+      const nextWhatsapp = sanitizePhone(document.getElementById("edit-rest-whatsapp").value);
 
       if (!nextName) {
         alert("Restaurant name zaroori hai.");
@@ -1636,6 +1915,10 @@
       }
       if (!nextOwnerId || !nextOwnerPass) {
         alert("Owner Login ID aur Password dono zaroori hain.");
+        return;
+      }
+      if (!nextWhatsapp) {
+        alert("Owner WhatsApp number zaroori hai taaki orders wahan ja sakein.");
         return;
       }
 
@@ -1646,10 +1929,10 @@
       }
 
       r.name = nextName;
-      r.tagline = document.getElementById("edit-rest-tagline").value.trim();
+      r.tagline = document.getElementById("edit-rest-tagline").value.trim() || PLATFORM_INFO.tagline;
       r.owner = document.getElementById("edit-rest-owner").value.trim();
       r.ownerAuth = { userId: nextOwnerId, password: nextOwnerPass };
-      r.whatsapp = sanitizePhone(document.getElementById("edit-rest-whatsapp").value);
+      r.whatsapp = nextWhatsapp;
       r.upi = document.getElementById("edit-rest-upi").value.trim();
       r.city = document.getElementById("edit-rest-city").value.trim();
       r.address = document.getElementById("edit-rest-address").value.trim();
@@ -1669,37 +1952,38 @@
       if (!hasAdminAccess()) return openAuthModal("admin");
       const name = document.getElementById("add-rest-name").value.trim();
       const owner = document.getElementById("add-rest-owner").value.trim();
+      const whatsapp = sanitizePhone(document.getElementById("add-rest-whatsapp").value);
       const rawOwnerId = document.getElementById("add-rest-owner-id").value.trim();
       const rawOwnerPass = document.getElementById("add-rest-owner-pass").value.trim();
-      const whatsapp = sanitizePhone(document.getElementById("add-rest-whatsapp").value);
+      const upi = document.getElementById("add-rest-upi").value.trim();
       const city = document.getElementById("add-rest-city").value.trim();
+      const address = document.getElementById("add-rest-address").value.trim();
+      const plan = document.getElementById("add-rest-plan").value;
 
-      if (!name) {
-        alert("Naye restaurant ka naam daalein.");
+      if (!name || !owner || !whatsapp || !rawOwnerId || !rawOwnerPass) {
+        alert("Restaurant Name, Owner Name, Owner WhatsApp Number, Owner Login ID aur Password — sabhi zaroori fields fill karein.");
+        return;
+      }
+
+      if (restaurants.some(x => x.ownerAuth && x.ownerAuth.userId.toLowerCase() === rawOwnerId.toLowerCase())) {
+        alert("Yeh Owner Login ID pehle se मौजूद hai. Dusri unique Login ID daalein.");
         return;
       }
 
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${restaurants.length + 1}`;
-      const ownerId = rawOwnerId || `${slug}_owner`;
-      const ownerPass = rawOwnerPass || `${slug}123`;
-
-      if (restaurants.some(x => x.ownerAuth && x.ownerAuth.userId.toLowerCase() === ownerId.toLowerCase())) {
-        alert("Yeh Owner Login ID pehle se मौजूद hai. Dusri Login ID daalein.");
-        return;
-      }
-
       const id = "rest-" + Date.now();
+
       restaurants.push({
         id,
         name,
-        tagline: "Fresh Flavours, Smart Table Ordering",
-        owner: owner || "Restaurant Owner",
-        ownerAuth: { userId: ownerId, password: ownerPass },
+        tagline: PLATFORM_INFO.tagline,
+        owner,
+        ownerAuth: { userId: rawOwnerId, password: rawOwnerPass },
         whatsapp,
-        upi: `${slug}@upi`,
+        upi: upi || `${slug}@upi`,
         city: city || "India",
-        address: "",
-        plan: "Plan 2 — Complete Setup (₹24,999)",
+        address: address || "",
+        plan,
         status: "Active",
         menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
         tables: JSON.parse(JSON.stringify(DEFAULT_TABLES)),
@@ -1708,14 +1992,20 @@
 
       document.getElementById("add-rest-name").value = "";
       document.getElementById("add-rest-owner").value = "";
+      document.getElementById("add-rest-whatsapp").value = "";
       document.getElementById("add-rest-owner-id").value = "";
       document.getElementById("add-rest-owner-pass").value = "";
-      document.getElementById("add-rest-whatsapp").value = "";
+      document.getElementById("add-rest-upi").value = "";
       document.getElementById("add-rest-city").value = "";
+      document.getElementById("add-rest-address").value = "";
 
       activeRestId = id;
       saveState();
       syncAllUI();
+
+      const msg = document.getElementById("admin-create-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
     }
 
     function renderAdminPanel() {
@@ -1731,7 +2021,7 @@
           <tr class="${isCurrent ? 'bg-amber-50/50' : ''}">
             <td class="py-3 pr-4">
               <div class="font-bold text-slate-900">${r.name} ${isCurrent ? '<span class="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full ml-1">Active</span>' : ''}</div>
-              <div class="text-xs text-slate-500">${r.tagline || ''}</div>
+              <div class="text-xs text-slate-500">${r.address || r.tagline || ''}</div>
             </td>
             <td class="py-3 pr-4 text-xs">
               <div class="font-semibold">${r.owner || '—'}</div>
@@ -1742,7 +2032,7 @@
               <div>Pass: <strong class="text-amber-800">${auth.password}</strong></div>
             </td>
             <td class="py-3 pr-4 text-xs">
-              <div class="font-mono">${formatPhoneDisplay(sanitizePhone(r.whatsapp))}</div>
+              <div class="font-mono font-bold text-emerald-800">${formatPhoneDisplay(r.whatsapp)}</div>
               <div class="text-slate-500">${r.plan || '—'}</div>
             </td>
             <td class="py-3 text-right space-x-2 whitespace-nowrap">
@@ -1755,9 +2045,13 @@
     }
 
     function resetAllDemoData() {
+      localStorage.removeItem("restroos_restaurants_v5");
+      localStorage.removeItem("restroos_active_rest_v5");
+      localStorage.removeItem("restroos_restaurants_v4");
+      localStorage.removeItem("restroos_active_rest_v4");
       localStorage.removeItem("aarya_restaurants_v3");
       localStorage.removeItem("aarya_active_rest_v3");
-      sessionStorage.removeItem("aarya_session_auth_v1");
+      sessionStorage.removeItem("restroos_session_auth_v3");
       location.reload();
     }
 
