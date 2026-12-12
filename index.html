@@ -56,9 +56,6 @@
           <button onclick="switchTab('qr')" data-tab="qr" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
             QR & Tables
           </button>
-          <button onclick="switchTab('kds')" data-tab="kds" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-            Kitchen & WhatsApp
-          </button>
           <button onclick="switchTab('owner')" data-tab="owner" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
             🔒 Owner Panel
           </button>
@@ -103,7 +100,7 @@
                 Manage Smart. Serve Better. Grow Faster.
               </p>
               <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                RESTROOS ke saath har restaurant ka apna Owner Panel, apna WhatsApp ordering number, live digital menu, aur Google Review boost flow hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
+                RESTROOS ke saath har restaurant ka apna Owner Panel, live digital menu, aur Google Review boost flow hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
               </p>
               <div class="flex flex-wrap gap-3 pt-2">
                 <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
@@ -135,11 +132,11 @@
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
-                    <div><strong>Owner ID, WhatsApp & Review Link:</strong> Restaurant name, owner ID/pass, WhatsApp number aur Google Review link set hota hai.</div>
+                    <div><strong>Owner ID & Review Link:</strong> Restaurant name, owner ID/pass, aur Google Review link set hota hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
-                    <div><strong>Action 1 — Smart Ordering:</strong> Guest table QR scan karke order banata hai jo seedha owner WhatsApp par jaata hai.</div>
+                    <div><strong>Action 1 — Smart Ordering:</strong> Guest table QR scan karke menu dekhta hai aur aasani se order place karta hai.</div>
                   </li>
                   <li class="flex gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
@@ -190,15 +187,15 @@
             </span>
             <div>
               <div class="text-xs font-bold uppercase text-amber-600">Plan 2 • Complete Setup</div>
-              <h3 class="text-xl font-bold mt-1">QR Ordering + Google Reviews + Owner WhatsApp</h3>
+              <h3 class="text-xl font-bold mt-1">QR Ordering + Google Reviews + Owner Panel</h3>
               <div class="mt-4 flex items-baseline gap-1">
                 <span class="text-3xl font-extrabold">₹24,999</span>
                 <span class="text-xs text-slate-500">one-time setup + training</span>
               </div>
               <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
                 <li>✓ Dual-purpose Table QR: Ordering + Google Reviews</li>
-                <li>✓ Orders go directly to Restaurant Owner's WhatsApp</li>
-                <li>✓ Kitchen Display Screen (New / Cooking / Ready)</li>
+                <li>✓ Instant table order summary & order tracking</li>
+                <li>✓ Dish photos, discounts & direct quantity input</li>
                 <li>✓ Dedicated Owner Login & Restaurant Profile</li>
                 <li>✓ Platform Admin Onboarding & Credential Control</li>
               </ul>
@@ -256,8 +253,8 @@
                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
               </div>
               <div>
-                <label for="req-whatsapp" class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Will Go Here) *</label>
-                <input id="req-whatsapp" type="text" required placeholder="e.g. 919876543210"
+                <label for="req-contact-phone" class="block font-bold text-slate-700 mb-1">Owner Phone Number *</label>
+                <input id="req-contact-phone" type="text" required placeholder="e.g. 9876543210"
                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
               </div>
               <div>
@@ -387,7 +384,7 @@
 
         <div id="guest-menu-list" class="mt-4 space-y-3"></div>
 
-        <!-- ACTION 1 CHECKOUT: ORDER TO OWNER WHATSAPP -->
+        <!-- ACTION 1 CHECKOUT: PLACE ORDER -->
         <div id="checkout-box" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
@@ -434,25 +431,21 @@
               <span id="cart-total-amount" class="text-xl font-extrabold text-slate-900">₹0</span>
             </div>
 
-            <button onclick="placeOrderAndOpenWhatsApp()"
+            <button onclick="placeOrder()"
                     class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
-              <span>Order to Owner WhatsApp (<span id="guest-wa-btn-phone">—</span>)</span>
+              <span>Place Order</span>
             </button>
           </div>
         </div>
 
-        <div id="order-success-card" class="hidden mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+        <div id="order-success-card" class="hidden mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Order Sent to Restaurant Owner WhatsApp</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Order Confirmed</span>
             <span id="last-order-id" class="text-xs font-bold bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">#ORD-101</span>
           </div>
-          <p class="text-xs text-emerald-900">
-            Aapka order ticket kitchen board par add ho gaya hai aur restaurant owner ke WhatsApp link tayyar hai:
+          <p id="last-order-summary-line" class="text-xs text-emerald-900">
+            Aapka order successfully place ho gaya hai.
           </p>
-          <a id="fallback-wa-link" href="#" target="_blank" rel="noopener"
-             class="inline-flex items-center justify-center w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs">
-            Open Owner WhatsApp Again
-          </a>
         </div>
 
         <!-- ACTION 2: GOOGLE REVIEW BOOSTER CARD -->
@@ -502,9 +495,9 @@
                     class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl">
               Review
             </button>
-            <button onclick="placeOrderAndOpenWhatsApp()"
+            <button onclick="placeOrder()"
                     class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl cursor-pointer">
-              Send on WhatsApp ›
+              Place Order ›
             </button>
           </div>
         </div>
@@ -558,32 +551,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: KITCHEN DISPLAY (KDS) & WHATSAPP PREVIEW ==================== -->
-    <section id="tab-kds" class="tab-section hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-extrabold">Live Kitchen Display System (KDS)</h2>
-            <p class="text-xs sm:text-sm text-slate-600">Active restaurant: <strong id="kds-rest-name">Restaurant</strong></p>
-          </div>
-          <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
-            + Place Test Order
-          </button>
-        </div>
-
-        <div id="kds-tickets-grid" class="grid md:grid-cols-3 gap-5"></div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-base">Owner WhatsApp Order Message (<span id="kds-wa-phone">—</span>)</h3>
-            <span id="kds-wa-badge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">wa.me</span>
-          </div>
-          <pre id="last-wa-message-preview" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto whitespace-pre-wrap font-mono"></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: RESTAURANT OWNER PANEL (AUTH REQUIRED) ==================== -->
+    <!-- ==================== TAB 4: RESTAURANT OWNER PANEL (AUTH REQUIRED) ==================== -->
     <section id="tab-owner" class="tab-section hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
@@ -591,7 +559,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
             <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Aapke restaurant ki details, WhatsApp ordering number, Google Review link, menu, food photos, prices, aur stock yahan load hain.
+              Aapke restaurant ki details, Google Review link, menu, food photos, discounts, aur stock yahan load hain.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -606,7 +574,7 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h3 class="font-extrabold text-base sm:text-lg">My Restaurant Details & Credentials</h3>
-              <p class="text-xs text-slate-500">Login karte hi aapke restaurant ki profile, owner WhatsApp aur Google Review link yahan dikhti hain.</p>
+              <p class="text-xs text-slate-500">Login karte hi aapke restaurant ki profile aur Google Review link yahan dikhti hain.</p>
             </div>
             <span id="owner-status-pill" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Active</span>
           </div>
@@ -630,8 +598,8 @@
                 <input id="owner-edit-owner" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Target)</label>
-                <input id="owner-edit-whatsapp" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-mono" />
+                <label class="block font-bold text-slate-700 mb-1">Contact Phone Number</label>
+                <input id="owner-edit-phone" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-mono" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">UPI ID</label>
@@ -655,7 +623,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div class="text-xs text-slate-500 font-semibold">Orders Logged</div>
             <div id="kpi-orders" class="text-2xl font-extrabold mt-1">0</div>
@@ -668,43 +636,41 @@
             <div class="text-xs text-slate-500 font-semibold">Active Tables</div>
             <div id="kpi-tables" class="text-2xl font-extrabold mt-1">0</div>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-xs text-slate-500 font-semibold">Owner WhatsApp Line</div>
-            <div id="kpi-wa" class="text-lg font-extrabold text-amber-600 mt-1">—</div>
-          </div>
         </div>
 
-        <!-- ADD NEW MENU ITEM WITH FOOD IMAGE UPLOAD -->
+        <!-- ADD NEW MENU ITEM WITH ORIGINAL PRICE, DISCOUNT % & FOOD IMAGE UPLOAD -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-extrabold text-lg">Add New Menu Item & Dish Photo</h3>
-              <p class="text-xs text-slate-500">Apni dish ka naam, price aur photo upload karein — guest menu mein dish ke saath turant dikhegi.</p>
+              <h3 class="font-extrabold text-lg">Add New Menu Item, Discount & Dish Photo</h3>
+              <p class="text-xs text-slate-500">Original Price (₹) aur Discount % daalein — final price automatically calculate hoga aur guest menu mein strike-through price + OFF badge ke saath dikhega.</p>
             </div>
           </div>
 
-          <div class="grid sm:grid-cols-6 gap-3">
-            <input id="new-dish-name" type="text" placeholder="Dish name (e.g. Paneer Butter Masala)" class="sm:col-span-2 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
-            <select id="new-dish-cat" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+          <div class="grid sm:grid-cols-12 gap-3">
+            <input id="new-dish-name" type="text" placeholder="Dish name (e.g. McSaver Burger)" class="sm:col-span-3 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+            <select id="new-dish-cat" class="sm:col-span-3 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
               <option value="Starters & Kebabs">Starters & Kebabs</option>
               <option value="Biryanis & Rice">Biryanis & Rice</option>
               <option value="Curries & Breads">Curries & Breads</option>
               <option value="Beverages & Desserts">Beverages & Desserts</option>
             </select>
-            <select id="new-dish-veg" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+            <select id="new-dish-veg" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
               <option value="true">🟢 Veg</option>
               <option value="false">🔴 Non-Veg</option>
             </select>
-            <input id="new-dish-price" type="number" placeholder="Price ₹" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
-            <button onclick="addNewDish()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
-              + Add Dish
-            </button>
+            <input id="new-dish-price" type="number" min="1" step="any" oninput="updateNewDishFinalPreview()" placeholder="Original ₹" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
+            <input id="new-dish-discount" type="number" min="0" max="99" step="any" oninput="updateNewDishFinalPreview()" placeholder="Disc %" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
           </div>
 
           <div class="grid sm:grid-cols-12 gap-3 items-center pt-1">
-            <div class="sm:col-span-8">
-              <input id="new-dish-desc" type="text" placeholder="Short description (optional, e.g. Rich creamy gravy with soft paneer cubes)"
+            <div class="sm:col-span-5">
+              <input id="new-dish-desc" type="text" placeholder="Short description (e.g. Enjoy New McSaver McAloo Tikki)"
                      class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-3 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs">
+              <span class="text-slate-600 font-semibold">After Discount: </span>
+              <strong id="new-dish-final-preview" class="text-slate-900 text-sm">₹0</strong>
             </div>
             <div class="sm:col-span-4 flex items-center gap-3">
               <label class="flex-1 flex items-center justify-between gap-2 border border-dashed border-amber-400 bg-amber-50/40 hover:bg-amber-50 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer">
@@ -718,14 +684,17 @@
                   ✕
                 </button>
               </div>
+              <button onclick="addNewDish()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">
+                + Add
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- MANAGE MENU, PHOTOS, PRICES & STOCK -->
+        <!-- MANAGE MENU, PHOTOS, DISCOUNTS & STOCK -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="font-extrabold text-lg">Manage Menu, Photos, Prices & Stock</h3>
+            <h3 class="font-extrabold text-lg">Manage Menu, Photos, Discounts & Stock</h3>
             <button onclick="resetAllDemoData()" class="text-xs text-rose-600 hover:underline font-semibold">Reset Default Demo Data</button>
           </div>
           <input id="row-dish-photo-input" type="file" accept="image/*" onchange="handleRowDishImageUpload(event)" class="hidden" />
@@ -736,7 +705,7 @@
                   <th class="py-2.5 pr-4">Photo</th>
                   <th class="py-2.5 pr-4">Dish</th>
                   <th class="py-2.5 pr-4">Category</th>
-                  <th class="py-2.5 pr-4">Price (₹)</th>
+                  <th class="py-2.5 pr-4">Price & Discount</th>
                   <th class="py-2.5 pr-4">Stock Status</th>
                   <th class="py-2.5 text-right">Actions</th>
                 </tr>
@@ -754,9 +723,9 @@
         <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-amber-400">RESTROOS • Super / Platform Admin Control</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs, WhatsApp & Google Reviews</h2>
+            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs & Google Reviews</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Yahan se aap naya restaurant create karte waqt sabhi details + owner ka WhatsApp number + login ID/password + Google Review link set kar sakte hain.
+              Yahan se aap naya restaurant create karte waqt sabhi details + login ID/password + Google Review link set kar sakte hain.
             </p>
           </div>
           <div class="flex items-center gap-3">
@@ -769,11 +738,11 @@
           </div>
         </div>
 
-        <!-- Create New Restaurant + Full Owner Details & WhatsApp -->
+        <!-- Create New Restaurant + Full Owner Details -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div>
             <h3 class="text-lg font-extrabold">Create New Restaurant & Owner Credentials (Fill All Details)</h3>
-            <p class="text-xs text-slate-500">Jo WhatsApp number yahan fill karenge, usi restaurant owner ke WhatsApp par orders jayenge.</p>
+            <p class="text-xs text-slate-500">Naye restaurant ki profile, login credentials aur Google Review link yahan se banayein.</p>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
             <div>
@@ -785,8 +754,8 @@
               <input id="add-rest-owner" type="text" placeholder="e.g. Rajesh Verma" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Go Here) *</label>
-              <input id="add-rest-whatsapp" type="text" placeholder="e.g. 919876543210" class="w-full border border-emerald-300 bg-emerald-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+              <label class="block font-bold text-slate-700 mb-1">Contact Phone Number</label>
+              <input id="add-rest-phone" type="text" placeholder="e.g. 9876543210" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Owner Login ID *</label>
@@ -834,7 +803,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <h3 class="text-lg font-extrabold">Edit Existing Restaurant Details & Owner Credentials</h3>
-              <p class="text-xs text-slate-500">Kisi bhi restaurant ki detail, owner WhatsApp number, Google Review link, ya login ID/password yahan se update karein.</p>
+              <p class="text-xs text-slate-500">Kisi bhi restaurant ki detail, Google Review link, ya login ID/password yahan se update karein.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="admin-edit-rest-select" class="text-xs font-bold text-slate-700">Select Restaurant:</label>
@@ -864,8 +833,8 @@
               <input id="edit-rest-owner-pass" type="text" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Owner WhatsApp Number (Orders Go Here)</label>
-              <input id="edit-rest-whatsapp" type="text" class="w-full border border-emerald-300 bg-emerald-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+              <label class="block font-bold text-slate-700 mb-1">Contact Phone Number</label>
+              <input id="edit-rest-phone" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">UPI ID</label>
@@ -918,7 +887,7 @@
                   <th class="py-2.5 pr-4">Restaurant</th>
                   <th class="py-2.5 pr-4">Owner & City</th>
                   <th class="py-2.5 pr-4">Owner Login ID & Password</th>
-                  <th class="py-2.5 pr-4">Owner WhatsApp & Plan</th>
+                  <th class="py-2.5 pr-4">Phone & Plan</th>
                   <th class="py-2.5 text-right">Manage</th>
                 </tr>
               </thead>
@@ -1010,7 +979,7 @@
       <div class="grid grid-cols-2 gap-2 text-left text-[11px]">
         <div class="bg-white/10 border border-white/10 rounded-xl p-2.5">
           <div class="font-extrabold text-amber-400">1. Order Food</div>
-          <div class="text-slate-300 mt-0.5">Scan & order to Owner WhatsApp</div>
+          <div class="text-slate-300 mt-0.5">Scan & order directly from menu</div>
         </div>
         <div class="bg-white/10 border border-white/10 rounded-xl p-2.5">
           <div class="font-extrabold text-emerald-400">2. Google Review ★</div>
@@ -1043,22 +1012,22 @@
     };
 
     const DEFAULT_MENU = [
-      { id: 1, name: "Chicken 65", category: "Starters & Kebabs", veg: false, price: 259, desc: "Crisp-fried chicken tossed with curry leaves, green chilli and spices.", image: "", inStock: true },
-      { id: 2, name: "Mutton Seekh Kebab", category: "Starters & Kebabs", veg: false, price: 349, desc: "Minced mutton skewered and grilled over charcoal.", image: "", inStock: true },
-      { id: 3, name: "Paneer Tikka", category: "Starters & Kebabs", veg: true, price: 279, desc: "Soft paneer cubes marinated in spiced yoghurt and chargrilled.", image: "", inStock: true },
-      { id: 4, name: "Crispy Corn", category: "Starters & Kebabs", veg: true, price: 199, desc: "Golden corn kernels tossed with pepper, spring onion and chaat masala.", image: "", inStock: true },
-      { id: 5, name: "Hyderabadi Chicken Dum Biryani", category: "Biryanis & Rice", veg: false, price: 299, desc: "Slow-cooked on dum with basmati, saffron and whole spices. Served with raita.", image: "", inStock: true },
-      { id: 6, name: "Mutton Dum Biryani", category: "Biryanis & Rice", veg: false, price: 399, desc: "Tender mutton layered with fragrant rice and sealed on dum.", image: "", inStock: true },
-      { id: 7, name: "Veg Zafrani Pulao", category: "Biryanis & Rice", veg: true, price: 249, desc: "Saffron-scented basmati with garden vegetables and fried onions.", image: "", inStock: true },
-      { id: 8, name: "Curd Rice", category: "Biryanis & Rice", veg: true, price: 129, desc: "Cool creamy rice tempered with mustard seeds and curry leaves.", image: "", inStock: true },
-      { id: 9, name: "Mirchi ka Salan", category: "Curries & Breads", veg: true, price: 179, desc: "Green chillies in a rich peanut, sesame and tamarind gravy.", image: "", inStock: true },
-      { id: 10, name: "Butter Chicken", category: "Curries & Breads", veg: false, price: 329, desc: "Tandoori chicken in a smooth tomato-butter gravy.", image: "", inStock: true },
-      { id: 11, name: "Butter Naan", category: "Curries & Breads", veg: true, price: 49, desc: "Soft tandoor-baked naan brushed with butter.", image: "", inStock: true },
-      { id: 12, name: "Dal Tadka", category: "Curries & Breads", veg: true, price: 189, desc: "Yellow dal tempered with garlic, cumin and red chilli.", image: "", inStock: true },
-      { id: 13, name: "Irani Chai", category: "Beverages & Desserts", veg: true, price: 40, desc: "Strong, creamy, slow-brewed chai.", image: "", inStock: true },
-      { id: 14, name: "Osmania Biscuits Plate", category: "Beverages & Desserts", veg: true, price: 60, desc: "Buttery, lightly salty biscuits made for chai.", image: "", inStock: true },
-      { id: 15, name: "Double ka Meetha", category: "Beverages & Desserts", veg: true, price: 119, desc: "Fried bread soaked in saffron milk, topped with nuts.", image: "", inStock: true },
-      { id: 16, name: "Qubani ka Meetha", category: "Beverages & Desserts", veg: true, price: 129, desc: "Stewed apricot dessert served with cream.", image: "", inStock: true }
+      { id: 1, name: "McSaver McAloo Tikki", category: "Starters & Kebabs", veg: true, price: 178, discountPct: 50, desc: "Enjoy New McSaver McAloo Tikki.", image: "", inStock: true },
+      { id: 2, name: "McSaver Chicken Nuggets (4 Pc)", category: "Starters & Kebabs", veg: false, price: 213, discountPct: 50, desc: "Enjoy New McSaver Chicken Nuggets (4 Pc).", image: "", inStock: true },
+      { id: 3, name: "Paneer Tikka", category: "Starters & Kebabs", veg: true, price: 279, discountPct: 0, desc: "Soft paneer cubes marinated in spiced yoghurt and chargrilled.", image: "", inStock: true },
+      { id: 4, name: "Crispy Corn", category: "Starters & Kebabs", veg: true, price: 199, discountPct: 0, desc: "Golden corn kernels tossed with pepper, spring onion and chaat masala.", image: "", inStock: true },
+      { id: 5, name: "Hyderabadi Chicken Dum Biryani", category: "Biryanis & Rice", veg: false, price: 299, discountPct: 0, desc: "Slow-cooked on dum with basmati, saffron and whole spices. Served with raita.", image: "", inStock: true },
+      { id: 6, name: "Mutton Dum Biryani", category: "Biryanis & Rice", veg: false, price: 399, discountPct: 0, desc: "Tender mutton layered with fragrant rice and sealed on dum.", image: "", inStock: true },
+      { id: 7, name: "Veg Zafrani Pulao", category: "Biryanis & Rice", veg: true, price: 249, discountPct: 0, desc: "Saffron-scented basmati with garden vegetables and fried onions.", image: "", inStock: true },
+      { id: 8, name: "Curd Rice", category: "Biryanis & Rice", veg: true, price: 129, discountPct: 0, desc: "Cool creamy rice tempered with mustard seeds and curry leaves.", image: "", inStock: true },
+      { id: 9, name: "Mirchi ka Salan", category: "Curries & Breads", veg: true, price: 179, discountPct: 0, desc: "Green chillies in a rich peanut, sesame and tamarind gravy.", image: "", inStock: true },
+      { id: 10, name: "Butter Chicken", category: "Curries & Breads", veg: false, price: 329, discountPct: 0, desc: "Tandoori chicken in a smooth tomato-butter gravy.", image: "", inStock: true },
+      { id: 11, name: "Butter Naan", category: "Curries & Breads", veg: true, price: 49, discountPct: 0, desc: "Soft tandoor-baked naan brushed with butter.", image: "", inStock: true },
+      { id: 12, name: "Dal Tadka", category: "Curries & Breads", veg: true, price: 189, discountPct: 0, desc: "Yellow dal tempered with garlic, cumin and red chilli.", image: "", inStock: true },
+      { id: 13, name: "Irani Chai", category: "Beverages & Desserts", veg: true, price: 40, discountPct: 0, desc: "Strong, creamy, slow-brewed chai.", image: "", inStock: true },
+      { id: 14, name: "Osmania Biscuits Plate", category: "Beverages & Desserts", veg: true, price: 60, discountPct: 0, desc: "Buttery, lightly salty biscuits made for chai.", image: "", inStock: true },
+      { id: 15, name: "Double ka Meetha", category: "Beverages & Desserts", veg: true, price: 119, discountPct: 0, desc: "Fried bread soaked in saffron milk, topped with nuts.", image: "", inStock: true },
+      { id: 16, name: "Qubani ka Meetha", category: "Beverages & Desserts", veg: true, price: 129, discountPct: 0, desc: "Stewed apricot dessert served with cream.", image: "", inStock: true }
     ];
 
     const DEFAULT_TABLES = Array.from({ length: 8 }, (_, i) => ({
@@ -1072,7 +1041,7 @@
         id: "ORD-101",
         table: 3,
         time: "7:05 PM",
-        status: "Cooking",
+        status: "Confirmed",
         note: "Less spicy",
         payment: "Pay at Counter",
         items: [
@@ -1085,7 +1054,7 @@
         id: "ORD-102",
         table: 5,
         time: "7:10 PM",
-        status: "New",
+        status: "Confirmed",
         note: "",
         payment: "Scan Restaurant UPI QR",
         items: [
@@ -1106,7 +1075,7 @@
           userId: "aarya_owner",
           password: "aarya123"
         },
-        whatsapp: "918298717243",
+        phone: "8298717243",
         upi: "aaryarestaurant@upi",
         city: "Hyderabad, Telangana",
         address: "Main Dining & Family Hall",
@@ -1123,15 +1092,29 @@
       return (raw || "").replace(/\D/g, "");
     }
 
+    function formatRupee(num) {
+      const val = Number(num) || 0;
+      const rounded = Math.round(val * 100) / 100;
+      return `₹${Number.isInteger(rounded) ? rounded.toLocaleString("en-IN") : rounded.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 2 })}`;
+    }
+
+    function getDiscountedPrice(item) {
+      const orig = Number(item.price) || 0;
+      const pct = Math.max(0, Math.min(99, Number(item.discountPct) || 0));
+      if (!pct) return orig;
+      const finalVal = orig * (1 - pct / 100);
+      return Math.round(finalVal * 100) / 100;
+    }
+
     function normalizeRestaurantRecord(r, index) {
       const slug = (r.name || `rest${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${index + 1}`;
       const normalizedMenu = Array.isArray(r.menu) && r.menu.length > 0
-        ? r.menu.map(m => ({ ...m, image: m.image || "" }))
+        ? r.menu.map(m => ({ ...m, image: m.image || "", discountPct: Number(m.discountPct) || 0 }))
         : JSON.parse(JSON.stringify(DEFAULT_MENU));
       return {
         ...r,
         tagline: r.tagline || PLATFORM_INFO.tagline,
-        whatsapp: sanitizePhone(r.whatsapp),
+        phone: sanitizePhone(r.phone || r.whatsapp || ""),
         googleReviewUrl: r.googleReviewUrl || "",
         menu: normalizedMenu,
         tables: Array.isArray(r.tables) && r.tables.length > 0 ? r.tables : JSON.parse(JSON.stringify(DEFAULT_TABLES)),
@@ -1144,6 +1127,8 @@
     }
 
     let rawRestaurants = JSON.parse(
+      localStorage.getItem("restroos_restaurants_v8") ||
+      localStorage.getItem("restroos_restaurants_v7") ||
       localStorage.getItem("restroos_restaurants_v6") ||
       localStorage.getItem("restroos_restaurants_v5") ||
       localStorage.getItem("restroos_restaurants_v4") ||
@@ -1152,6 +1137,8 @@
 
     let restaurants = rawRestaurants.map(normalizeRestaurantRecord);
     let activeRestId =
+      localStorage.getItem("restroos_active_rest_v8") ||
+      localStorage.getItem("restroos_active_rest_v7") ||
       localStorage.getItem("restroos_active_rest_v6") ||
       localStorage.getItem("restroos_active_rest_v5") ||
       localStorage.getItem("restroos_active_rest_v4") ||
@@ -1172,6 +1159,14 @@
       role: null,
       boundRestId: null
     };
+
+    function updateNewDishFinalPreview() {
+      const orig = parseFloat(document.getElementById("new-dish-price")?.value) || 0;
+      const pct = Math.max(0, Math.min(99, parseFloat(document.getElementById("new-dish-discount")?.value) || 0));
+      const finalVal = orig > 0 ? Math.round((orig * (1 - pct / 100)) * 100) / 100 : 0;
+      const el = document.getElementById("new-dish-final-preview");
+      if (el) el.textContent = formatRupee(finalVal);
+    }
 
     function compressImageFile(file, maxSize = 480, quality = 0.78) {
       return new Promise((resolve, reject) => {
@@ -1329,7 +1324,7 @@
         document.getElementById("auth-modal-desc").textContent = "Platform Admin open karne ke liye Admin ID aur Password daalein.";
       } else {
         document.getElementById("auth-modal-title").textContent = "Restaurant Owner Login";
-        document.getElementById("auth-modal-desc").textContent = "Apne restaurant ka Owner Login ID aur Password daalein. Login ke baad aapke restaurant ki details aur WhatsApp config load hogi.";
+        document.getElementById("auth-modal-desc").textContent = "Apne restaurant ka Owner Login ID aur Password daalein. Login ke baad aapke restaurant ki details load hongi.";
       }
       document.getElementById("auth-username").value = "";
       document.getElementById("auth-password").value = "";
@@ -1409,8 +1404,8 @@
 
     function saveState() {
       try {
-        localStorage.setItem("restroos_restaurants_v6", JSON.stringify(restaurants));
-        localStorage.setItem("restroos_active_rest_v6", activeRestId);
+        localStorage.setItem("restroos_restaurants_v8", JSON.stringify(restaurants));
+        localStorage.setItem("restroos_active_rest_v8", activeRestId);
       } catch (e) {
         alert("Browser storage full ho gayi hai. Kripya kuch purani photos hata dein.");
       }
@@ -1441,7 +1436,7 @@
       event.preventDefault();
       const restName = document.getElementById("req-rest-name").value.trim();
       const ownerName = document.getElementById("req-owner-name").value.trim();
-      const whatsapp = sanitizePhone(document.getElementById("req-whatsapp").value);
+      const phone = sanitizePhone(document.getElementById("req-contact-phone").value);
       const contactEmail = document.getElementById("req-contact-email").value.trim();
       const city = document.getElementById("req-city").value.trim();
       const tablesCount = document.getElementById("req-tables").value.trim() || "Not specified";
@@ -1457,7 +1452,7 @@
         `--- New Restaurant Onboarding Request ---`,
         `Restaurant Name: ${restName}`,
         `Owner Name: ${ownerName}`,
-        `Owner WhatsApp Number: ${formatPhoneDisplay(whatsapp)} (${whatsapp})`,
+        `Phone Number: ${formatPhoneDisplay(phone)} (${phone})`,
         `Contact Email: ${contactEmail}`,
         `City & State: ${city}`,
         `Approximate Tables: ${tablesCount}`,
@@ -1504,7 +1499,7 @@
     }
 
     function syncRestaurantSelectors() {
-      const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name} (${formatPhoneDisplay(r.whatsapp)})</option>`).join("");
+      const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
       const el = document.getElementById("admin-edit-rest-select");
       if (el) {
         el.innerHTML = optionsHtml;
@@ -1514,31 +1509,21 @@
 
     function syncBranding() {
       const r = getActiveRestaurant();
-      const ownerPhone = sanitizePhone(r.whatsapp);
-      const ownerPhoneDisp = formatPhoneDisplay(ownerPhone);
-      const waBase = ownerPhone ? `https://wa.me/${ownerPhone}` : "#";
       const reviewUrl = getGoogleReviewLink(r);
 
       document.getElementById("guest-rest-name").textContent = r.name;
       document.getElementById("guest-rest-tagline").textContent = r.tagline || PLATFORM_INFO.tagline;
-      document.getElementById("guest-wa-btn-phone").textContent = ownerPhoneDisp;
       document.getElementById("review-rest-name-inline").textContent = r.name;
       document.getElementById("guest-google-review-btn").href = reviewUrl;
 
       document.getElementById("qr-rest-name").textContent = r.name;
       document.getElementById("upi-id-input").value = r.upi || "";
 
-      document.getElementById("kds-rest-name").textContent = r.name;
-      document.getElementById("kds-wa-phone").textContent = ownerPhoneDisp;
-      document.getElementById("kds-wa-badge").textContent = ownerPhone ? `wa.me/${ownerPhone}` : "WhatsApp Not Set";
-
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
-      document.getElementById("owner-panel-sub").textContent = `Orders go to Owner WhatsApp: ${ownerPhoneDisp} • Menu, food photos, prices, review link & details managed here.`;
-      document.getElementById("kpi-wa").textContent = ownerPhoneDisp;
+      document.getElementById("owner-panel-sub").textContent = `Menu, food photos, discounts, review link & details managed here.`;
 
       document.getElementById("modal-rest-name").textContent = r.name;
       document.getElementById("modal-rest-tagline").textContent = r.tagline || PLATFORM_INFO.tagline;
-      document.getElementById("fallback-wa-link").href = waBase;
     }
 
     function init() {
@@ -1551,6 +1536,7 @@
       }
 
       selectReviewStar(selectedReviewStar);
+      updateNewDishFinalPreview();
 
       if (!isNaN(tableParam) && tableParam > 0) {
         currentTable = tableParam;
@@ -1575,7 +1561,6 @@
       renderGuestMenu();
       renderCart();
       renderTablesGrid();
-      renderKDS();
       if (hasOwnerAccessForActive()) renderOwnerPanel();
       if (hasAdminAccess()) renderAdminPanel();
     }
@@ -1610,7 +1595,6 @@
       });
 
       if (tabName === "qr") renderTablesGrid();
-      if (tabName === "kds") renderKDS();
       if (tabName === "owner") renderOwnerPanel();
       if (tabName === "admin") renderAdminPanel();
       updateStickyBar();
@@ -1698,6 +1682,9 @@
 
       list.innerHTML = filtered.map(item => {
         const qty = cart[item.id] || 0;
+        const pct = Number(item.discountPct) || 0;
+        const finalPrice = getDiscountedPrice(item);
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-3 ${!item.inStock ? 'opacity-60' : ''}">
             <div class="flex items-start gap-3 min-w-0">
@@ -1709,11 +1696,15 @@
                   <span class="text-xs shrink-0">${item.veg ? '🟢' : '🔴'}</span>
                   <h3 class="font-bold text-sm sm:text-base text-slate-900 truncate">${item.name}</h3>
                 </div>
+                <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
+                  ${pct > 0 ? `<span class="line-through text-xs text-slate-400 font-semibold">${formatRupee(item.price)}</span>` : ""}
+                  <span class="font-extrabold text-sm text-slate-900">${formatRupee(finalPrice)}</span>
+                  ${pct > 0 ? `<span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded-md">${pct}% OFF</span>` : ""}
+                </div>
                 <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${item.desc || ''}</p>
-                <div class="font-extrabold text-sm text-slate-900 pt-0.5">₹${item.price}</div>
               </div>
             </div>
-            <div class="shrink-0">
+            <div class="shrink-0 flex flex-col items-end gap-1.5">
               ${!item.inStock ? `
                 <span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-3 py-1.5 rounded-xl">Out of Stock</span>
               ` : qty === 0 ? `
@@ -1723,9 +1714,11 @@
                 </button>
               ` : `
                 <div class="inline-flex items-center bg-amber-500 text-slate-950 rounded-xl font-extrabold text-xs overflow-hidden shadow-sm">
-                  <button onclick="updateCart(${item.id}, -1)" class="px-3 py-2 hover:bg-amber-400 cursor-pointer">−</button>
-                  <span class="px-2.5 py-2">${qty}</span>
-                  <button onclick="updateCart(${item.id}, 1)" class="px-3 py-2 hover:bg-amber-400 cursor-pointer">+</button>
+                  <button onclick="updateCart(${item.id}, -1)" class="px-2.5 py-1.5 hover:bg-amber-400 cursor-pointer">−</button>
+                  <input type="number" min="0" max="999" value="${qty}" aria-label="Quantity for ${item.name}"
+                         onchange="setCartQty(${item.id}, this.value)"
+                         class="w-11 text-center bg-white text-slate-950 font-extrabold text-xs py-1 outline-none border-y border-amber-500" />
+                  <button onclick="updateCart(${item.id}, 1)" class="px-2.5 py-1.5 hover:bg-amber-400 cursor-pointer">+</button>
                 </div>
               `}
             </div>
@@ -1734,10 +1727,21 @@
       }).join("");
     }
 
+    function setCartQty(id, rawVal) {
+      const parsed = parseInt(rawVal, 10);
+      if (isNaN(parsed) || parsed <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = Math.min(999, parsed);
+      }
+      renderGuestMenu();
+      renderCart();
+    }
+
     function updateCart(id, delta) {
       const next = (cart[id] || 0) + delta;
       if (next <= 0) delete cart[id];
-      else cart[id] = next;
+      else cart[id] = Math.min(999, next);
       renderGuestMenu();
       renderCart();
     }
@@ -1754,10 +1758,12 @@
       const list = [];
       for (const [idStr, qty] of Object.entries(cart)) {
         const item = r.menu.find(m => m.id === parseInt(idStr, 10));
-        if (item) {
+        if (item && qty > 0) {
+          const unitPrice = getDiscountedPrice(item);
+          const subtotal = Math.round(unitPrice * qty * 100) / 100;
           totalQty += qty;
-          totalAmount += item.price * qty;
-          list.push({ id: item.id, name: item.name, qty, price: item.price, subtotal: item.price * qty });
+          totalAmount = Math.round((totalAmount + subtotal) * 100) / 100;
+          list.push({ id: item.id, name: item.name, qty, price: unitPrice, origPrice: item.price, discountPct: item.discountPct || 0, subtotal });
         }
       }
       return { totalQty, totalAmount, list };
@@ -1771,21 +1777,27 @@
         container.innerHTML = `<p class="text-slate-400 text-xs py-3 text-center">Abhi cart khaali hai. Upar menu se dishes add karein.</p>`;
       } else {
         container.innerHTML = list.map(item => `
-          <div class="flex items-center justify-between gap-2 py-1">
-            <div>
-              <span class="font-bold text-slate-800">${item.qty} × ${item.name}</span>
-              <span class="text-xs text-slate-400 ml-1">(₹${item.price} each)</span>
+          <div class="flex items-center justify-between gap-2 py-1.5">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 truncate">${item.name}</div>
+              <div class="text-xs text-slate-500">
+                ${formatRupee(item.price)} each
+                ${item.discountPct > 0 ? `<span class="line-through text-slate-400 ml-1">${formatRupee(item.origPrice)}</span> <span class="text-blue-700 font-bold ml-1">(${item.discountPct}% OFF)</span>` : ""}
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-slate-900">₹${item.subtotal}</span>
-              <button onclick="updateCart(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs">−</button>
-              <button onclick="updateCart(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs">+</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateCart(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">−</button>
+              <input type="number" min="0" max="999" value="${item.qty}" aria-label="Cart quantity for ${item.name}"
+                     onchange="setCartQty(${item.id}, this.value)"
+                     class="w-12 text-center border border-slate-300 rounded-lg font-extrabold text-xs py-1 outline-none focus:border-amber-500" />
+              <button onclick="updateCart(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">+</button>
+              <span class="font-extrabold text-slate-900 w-16 text-right">${formatRupee(item.subtotal)}</span>
             </div>
           </div>
         `).join("");
       }
 
-      document.getElementById("cart-total-amount").textContent = `₹${totalAmount}`;
+      document.getElementById("cart-total-amount").textContent = formatRupee(totalAmount);
       updateStickyBar();
     }
 
@@ -1796,39 +1808,14 @@
       if (guestVisible && totalQty > 0) {
         bar.classList.remove("hidden");
         document.getElementById("sticky-cart-count").textContent = `${totalQty} item${totalQty > 1 ? 's' : ''} • Table ${currentTable}`;
-        document.getElementById("sticky-cart-total").textContent = `₹${totalAmount}`;
+        document.getElementById("sticky-cart-total").textContent = formatRupee(totalAmount);
       } else {
         bar.classList.add("hidden");
       }
     }
 
-    function formatWhatsAppOrderMessage(orderObj) {
+    function placeOrder() {
       const r = getActiveRestaurant();
-      const lines = [
-        `*New Order — ${r.name}*`,
-        `Order ID: #${orderObj.id}`,
-        `Table: Table ${orderObj.table}`,
-        orderObj.guestName ? `Guest: ${orderObj.guestName}` : null,
-        `Time: ${orderObj.time}`,
-        ``,
-        `*Items:*`,
-        ...orderObj.items.map(i => `• ${i.qty} x ${i.name} = ₹${i.qty * i.price}`),
-        ``,
-        orderObj.note ? `Note: ${orderObj.note}` : null,
-        `Payment: ${orderObj.payment}`,
-        `*Total Amount: ₹${orderObj.total}*`
-      ].filter(Boolean);
-      return lines.join("\n");
-    }
-
-    function placeOrderAndOpenWhatsApp() {
-      const r = getActiveRestaurant();
-      const ownerPhone = sanitizePhone(r.whatsapp);
-      if (!ownerPhone) {
-        alert(`${r.name} ka Owner WhatsApp number set nahi hai. Kripya Platform Admin ya Owner Panel mein WhatsApp number update karein.`);
-        return;
-      }
-
       const { totalQty, totalAmount, list } = getCartDetails();
       if (totalQty === 0) {
         alert("Pehle menu se kam se kam ek dish select karein!");
@@ -1847,7 +1834,7 @@
         table: currentTable,
         guestName,
         time: timeStr,
-        status: "New",
+        status: "Confirmed",
         note,
         payment,
         items: list.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
@@ -1857,21 +1844,16 @@
       r.orders.unshift(newOrder);
       saveState();
 
-      const waText = formatWhatsAppOrderMessage(newOrder);
-      const waUrl = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(waText)}`;
-
       document.getElementById("last-order-id").textContent = `#${orderId}`;
-      document.getElementById("fallback-wa-link").href = waUrl;
+      document.getElementById("last-order-summary-line").textContent =
+        `Table ${currentTable} ke liye ${totalQty} item(s) ka order (${formatRupee(totalAmount)}) place ho gaya hai.`;
       document.getElementById("order-success-card").classList.remove("hidden");
 
       cart = {};
       document.getElementById("order-note").value = "";
       renderGuestMenu();
       renderCart();
-      renderKDS();
       if (hasOwnerAccessForActive()) renderOwnerPanel();
-
-      window.open(waUrl, "_blank");
     }
 
     function resetToCurrentUrl() {
@@ -1954,57 +1936,6 @@
       document.getElementById("qr-modal").classList.add("hidden");
     }
 
-    function advanceOrderStatus(orderId) {
-      const r = getActiveRestaurant();
-      const order = r.orders.find(o => o.id === orderId);
-      if (!order) return;
-      const flow = ["New", "Cooking", "Ready", "Served"];
-      order.status = flow[(flow.indexOf(order.status) + 1) % flow.length];
-      saveState();
-      renderKDS();
-    }
-
-    function renderKDS() {
-      const r = getActiveRestaurant();
-      const grid = document.getElementById("kds-tickets-grid");
-      grid.innerHTML = r.orders.map(o => {
-        const badgeClass =
-          o.status === "New" ? "bg-blue-100 text-blue-800" :
-          o.status === "Cooking" ? "bg-amber-100 text-amber-800" :
-          o.status === "Ready" ? "bg-emerald-100 text-emerald-800" :
-          "bg-slate-100 text-slate-600";
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div>
-                  <span class="font-extrabold text-lg">Table ${o.table}</span>
-                  <span class="text-xs text-slate-400 ml-2">#${o.id} • ${o.time}</span>
-                </div>
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${badgeClass}">${o.status}</span>
-              </div>
-              <ul class="mt-3 space-y-1.5 text-sm">
-                ${o.items.map(i => `<li class="font-medium">${i.qty} × ${i.name}</li>`).join("")}
-              </ul>
-              ${o.note ? `<div class="mt-3 text-xs bg-amber-50 text-amber-900 px-3 py-1.5 rounded-lg font-medium">Note: ${o.note}</div>` : ""}
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span class="font-extrabold text-sm">₹${o.total}</span>
-              <button onclick="advanceOrderStatus('${o.id}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-                Next Status ›
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const latest = r.orders[0];
-      document.getElementById("last-wa-message-preview").textContent = latest
-        ? formatWhatsAppOrderMessage(latest)
-        : "No orders yet.";
-    }
-
     function toggleDishStock(id) {
       if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
@@ -2017,19 +1948,30 @@
       }
     }
 
-    function editDishPrice(id) {
+    function editDishPriceAndDiscount(id) {
       if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
       const item = r.menu.find(m => m.id === id);
       if (!item) return;
-      const nextPriceRaw = prompt(`"${item.name}" ka naya price (₹) daalein:`, item.price);
+
+      const nextPriceRaw = prompt(`"${item.name}" ka Original Price (₹) daalein:`, item.price);
       if (nextPriceRaw === null) return;
-      const nextPrice = parseInt(nextPriceRaw, 10);
+      const nextPrice = parseFloat(nextPriceRaw);
       if (isNaN(nextPrice) || nextPrice <= 0) {
-        alert("Sahi price (₹) daalein.");
+        alert("Sahi original price (₹) daalein.");
         return;
       }
+
+      const nextDiscRaw = prompt(`"${item.name}" par Discount % daalein (0 se 99 ke beech, bina discount ke 0 daalein):`, item.discountPct || 0);
+      if (nextDiscRaw === null) return;
+      const nextDisc = parseFloat(nextDiscRaw);
+      if (isNaN(nextDisc) || nextDisc < 0 || nextDisc >= 100) {
+        alert("Sahi discount % (0 se 99) daalein.");
+        return;
+      }
+
       item.price = nextPrice;
+      item.discountPct = nextDisc;
       saveState();
       renderOwnerPanel();
       renderGuestMenu();
@@ -2054,11 +1996,12 @@
       const name = document.getElementById("new-dish-name").value.trim();
       const category = document.getElementById("new-dish-cat").value;
       const veg = document.getElementById("new-dish-veg").value === "true";
-      const price = parseInt(document.getElementById("new-dish-price").value, 10);
+      const price = parseFloat(document.getElementById("new-dish-price").value);
+      const discountPct = Math.max(0, Math.min(99, parseFloat(document.getElementById("new-dish-discount").value) || 0));
       const desc = document.getElementById("new-dish-desc").value.trim() || "Freshly prepared house specialty.";
 
       if (!name || isNaN(price) || price <= 0) {
-        alert("Dish ka naam aur sahi price (₹) daalein.");
+        alert("Dish ka naam aur sahi original price (₹) daalein.");
         return;
       }
 
@@ -2069,6 +2012,7 @@
         category,
         veg,
         price,
+        discountPct,
         desc,
         image: pendingNewDishImage || "",
         inStock: true
@@ -2076,7 +2020,9 @@
 
       document.getElementById("new-dish-name").value = "";
       document.getElementById("new-dish-price").value = "";
+      document.getElementById("new-dish-discount").value = "";
       document.getElementById("new-dish-desc").value = "";
+      updateNewDishFinalPreview();
       clearNewDishImage();
 
       saveState();
@@ -2089,21 +2035,16 @@
       if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
       const nextName = document.getElementById("owner-edit-name").value.trim();
-      const nextWa = sanitizePhone(document.getElementById("owner-edit-whatsapp").value);
 
       if (!nextName) {
         alert("Restaurant name zaroori hai.");
-        return;
-      }
-      if (!nextWa) {
-        alert("Owner WhatsApp number zaroori hai taaki orders wahan aa sakein.");
         return;
       }
 
       r.name = nextName;
       r.tagline = document.getElementById("owner-edit-tagline").value.trim() || PLATFORM_INFO.tagline;
       r.owner = document.getElementById("owner-edit-owner").value.trim();
-      r.whatsapp = nextWa;
+      r.phone = sanitizePhone(document.getElementById("owner-edit-phone").value);
       r.upi = document.getElementById("owner-edit-upi").value.trim();
       r.city = document.getElementById("owner-edit-city").value.trim();
       r.googleReviewUrl = document.getElementById("owner-edit-review-url").value.trim();
@@ -2121,7 +2062,7 @@
       const r = getActiveRestaurant();
       const totalSales = r.orders.reduce((sum, o) => sum + o.total, 0);
       document.getElementById("kpi-orders").textContent = r.orders.length;
-      document.getElementById("kpi-sales").textContent = `₹${totalSales.toLocaleString("en-IN")}`;
+      document.getElementById("kpi-sales").textContent = formatRupee(totalSales);
       document.getElementById("kpi-tables").textContent = r.tables.length;
 
       const statusPill = document.getElementById("owner-status-pill");
@@ -2148,8 +2089,8 @@
           <div class="text-xs text-amber-900 mt-0.5">Pass: <strong>${auth.password}</strong></div>
         </div>
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3">
-          <div class="text-[11px] text-emerald-800 font-semibold">Owner WhatsApp & Google Review</div>
-          <div class="font-mono font-bold text-emerald-950 text-xs mt-0.5">${formatPhoneDisplay(r.whatsapp)}</div>
+          <div class="text-[11px] text-emerald-800 font-semibold">Contact & Google Review</div>
+          <div class="font-mono font-bold text-emerald-950 text-xs mt-0.5">${formatPhoneDisplay(r.phone)}</div>
           <div class="font-mono text-[11px] text-slate-600 truncate mt-0.5">${r.googleReviewUrl ? r.googleReviewUrl : "Auto Google Search Review"}</div>
           <div class="text-[11px] text-slate-500 mt-0.5">${r.plan || "—"}</div>
         </div>
@@ -2158,37 +2099,47 @@
       document.getElementById("owner-edit-name").value = r.name || "";
       document.getElementById("owner-edit-tagline").value = r.tagline || "";
       document.getElementById("owner-edit-owner").value = r.owner || "";
-      document.getElementById("owner-edit-whatsapp").value = r.whatsapp || "";
+      document.getElementById("owner-edit-phone").value = r.phone || "";
       document.getElementById("owner-edit-upi").value = r.upi || "";
       document.getElementById("owner-edit-city").value = r.city || "";
       document.getElementById("owner-edit-review-url").value = r.googleReviewUrl || "";
 
       const tbody = document.getElementById("owner-menu-tbody");
-      tbody.innerHTML = r.menu.map(item => `
-        <tr>
-          <td class="py-3 pr-4">
-            ${item.image
-              ? `<img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200" />`
-              : `<div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-400 text-[10px] font-bold flex items-center justify-center border border-slate-200">No Photo</div>`
-            }
-          </td>
-          <td class="py-3 pr-4 font-bold">${item.veg ? '🟢' : '🔴'} ${item.name}</td>
-          <td class="py-3 pr-4 text-slate-500">${item.category}</td>
-          <td class="py-3 pr-4 font-extrabold">₹${item.price}</td>
-          <td class="py-3 pr-4">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-              ${item.inStock ? 'In Stock' : 'Out of Stock'}
-            </span>
-          </td>
-          <td class="py-3 text-right space-x-2.5 whitespace-nowrap">
-            <button onclick="triggerRowDishImageUpload(${item.id})" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">${item.image ? 'Change Photo' : 'Upload Photo'}</button>
-            ${item.image ? `<button onclick="removeDishImage(${item.id})" class="text-xs font-bold text-slate-500 hover:underline cursor-pointer">Remove Photo</button>` : ""}
-            <button onclick="editDishPrice(${item.id})" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">Edit Price</button>
-            <button onclick="toggleDishStock(${item.id})" class="text-xs font-bold text-amber-700 hover:underline cursor-pointer">Toggle Stock</button>
-            <button onclick="deleteDish(${item.id})" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Delete</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = r.menu.map(item => {
+        const pct = Number(item.discountPct) || 0;
+        const finalPrice = getDiscountedPrice(item);
+        return `
+          <tr>
+            <td class="py-3 pr-4">
+              ${item.image
+                ? `<img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200" />`
+                : `<div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-400 text-[10px] font-bold flex items-center justify-center border border-slate-200">No Photo</div>`
+              }
+            </td>
+            <td class="py-3 pr-4 font-bold">${item.veg ? '🟢' : '🔴'} ${item.name}</td>
+            <td class="py-3 pr-4 text-slate-500">${item.category}</td>
+            <td class="py-3 pr-4">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${pct > 0 ? `<span class="line-through text-xs text-slate-400">${formatRupee(item.price)}</span>` : ""}
+                <span class="font-extrabold text-slate-900">${formatRupee(finalPrice)}</span>
+                ${pct > 0 ? `<span class="text-[10px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">${pct}% OFF</span>` : ""}
+              </div>
+            </td>
+            <td class="py-3 pr-4">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${item.inStock ? 'In Stock' : 'Out of Stock'}
+              </span>
+            </td>
+            <td class="py-3 text-right space-x-2.5 whitespace-nowrap">
+              <button onclick="triggerRowDishImageUpload(${item.id})" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">${item.image ? 'Change Photo' : 'Upload Photo'}</button>
+              ${item.image ? `<button onclick="removeDishImage(${item.id})" class="text-xs font-bold text-slate-500 hover:underline cursor-pointer">Remove Photo</button>` : ""}
+              <button onclick="editDishPriceAndDiscount(${item.id})" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">Price & Discount</button>
+              <button onclick="toggleDishStock(${item.id})" class="text-xs font-bold text-amber-700 hover:underline cursor-pointer">Toggle Stock</button>
+              <button onclick="deleteDish(${item.id})" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function loadRestaurantIntoAdminForm(id) {
@@ -2199,7 +2150,7 @@
       document.getElementById("edit-rest-owner").value = r.owner || "";
       document.getElementById("edit-rest-owner-id").value = r.ownerAuth ? r.ownerAuth.userId : "";
       document.getElementById("edit-rest-owner-pass").value = r.ownerAuth ? r.ownerAuth.password : "";
-      document.getElementById("edit-rest-whatsapp").value = r.whatsapp || "";
+      document.getElementById("edit-rest-phone").value = r.phone || "";
       document.getElementById("edit-rest-upi").value = r.upi || "";
       document.getElementById("edit-rest-city").value = r.city || "";
       document.getElementById("edit-rest-address").value = r.address || "";
@@ -2217,7 +2168,6 @@
       const nextName = document.getElementById("edit-rest-name").value.trim();
       const nextOwnerId = document.getElementById("edit-rest-owner-id").value.trim();
       const nextOwnerPass = document.getElementById("edit-rest-owner-pass").value.trim();
-      const nextWhatsapp = sanitizePhone(document.getElementById("edit-rest-whatsapp").value);
 
       if (!nextName) {
         alert("Restaurant name zaroori hai.");
@@ -2225,10 +2175,6 @@
       }
       if (!nextOwnerId || !nextOwnerPass) {
         alert("Owner Login ID aur Password dono zaroori hain.");
-        return;
-      }
-      if (!nextWhatsapp) {
-        alert("Owner WhatsApp number zaroori hai taaki orders wahan ja sakein.");
         return;
       }
 
@@ -2242,7 +2188,7 @@
       r.tagline = document.getElementById("edit-rest-tagline").value.trim() || PLATFORM_INFO.tagline;
       r.owner = document.getElementById("edit-rest-owner").value.trim();
       r.ownerAuth = { userId: nextOwnerId, password: nextOwnerPass };
-      r.whatsapp = nextWhatsapp;
+      r.phone = sanitizePhone(document.getElementById("edit-rest-phone").value);
       r.upi = document.getElementById("edit-rest-upi").value.trim();
       r.city = document.getElementById("edit-rest-city").value.trim();
       r.address = document.getElementById("edit-rest-address").value.trim();
@@ -2263,7 +2209,7 @@
       if (!hasAdminAccess()) return openAuthModal("admin");
       const name = document.getElementById("add-rest-name").value.trim();
       const owner = document.getElementById("add-rest-owner").value.trim();
-      const whatsapp = sanitizePhone(document.getElementById("add-rest-whatsapp").value);
+      const phone = sanitizePhone(document.getElementById("add-rest-phone").value);
       const rawOwnerId = document.getElementById("add-rest-owner-id").value.trim();
       const rawOwnerPass = document.getElementById("add-rest-owner-pass").value.trim();
       const upi = document.getElementById("add-rest-upi").value.trim();
@@ -2272,8 +2218,8 @@
       const plan = document.getElementById("add-rest-plan").value;
       const googleReviewUrl = document.getElementById("add-rest-review-url").value.trim();
 
-      if (!name || !owner || !whatsapp || !rawOwnerId || !rawOwnerPass) {
-        alert("Restaurant Name, Owner Name, Owner WhatsApp Number, Owner Login ID aur Password — sabhi zaroori fields fill karein.");
+      if (!name || !owner || !rawOwnerId || !rawOwnerPass) {
+        alert("Restaurant Name, Owner Name, Owner Login ID aur Password — sabhi zaroori fields fill karein.");
         return;
       }
 
@@ -2291,7 +2237,7 @@
         tagline: PLATFORM_INFO.tagline,
         owner,
         ownerAuth: { userId: rawOwnerId, password: rawOwnerPass },
-        whatsapp,
+        phone,
         upi: upi || `${slug}@upi`,
         city: city || "India",
         address: address || "",
@@ -2305,7 +2251,7 @@
 
       document.getElementById("add-rest-name").value = "";
       document.getElementById("add-rest-owner").value = "";
-      document.getElementById("add-rest-whatsapp").value = "";
+      document.getElementById("add-rest-phone").value = "";
       document.getElementById("add-rest-owner-id").value = "";
       document.getElementById("add-rest-owner-pass").value = "";
       document.getElementById("add-rest-upi").value = "";
@@ -2346,7 +2292,7 @@
               <div>Pass: <strong class="text-amber-800">${auth.password}</strong></div>
             </td>
             <td class="py-3 pr-4 text-xs">
-              <div class="font-mono font-bold text-emerald-800">${formatPhoneDisplay(r.whatsapp)}</div>
+              <div class="font-mono font-bold text-emerald-800">${formatPhoneDisplay(r.phone)}</div>
               <div class="text-slate-500">${r.plan || '—'}</div>
             </td>
             <td class="py-3 text-right space-x-2 whitespace-nowrap">
@@ -2359,6 +2305,10 @@
     }
 
     function resetAllDemoData() {
+      localStorage.removeItem("restroos_restaurants_v8");
+      localStorage.removeItem("restroos_active_rest_v8");
+      localStorage.removeItem("restroos_restaurants_v7");
+      localStorage.removeItem("restroos_active_rest_v7");
       localStorage.removeItem("restroos_restaurants_v6");
       localStorage.removeItem("restroos_restaurants_v5");
       localStorage.removeItem("restroos_active_rest_v6");
