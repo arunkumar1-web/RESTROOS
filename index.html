@@ -52,10 +52,10 @@
             Kitchen & WhatsApp
           </button>
           <button onclick="switchTab('owner')" data-tab="owner" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-            Owner Panel
+            🔒 Owner Panel
           </button>
           <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-            Platform Admin
+            🔒 Platform Admin
           </button>
         </nav>
 
@@ -74,7 +74,7 @@
   <div id="guest-only-bar" class="hidden bg-amber-950 text-amber-100 text-xs py-2 px-4 text-center no-print">
     <span>Scanning Table QR Mode • Direct WhatsApp Ordering Active</span>
     <button onclick="exitGuestMode()" class="ml-3 underline text-amber-300 hover:text-white font-medium">
-      Switch to Owner / Admin View
+      Switch to Sales / Menu View
     </button>
   </div>
 
@@ -107,7 +107,7 @@
                 </a>
               </div>
               <p class="text-xs text-slate-400">
-                * Active restaurant demo: <strong id="sales-active-rest" class="text-slate-200">Aarya Restaurant</strong>. Platform Admin se saari restaurant details aur Owner Panel se menu/stock manage karein.
+                * Active restaurant demo: <strong id="sales-active-rest" class="text-slate-200">Aarya Restaurant</strong>. Har restaurant ke Owner ID & Password Platform Admin se create/manage hote hain.
               </p>
             </div>
 
@@ -193,7 +193,7 @@
                 <li>✓ Live Guest Cart, Cooking Notes & Direct UPI QR</li>
                 <li>✓ Kitchen Display Screen (New / Cooking / Ready)</li>
                 <li>✓ WhatsApp Order Alerts & Daily Sales Summary</li>
-                <li>✓ Owner Panel & Platform Admin Controls</li>
+                <li>✓ Restaurant-wise Owner Credentials & Admin</li>
               </ul>
             </div>
             <a href="https://wa.me/918298717243?text=Hi%2C%20mujhe%20Plan%202%20(Complete%20QR%20Ordering%20Setup%20-%20%E2%82%B924%2C999)%20book%20karna%20hai."
@@ -231,7 +231,6 @@
     <!-- ==================== TAB 2: GUEST MOBILE MENU & DIRECT WHATSAPP ORDER ==================== -->
     <section id="tab-guest" class="tab-section hidden">
       <div class="max-w-2xl mx-auto px-4 py-6 pb-32">
-        <!-- Restaurant & Table Header -->
         <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-2xl p-5 shadow-md">
           <div class="flex items-start justify-between gap-3">
             <div>
@@ -250,7 +249,6 @@
           </div>
         </div>
 
-        <!-- Search & Veg/Non-Veg Filter -->
         <div class="mt-4 space-y-3">
           <input id="menu-search" type="text" oninput="renderGuestMenu()" placeholder="Search biryani, kebabs, chai..."
                  class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
@@ -269,7 +267,6 @@
 
         <div id="guest-menu-list" class="mt-4 space-y-3"></div>
 
-        <!-- Order Checkout & Direct WhatsApp Card -->
         <div id="checkout-box" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 class="font-extrabold text-base">Your Order Summary</h2>
@@ -427,24 +424,27 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: RESTAURANT OWNER PANEL ==================== -->
+    <!-- ==================== TAB 5: RESTAURANT OWNER PANEL (AUTH REQUIRED) ==================== -->
     <section id="tab-owner" class="tab-section hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Restaurant Owner Workspace</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Restaurant Owner Workspace (Authenticated)</span>
             <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Aarya Restaurant — Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
               Apne restaurant ka menu, item price, stock status, aur table details yahan se manage karein.
             </p>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-slate-500">Editing Restaurant:</span>
-            <select id="owner-rest-select" onchange="selectActiveRestaurant(this.value)" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-slate-50"></select>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="owner-session-badge" class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
+              Logged in as: aarya_owner
+            </span>
+            <button onclick="logoutSession()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-3.5 py-2 rounded-xl text-xs cursor-pointer">
+              Lock / Logout
+            </button>
           </div>
         </div>
 
-        <!-- KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div class="text-xs text-slate-500 font-semibold">Orders Logged</div>
@@ -464,7 +464,6 @@
           </div>
         </div>
 
-        <!-- Add New Dish Form -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <h3 class="font-extrabold text-lg">Add New Menu Item</h3>
           <div class="grid sm:grid-cols-6 gap-3">
@@ -486,7 +485,6 @@
           </div>
         </div>
 
-        <!-- Manage Menu Items Table -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <h3 class="font-extrabold text-lg">Manage Menu, Prices & Stock</h3>
@@ -510,28 +508,33 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: PLATFORM ADMIN PANEL (MANAGE ALL RESTAURANTS & DETAILS) ==================== -->
+    <!-- ==================== TAB 6: PLATFORM ADMIN PANEL (AUTH REQUIRED) ==================== -->
     <section id="tab-admin" class="tab-section hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Super / Platform Admin Control</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants Management & Full Details Editor</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Super / Platform Admin Control (Authenticated)</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">Restaurants Management & Credentials Editor</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Yahan se aap saare restaurants ko manage kar sakte hain, unki koi bhi detail change kar sakte hain, aur naye restaurants add kar sakte hain.
+              Yahan se aap saare restaurants ko manage kar sakte hain, unki koi bhi detail ya Owner Login ID & Password create/update kar sakte hain.
             </p>
           </div>
-          <div class="bg-white/10 px-4 py-2.5 rounded-xl text-xs">
-            Total Restaurants: <strong id="admin-total-rests" class="text-amber-300 text-sm">1</strong>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/10 px-4 py-2.5 rounded-xl text-xs">
+              Total Restaurants: <strong id="admin-total-rests" class="text-amber-300 text-sm">1</strong>
+            </div>
+            <button onclick="logoutSession()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs cursor-pointer">
+              Lock / Logout
+            </button>
           </div>
         </div>
 
-        <!-- Edit Selected Restaurant Full Details Form -->
+        <!-- Edit Selected Restaurant Full Details + Owner Credentials Form -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h3 class="text-lg font-extrabold">Edit Restaurant All Details</h3>
-              <p class="text-xs text-slate-500">Jo restaurant select karenge, uski saari details yahan update aur save ho sakti hain.</p>
+              <h3 class="text-lg font-extrabold">Edit Restaurant Details & Owner Login Credentials</h3>
+              <p class="text-xs text-slate-500">Jo restaurant select karenge, uski saari details aur owner ka login ID/password yahan update ho sakta hai.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="admin-edit-rest-select" class="text-xs font-bold text-slate-700">Select Restaurant:</label>
@@ -551,6 +554,14 @@
             <div>
               <label class="block font-bold text-slate-700 mb-1">Owner Name</label>
               <input id="edit-rest-owner" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner Login ID (Unique)</label>
+              <input id="edit-rest-owner-id" type="text" placeholder="e.g. aarya_owner" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Owner Password</label>
+              <input id="edit-rest-owner-pass" type="text" placeholder="Set owner password" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono font-semibold" />
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">WhatsApp Order Number (with country code)</label>
@@ -586,40 +597,42 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
-            <span id="admin-save-msg" class="text-xs font-bold text-emerald-700 hidden">✓ Details saved successfully!</span>
+            <span id="admin-save-msg" class="text-xs font-bold text-emerald-700 hidden">✓ Details & credentials saved!</span>
             <button onclick="saveEditedRestaurantDetails()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
               Save All Restaurant Details
             </button>
           </div>
         </div>
 
-        <!-- Add New Restaurant Card -->
+        <!-- Add New Restaurant + Create Owner Login ID & Password Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h3 class="text-lg font-extrabold">Add New Restaurant to Platform</h3>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
-            <input id="add-rest-name" type="text" placeholder="New Restaurant Name" class="border border-slate-200 rounded-xl px-3.5 py-2" />
-            <input id="add-rest-owner" type="text" placeholder="Owner Name" class="border border-slate-200 rounded-xl px-3.5 py-2" />
+          <h3 class="text-lg font-extrabold">Create New Restaurant & Owner Login Credentials</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <input id="add-rest-name" type="text" placeholder="New Restaurant Name *" class="border border-slate-200 rounded-xl px-3.5 py-2" />
+            <input id="add-rest-owner" type="text" placeholder="Owner Full Name" class="border border-slate-200 rounded-xl px-3.5 py-2" />
+            <input id="add-rest-owner-id" type="text" placeholder="Create Owner Login ID (e.g. spice_owner)" class="border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono" />
+            <input id="add-rest-owner-pass" type="text" placeholder="Create Owner Password (e.g. Pass@123)" class="border border-amber-300 bg-amber-50/40 rounded-xl px-3.5 py-2 font-mono" />
             <input id="add-rest-whatsapp" type="text" placeholder="WhatsApp (e.g. 918298717243)" class="border border-slate-200 rounded-xl px-3.5 py-2 font-mono" />
             <input id="add-rest-city" type="text" placeholder="City (e.g. Hyderabad)" class="border border-slate-200 rounded-xl px-3.5 py-2" />
           </div>
           <div class="flex justify-end">
-            <button onclick="createNewRestaurant()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
-              + Add Restaurant
+            <button onclick="createNewRestaurant()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+              + Create Restaurant & Access
             </button>
           </div>
         </div>
 
         <!-- All Restaurants Directory Table -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="text-lg font-extrabold mb-4">All Restaurants Directory</h3>
+          <h3 class="text-lg font-extrabold mb-4">All Restaurants & Owner Credentials Directory</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="border-b border-slate-200 text-slate-500">
                 <tr>
                   <th class="py-2.5 pr-4">Restaurant</th>
                   <th class="py-2.5 pr-4">Owner & City</th>
-                  <th class="py-2.5 pr-4">WhatsApp & UPI</th>
-                  <th class="py-2.5 pr-4">Plan & Status</th>
+                  <th class="py-2.5 pr-4">Owner Login ID & Password</th>
+                  <th class="py-2.5 pr-4">WhatsApp & Plan</th>
                   <th class="py-2.5 text-right">Manage</th>
                 </tr>
               </thead>
@@ -631,6 +644,55 @@
     </section>
 
   </main>
+
+  <!-- AUTHENTICATION LOGIN MODAL FOR OWNER & ADMIN -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Protected Access</span>
+          <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900">Panel Login</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none px-2">✕</button>
+      </div>
+
+      <p id="auth-modal-desc" class="text-xs text-slate-600">
+        Is panel ko open karne ke liye apni Login ID aur Password daalein.
+      </p>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label for="auth-username" class="block font-bold text-slate-700 mb-1">Login ID</label>
+          <input id="auth-username" type="text" required autocomplete="username" placeholder="Enter login ID"
+                 class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
+        </div>
+        <div>
+          <label for="auth-password" class="block font-bold text-slate-700 mb-1">Password</label>
+          <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Enter password"
+                 class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
+        </div>
+
+        <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          Galat Login ID ya Password! Kripya sahi details daalein.
+        </p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600 space-y-0.5">
+          <div><strong>Platform Admin ID:</strong> <code class="font-mono font-bold">arunkumar991040@gmail.com</code></div>
+          <div><strong>Platform Admin Pass:</strong> <code class="font-mono font-bold">Arunk@#99104013</code></div>
+          <div class="text-[10px] text-slate-500 pt-0.5">Restaurant owners ke ID & Password Platform Admin se create hote hain (Default Aarya Owner: <code class="font-mono">aarya_owner</code> / <code class="font-mono">aarya123</code>).</div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeAuthModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl text-xs cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
+            Login & Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 no-print">
@@ -665,6 +727,11 @@
   </div>
 
   <script>
+    const PLATFORM_ADMIN_AUTH = {
+      id: "arunkumar991040@gmail.com",
+      password: "Arunk@#99104013"
+    };
+
     const DEFAULT_MENU = [
       { id: 1, name: "Chicken 65", category: "Starters & Kebabs", veg: false, price: 259, desc: "Crisp-fried chicken tossed with curry leaves, green chilli and spices.", inStock: true },
       { id: 2, name: "Mutton Seekh Kebab", category: "Starters & Kebabs", veg: false, price: 349, desc: "Minced mutton skewered and grilled over charcoal.", inStock: true },
@@ -725,6 +792,10 @@
         name: "Aarya Restaurant",
         tagline: "Fresh Flavours, Smart Table Ordering",
         owner: "Aarya Hospitality",
+        ownerAuth: {
+          userId: "aarya_owner",
+          password: "aarya123"
+        },
         whatsapp: "918298717243",
         upi: "aaryarestaurant@upi",
         city: "Hyderabad, Telangana",
@@ -737,21 +808,134 @@
       }
     ];
 
-    let restaurants = JSON.parse(localStorage.getItem("aarya_restaurants_v2")) || JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS));
-    let activeRestId = localStorage.getItem("aarya_active_rest_v2") || restaurants[0].id;
+    function normalizeRestaurantRecord(r, index) {
+      const slug = (r.name || `rest${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${index + 1}`;
+      return {
+        ...r,
+        ownerAuth: {
+          userId: (r.ownerAuth && r.ownerAuth.userId) ? r.ownerAuth.userId : `${slug}_owner`,
+          password: (r.ownerAuth && r.ownerAuth.password) ? r.ownerAuth.password : `${slug}123`
+        }
+      };
+    }
+
+    let rawRestaurants = JSON.parse(localStorage.getItem("aarya_restaurants_v3")) || JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS));
+    let restaurants = rawRestaurants.map(normalizeRestaurantRecord);
+    let activeRestId = localStorage.getItem("aarya_active_rest_v3") || restaurants[0].id;
     let cart = {};
     let currentTable = 1;
     let activeCategory = "All";
     let dietFilter = "ALL";
     let isDirectGuestMode = false;
+    let pendingProtectedTab = null;
+
+    let sessionAuth = JSON.parse(sessionStorage.getItem("aarya_session_auth_v1") || "null") || {
+      role: null,
+      boundRestId: null
+    };
+
+    function persistSession() {
+      sessionStorage.setItem("aarya_session_auth_v1", JSON.stringify(sessionAuth));
+    }
+
+    function hasOwnerAccessForActive() {
+      if (sessionAuth.role === "admin") return true;
+      if (sessionAuth.role === "owner" && sessionAuth.boundRestId === activeRestId) return true;
+      return false;
+    }
+
+    function hasAdminAccess() {
+      return sessionAuth.role === "admin";
+    }
+
+    function openAuthModal(targetRole) {
+      pendingProtectedTab = targetRole;
+      if (targetRole === "admin") {
+        document.getElementById("auth-modal-title").textContent = "Platform Admin Login";
+        document.getElementById("auth-modal-desc").textContent = "Platform Admin open karne ke liye Admin ID aur Password daalein.";
+      } else {
+        const activeR = getActiveRestaurant();
+        document.getElementById("auth-modal-title").textContent = "Restaurant Owner Login";
+        document.getElementById("auth-modal-desc").textContent = `Apne restaurant ka Owner Login ID aur Password daalein (Current selection: ${activeR.name}).`;
+      }
+      document.getElementById("auth-username").value = "";
+      document.getElementById("auth-password").value = "";
+      document.getElementById("auth-error-msg").classList.add("hidden");
+      document.getElementById("auth-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("auth-username").focus(), 50);
+    }
+
+    function closeAuthModal() {
+      pendingProtectedTab = null;
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      if (!pendingProtectedTab) return;
+
+      const enteredId = document.getElementById("auth-username").value.trim();
+      const enteredPass = document.getElementById("auth-password").value;
+
+      const isPlatformAdmin =
+        enteredId.toLowerCase() === PLATFORM_ADMIN_AUTH.id.toLowerCase() &&
+        enteredPass === PLATFORM_ADMIN_AUTH.password;
+
+      if (isPlatformAdmin) {
+        sessionAuth = { role: "admin", boundRestId: null };
+        persistSession();
+        const nextTab = pendingProtectedTab;
+        closeAuthModal();
+        syncAllUI();
+        renderTabView(nextTab);
+        return;
+      }
+
+      if (pendingProtectedTab === "owner") {
+        const matchedRest = restaurants.find(r =>
+          (r.ownerAuth && r.ownerAuth.userId === enteredId && r.ownerAuth.password === enteredPass) ||
+          (r.ownerAuth && r.ownerAuth.userId.toLowerCase() === enteredId.toLowerCase() && r.ownerAuth.password === enteredPass)
+        );
+
+        if (matchedRest) {
+          activeRestId = matchedRest.id;
+          cart = {};
+          activeCategory = "All";
+          currentTable = 1;
+          sessionAuth = { role: "owner", boundRestId: matchedRest.id };
+          persistSession();
+          saveState();
+          closeAuthModal();
+          syncAllUI();
+          renderTabView("owner");
+          return;
+        }
+      }
+
+      document.getElementById("auth-error-msg").classList.remove("hidden");
+    }
+
+    function logoutSession() {
+      sessionAuth = { role: null, boundRestId: null };
+      persistSession();
+      updateNavLockLabels();
+      switchTab("sales");
+    }
+
+    function updateNavLockLabels() {
+      const ownerBtn = document.querySelector('.nav-btn[data-tab="owner"]');
+      const adminBtn = document.querySelector('.nav-btn[data-tab="admin"]');
+      if (ownerBtn) ownerBtn.textContent = hasOwnerAccessForActive() ? "Owner Panel" : "🔒 Owner Panel";
+      if (adminBtn) adminBtn.textContent = hasAdminAccess() ? "Platform Admin" : "🔒 Platform Admin";
+    }
 
     function getActiveRestaurant() {
       return restaurants.find(r => r.id === activeRestId) || restaurants[0];
     }
 
     function saveState() {
-      localStorage.setItem("aarya_restaurants_v2", JSON.stringify(restaurants));
-      localStorage.setItem("aarya_active_rest_v2", activeRestId);
+      localStorage.setItem("aarya_restaurants_v3", JSON.stringify(restaurants));
+      localStorage.setItem("aarya_active_rest_v3", activeRestId);
     }
 
     function sanitizePhone(raw) {
@@ -767,7 +951,7 @@
 
     function getCleanBaseUrl() {
       if (window.location.protocol === "file:") {
-        return "https://arunkumar1-web.github.io/aarya-restaurant/";
+        return "https://arunkumar1-web.github.io/aarya_restaurants_v1/";
       }
       return window.location.origin + window.location.pathname;
     }
@@ -779,12 +963,21 @@
       activeCategory = "All";
       currentTable = 1;
       saveState();
+
+      const ownerTabOpen = !document.getElementById("tab-owner").classList.contains("hidden");
+      if (ownerTabOpen && !hasOwnerAccessForActive()) {
+        renderTabView("sales");
+        syncAllUI();
+        openAuthModal("owner");
+        return;
+      }
+
       syncAllUI();
     }
 
     function syncRestaurantSelectors() {
       const optionsHtml = restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
-      ["global-rest-select", "owner-rest-select", "admin-edit-rest-select"].forEach(selId => {
+      ["global-rest-select", "admin-edit-rest-select"].forEach(selId => {
         const el = document.getElementById(selId);
         if (el) {
           el.innerHTML = optionsHtml;
@@ -821,6 +1014,10 @@
 
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
       document.getElementById("owner-panel-sub").textContent = `Owner: ${r.owner || "—"} • ${r.city || ""} • Plan: ${r.plan || "—"}`;
+      document.getElementById("owner-session-badge").textContent =
+        sessionAuth.role === "admin"
+          ? "Admin View (All Restaurants)"
+          : `Owner ID: ${r.ownerAuth ? r.ownerAuth.userId : ""}`;
       document.getElementById("kpi-wa").textContent = phoneDisp;
 
       document.getElementById("footer-rest-name").textContent = r.name;
@@ -843,9 +1040,9 @@
         isDirectGuestMode = true;
         document.getElementById("main-navbar").classList.add("hidden");
         document.getElementById("guest-only-bar").classList.remove("hidden");
-        switchTab("guest");
+        renderTabView("guest");
       } else {
-        switchTab("sales");
+        renderTabView("sales");
       }
 
       syncAllUI();
@@ -854,6 +1051,7 @@
     function syncAllUI() {
       syncRestaurantSelectors();
       syncBranding();
+      updateNavLockLabels();
       populateTableSelect();
       updateGuestHeader();
       renderCategoryTabs();
@@ -861,8 +1059,8 @@
       renderCart();
       renderTablesGrid();
       renderKDS();
-      renderOwnerPanel();
-      renderAdminPanel();
+      if (hasOwnerAccessForActive()) renderOwnerPanel();
+      if (hasAdminAccess()) renderAdminPanel();
     }
 
     function exitGuestMode() {
@@ -880,7 +1078,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function switchTab(tabName) {
+    function renderTabView(tabName) {
       document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
       document.getElementById("tab-" + tabName).classList.remove("hidden");
 
@@ -899,6 +1097,18 @@
       if (tabName === "owner") renderOwnerPanel();
       if (tabName === "admin") renderAdminPanel();
       updateStickyBar();
+    }
+
+    function switchTab(tabName) {
+      if (tabName === "owner" && !hasOwnerAccessForActive()) {
+        openAuthModal("owner");
+        return;
+      }
+      if (tabName === "admin" && !hasAdminAccess()) {
+        openAuthModal("admin");
+        return;
+      }
+      renderTabView(tabName);
     }
 
     function populateTableSelect() {
@@ -1132,7 +1342,7 @@
       renderGuestMenu();
       renderCart();
       renderKDS();
-      renderOwnerPanel();
+      if (hasOwnerAccessForActive()) renderOwnerPanel();
 
       window.open(waUrl, "_blank");
     }
@@ -1149,7 +1359,7 @@
       saveState();
       populateTableSelect();
       renderTablesGrid();
-      renderOwnerPanel();
+      if (hasOwnerAccessForActive()) renderOwnerPanel();
     }
 
     function renderTablesGrid() {
@@ -1266,6 +1476,7 @@
     }
 
     function toggleDishStock(id) {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
       const item = r.menu.find(m => m.id === id);
       if (item) {
@@ -1277,6 +1488,7 @@
     }
 
     function editDishPrice(id) {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
       const item = r.menu.find(m => m.id === id);
       if (!item) return;
@@ -1295,6 +1507,7 @@
     }
 
     function deleteDish(id) {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
       r.menu = r.menu.filter(m => m.id !== id);
       delete cart[id];
@@ -1306,6 +1519,7 @@
     }
 
     function addNewDish() {
+      if (!hasOwnerAccessForActive()) return openAuthModal("owner");
       const r = getActiveRestaurant();
       const name = document.getElementById("new-dish-name").value.trim();
       const category = document.getElementById("new-dish-cat").value;
@@ -1337,6 +1551,7 @@
     }
 
     function renderOwnerPanel() {
+      if (!hasOwnerAccessForActive()) return;
       const r = getActiveRestaurant();
       const totalSales = r.orders.reduce((sum, o) => sum + o.total, 0);
       document.getElementById("kpi-orders").textContent = r.orders.length;
@@ -1369,6 +1584,8 @@
       document.getElementById("edit-rest-name").value = r.name || "";
       document.getElementById("edit-rest-tagline").value = r.tagline || "";
       document.getElementById("edit-rest-owner").value = r.owner || "";
+      document.getElementById("edit-rest-owner-id").value = r.ownerAuth ? r.ownerAuth.userId : "";
+      document.getElementById("edit-rest-owner-pass").value = r.ownerAuth ? r.ownerAuth.password : "";
       document.getElementById("edit-rest-whatsapp").value = r.whatsapp || "";
       document.getElementById("edit-rest-upi").value = r.upi || "";
       document.getElementById("edit-rest-city").value = r.city || "";
@@ -1378,19 +1595,34 @@
     }
 
     function saveEditedRestaurantDetails() {
+      if (!hasAdminAccess()) return openAuthModal("admin");
       const targetId = document.getElementById("admin-edit-rest-select").value || activeRestId;
       const r = restaurants.find(x => x.id === targetId);
       if (!r) return;
 
       const nextName = document.getElementById("edit-rest-name").value.trim();
+      const nextOwnerId = document.getElementById("edit-rest-owner-id").value.trim();
+      const nextOwnerPass = document.getElementById("edit-rest-owner-pass").value.trim();
+
       if (!nextName) {
         alert("Restaurant name zaroori hai.");
+        return;
+      }
+      if (!nextOwnerId || !nextOwnerPass) {
+        alert("Owner Login ID aur Password dono zaroori hain.");
+        return;
+      }
+
+      const duplicateId = restaurants.some(x => x.id !== r.id && x.ownerAuth && x.ownerAuth.userId.toLowerCase() === nextOwnerId.toLowerCase());
+      if (duplicateId) {
+        alert("Yeh Owner Login ID pehle se kisi aur restaurant ke liye use ho rahi hai. Koi unique ID dein.");
         return;
       }
 
       r.name = nextName;
       r.tagline = document.getElementById("edit-rest-tagline").value.trim();
       r.owner = document.getElementById("edit-rest-owner").value.trim();
+      r.ownerAuth = { userId: nextOwnerId, password: nextOwnerPass };
       r.whatsapp = sanitizePhone(document.getElementById("edit-rest-whatsapp").value);
       r.upi = document.getElementById("edit-rest-upi").value.trim();
       r.city = document.getElementById("edit-rest-city").value.trim();
@@ -1408,8 +1640,11 @@
     }
 
     function createNewRestaurant() {
+      if (!hasAdminAccess()) return openAuthModal("admin");
       const name = document.getElementById("add-rest-name").value.trim();
       const owner = document.getElementById("add-rest-owner").value.trim();
+      const rawOwnerId = document.getElementById("add-rest-owner-id").value.trim();
+      const rawOwnerPass = document.getElementById("add-rest-owner-pass").value.trim();
       const whatsapp = sanitizePhone(document.getElementById("add-rest-whatsapp").value);
       const city = document.getElementById("add-rest-city").value.trim();
 
@@ -1418,13 +1653,22 @@
         return;
       }
 
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${restaurants.length + 1}`;
+      const ownerId = rawOwnerId || `${slug}_owner`;
+      const ownerPass = rawOwnerPass || `${slug}123`;
+
+      if (restaurants.some(x => x.ownerAuth && x.ownerAuth.userId.toLowerCase() === ownerId.toLowerCase())) {
+        alert("Yeh Owner Login ID pehle se मौजूद hai. Dusri Login ID daalein.");
+        return;
+      }
+
       const id = "rest-" + Date.now();
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 14) || "restaurant";
       restaurants.push({
         id,
         name,
         tagline: "Fresh Flavours, Smart Table Ordering",
         owner: owner || "Restaurant Owner",
+        ownerAuth: { userId: ownerId, password: ownerPass },
         whatsapp,
         upi: `${slug}@upi`,
         city: city || "India",
@@ -1438,6 +1682,8 @@
 
       document.getElementById("add-rest-name").value = "";
       document.getElementById("add-rest-owner").value = "";
+      document.getElementById("add-rest-owner-id").value = "";
+      document.getElementById("add-rest-owner-pass").value = "";
       document.getElementById("add-rest-whatsapp").value = "";
       document.getElementById("add-rest-city").value = "";
 
@@ -1447,12 +1693,14 @@
     }
 
     function renderAdminPanel() {
+      if (!hasAdminAccess()) return;
       document.getElementById("admin-total-rests").textContent = restaurants.length;
       loadRestaurantIntoAdminForm(activeRestId);
 
       const tbody = document.getElementById("admin-restaurants-tbody");
       tbody.innerHTML = restaurants.map(r => {
         const isCurrent = r.id === activeRestId;
+        const auth = r.ownerAuth || { userId: "—", password: "—" };
         return `
           <tr class="${isCurrent ? 'bg-amber-50/50' : ''}">
             <td class="py-3 pr-4">
@@ -1464,12 +1712,12 @@
               <div class="text-slate-500">${r.city || '—'}</div>
             </td>
             <td class="py-3 pr-4 text-xs font-mono">
-              <div>${formatPhoneDisplay(sanitizePhone(r.whatsapp))}</div>
-              <div class="text-slate-500">${r.upi || '—'}</div>
+              <div>ID: <strong class="text-slate-900">${auth.userId}</strong></div>
+              <div>Pass: <strong class="text-amber-800">${auth.password}</strong></div>
             </td>
             <td class="py-3 pr-4 text-xs">
-              <div class="font-semibold">${r.plan || '—'}</div>
-              <span class="inline-block mt-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full ${r.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.status || 'Active'}</span>
+              <div class="font-mono">${formatPhoneDisplay(sanitizePhone(r.whatsapp))}</div>
+              <div class="text-slate-500">${r.plan || '—'}</div>
             </td>
             <td class="py-3 text-right space-x-2 whitespace-nowrap">
               <button onclick="selectActiveRestaurant('${r.id}'); loadRestaurantIntoAdminForm('${r.id}');" class="text-xs font-bold text-amber-700 hover:underline">Select & Edit</button>
@@ -1481,8 +1729,9 @@
     }
 
     function resetAllDemoData() {
-      localStorage.removeItem("aarya_restaurants_v2");
-      localStorage.removeItem("aarya_active_rest_v2");
+      localStorage.removeItem("aarya_restaurants_v3");
+      localStorage.removeItem("aarya_active_rest_v3");
+      sessionStorage.removeItem("aarya_session_auth_v1");
       location.reload();
     }
 
