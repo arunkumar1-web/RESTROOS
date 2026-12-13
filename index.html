@@ -6,6 +6,7 @@
   <title>RESTROOS — Restaurant Management Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body {
@@ -333,7 +334,6 @@
             </div>
           </form>
 
-          <!-- Request Summary & Direct Mailto Fallback -->
           <div id="onboarding-result-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
@@ -376,7 +376,6 @@
             </div>
           </div>
 
-          <!-- 2 Core QR Actions Bar: 1. Order Food & 2. Google Review -->
           <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/10">
             <button type="button" onclick="scrollToMenuSection()"
                     class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
@@ -535,7 +534,7 @@
             <div>
               <h2 class="text-xl font-extrabold text-slate-900">Attractive Dual-Purpose Table QR Studio (Ordering + Google Reviews)</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Active restaurant (<strong id="qr-rest-name">Restaurant</strong>) ke liye premium table QR stand cards generate aur print karein. Ek hi scan se <strong>1. Ordering</strong> aur <strong>2. Google Review</strong> dono ka access milta hai.
+                Active restaurant (<strong id="qr-rest-name">Restaurant</strong>) ke liye premium table QR stand cards generate aur print karein. Har QR mein restaurant ID bhi embedded hai taaki phone scan par sahi restaurant cloud se load ho.
               </p>
             </div>
             <div class="flex gap-2">
@@ -582,7 +581,7 @@
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
             <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5 text-slate-900">Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Aapke restaurant ki details, Google Review link, menu, food photos, discounts, aur stock yahan load hain.
+              Aapke restaurant ki details, Google Review link, menu, food photos, discounts, aur stock Supabase cloud mein sync hote hain.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -592,7 +591,6 @@
           </div>
         </div>
 
-        <!-- Restaurant Profile & Credentials Card -->
         <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
@@ -604,7 +602,6 @@
 
           <div id="owner-rest-details-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm"></div>
 
-          <!-- Owner Editable Restaurant Details Form -->
           <div class="pt-3 border-t border-slate-100 space-y-3">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Update My Restaurant Details</h4>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
@@ -638,7 +635,7 @@
               </div>
             </div>
             <div class="flex items-center justify-end gap-3">
-              <span id="owner-save-msg" class="text-xs font-bold text-emerald-700 hidden">✓ Restaurant details updated!</span>
+              <span id="owner-save-msg" class="text-xs font-bold text-emerald-700 hidden">✓ Restaurant details synced to cloud!</span>
               <button onclick="saveOwnerRestaurantProfile()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
                 Save Restaurant Profile
               </button>
@@ -661,12 +658,11 @@
           </div>
         </div>
 
-        <!-- ADD NEW MENU ITEM WITH ORIGINAL PRICE, DISCOUNT % & FOOD IMAGE UPLOAD -->
         <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-extrabold text-lg text-slate-900">Add New Menu Item, Discount & Dish Photo</h3>
-              <p class="text-xs text-slate-500">Original Price (₹) aur Discount % daalein — final price automatically calculate hoga aur guest menu mein strike-through price + OFF badge ke saath dikhega.</p>
+              <p class="text-xs text-slate-500">Original Price (₹) aur Discount % daalein — final price automatically calculate hoga aur cloud mein save hoga.</p>
             </div>
           </div>
 
@@ -714,7 +710,6 @@
           </div>
         </div>
 
-        <!-- MANAGE MENU, PHOTOS, DISCOUNTS & STOCK -->
         <div class="surface-card rounded-3xl p-6">
           <div class="flex items-center justify-between mb-4">
             <h3 class="font-extrabold text-lg text-slate-900">Manage Menu, Photos, Discounts & Stock</h3>
@@ -748,7 +743,7 @@
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">RESTROOS • Super / Platform Admin Control</span>
             <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs & Google Reviews</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Yahan se aap naya restaurant create karte waqt sabhi details + login ID/password + Google Review link set kar sakte hain.
+              Yahan se aap naya restaurant create ya edit karte waqt sabhi details + login ID/password + Google Review link Supabase mein save kar sakte hain.
             </p>
           </div>
           <div class="flex items-center gap-3">
@@ -761,7 +756,6 @@
           </div>
         </div>
 
-        <!-- Create New Restaurant + Full Owner Details -->
         <div class="surface-card rounded-3xl p-6 space-y-4">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">Create New Restaurant & Owner Credentials (Fill All Details)</h3>
@@ -821,7 +815,6 @@
           </div>
         </div>
 
-        <!-- Edit Selected Restaurant Full Details + Owner Credentials Form -->
         <div class="surface-card rounded-3xl p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -900,7 +893,6 @@
           </div>
         </div>
 
-        <!-- All Restaurants Directory Table -->
         <div class="surface-card rounded-3xl p-6">
           <h3 class="text-lg font-extrabold text-slate-900 mb-4">All Restaurants & Owner Credentials Directory</h3>
           <div class="overflow-x-auto">
@@ -986,7 +978,6 @@
         <p id="modal-rest-tagline" class="text-xs text-amber-200/85 mt-0.5">Manage Smart. Serve Better. Grow Faster.</p>
       </div>
 
-      <!-- Centerpiece Scannable QR -->
       <div class="mx-auto w-fit p-4 rounded-2xl bg-white shadow-xl ring-4 ring-amber-400/30 qr-scan-frame">
         <div id="modal-qr-box" class="flex justify-center"></div>
       </div>
@@ -998,7 +989,6 @@
         <p id="modal-table-sub" class="text-xs text-slate-300 mt-1.5 font-medium">Main Hall • 4 Seats</p>
       </div>
 
-      <!-- 2 Key Purposes Highlighted on Stand -->
       <div class="grid grid-cols-2 gap-2 text-left text-[11px]">
         <div class="bg-white/10 border border-white/10 rounded-xl p-2.5">
           <div class="font-extrabold text-amber-400">1. Order Food</div>
@@ -1022,6 +1012,12 @@
   </div>
 
   <script>
+    const SUPABASE_URL = "https://xzikivjjdtygegymyzhv.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_l2BHoruRZvYMpW6_SUW8fg_QO-M76cl";
+    const sbClient = (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
     const PLATFORM_INFO = {
       brand: "RESTROOS",
       category: "Restaurant Management Platform",
@@ -1150,23 +1146,11 @@
     }
 
     let rawRestaurants = JSON.parse(
-      localStorage.getItem("restroos_restaurants_v8") ||
-      localStorage.getItem("restroos_restaurants_v7") ||
-      localStorage.getItem("restroos_restaurants_v6") ||
-      localStorage.getItem("restroos_restaurants_v5") ||
-      localStorage.getItem("restroos_restaurants_v4") ||
-      localStorage.getItem("aarya_restaurants_v3")
+      localStorage.getItem("restroos_restaurants_v8") || "null"
     ) || JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS));
 
     let restaurants = rawRestaurants.map(normalizeRestaurantRecord);
-    let activeRestId =
-      localStorage.getItem("restroos_active_rest_v8") ||
-      localStorage.getItem("restroos_active_rest_v7") ||
-      localStorage.getItem("restroos_active_rest_v6") ||
-      localStorage.getItem("restroos_active_rest_v5") ||
-      localStorage.getItem("restroos_active_rest_v4") ||
-      localStorage.getItem("aarya_active_rest_v3") ||
-      restaurants[0].id;
+    let activeRestId = localStorage.getItem("restroos_active_rest_v8") || restaurants[0].id;
 
     let cart = {};
     let currentTable = 1;
@@ -1182,6 +1166,60 @@
       role: null,
       boundRestId: null
     };
+
+    async function syncRestaurantRowToSupabase(restObj) {
+      if (!sbClient || !restObj) return;
+      try {
+        const { error } = await sbClient
+          .from("restaurants")
+          .upsert({
+            id: restObj.id,
+            name: restObj.name,
+            data: restObj,
+            updated_at: new Date().toISOString()
+          });
+        if (error) console.error("Supabase upsert error:", error.message);
+      } catch (err) {
+        console.error("Supabase network error:", err);
+      }
+    }
+
+    async function loadRestaurantsFromSupabase() {
+      if (!sbClient) return false;
+      try {
+        const { data, error } = await sbClient
+          .from("restaurants")
+          .select("data")
+          .order("updated_at", { ascending: false });
+
+        if (error) {
+          console.error("Supabase select error:", error.message);
+          return false;
+        }
+
+        if (Array.isArray(data) && data.length > 0) {
+          restaurants = data.map((row, idx) => normalizeRestaurantRecord(row.data, idx));
+          localStorage.setItem("restroos_restaurants_v8", JSON.stringify(restaurants));
+
+          const params = new URLSearchParams(window.location.search);
+          const restParam = params.get("rest");
+          if (restParam && restaurants.some(r => r.id === restParam)) {
+            activeRestId = restParam;
+          } else if (!restaurants.some(r => r.id === activeRestId)) {
+            activeRestId = restaurants[0].id;
+          }
+          localStorage.setItem("restroos_active_rest_v8", activeRestId);
+          return true;
+        }
+
+        // First-time empty cloud table: seed default restaurant so other devices see it
+        await syncRestaurantRowToSupabase(restaurants[0]);
+        return true;
+      } catch (err) {
+        console.error("Supabase load error:", err);
+        return false;
+      }
+    }
 
     function updateNewDishFinalPreview() {
       const orig = parseFloat(document.getElementById("new-dish-price")?.value) || 0;
@@ -1265,7 +1303,7 @@
         const item = r.menu.find(m => m.id === pendingRowPhotoDishId);
         if (item) {
           item.image = dataUrl;
-          saveState();
+          saveState(r);
           renderOwnerPanel();
           renderGuestMenu();
         }
@@ -1282,7 +1320,7 @@
       const item = r.menu.find(m => m.id === dishId);
       if (item) {
         item.image = "";
-        saveState();
+        saveState(r);
         renderOwnerPanel();
         renderGuestMenu();
       }
@@ -1396,7 +1434,7 @@
           currentTable = 1;
           sessionAuth = { role: "owner", boundRestId: matchedRest.id };
           persistSession();
-          saveState();
+          saveState(matchedRest);
           closeAuthModal();
           syncAllUI();
           renderTabView("owner");
@@ -1425,13 +1463,15 @@
       return restaurants.find(r => r.id === activeRestId) || restaurants[0];
     }
 
-    function saveState() {
+    function saveState(changedRest = null) {
       try {
         localStorage.setItem("restroos_restaurants_v8", JSON.stringify(restaurants));
         localStorage.setItem("restroos_active_rest_v8", activeRestId);
       } catch (e) {
         alert("Browser storage full ho gayi hai. Kripya kuch purani photos hata dein.");
       }
+      const target = changedRest || getActiveRestaurant();
+      syncRestaurantRowToSupabase(target);
     }
 
     function formatPhoneDisplay(digits) {
@@ -1444,9 +1484,14 @@
 
     function getCleanBaseUrl() {
       if (window.location.protocol === "file:") {
-        return "https://arunkumar1-web.github.io/restroos/";
+        return "https://arunkumar1-web.github.io/RESTROOS/";
       }
       return window.location.origin + window.location.pathname;
+    }
+
+    function buildTableQrUrl(cleanBase, tableNum, restId) {
+      const sep = cleanBase.includes("?") ? "&" : "?";
+      return `${cleanBase}${sep}table=${encodeURIComponent(tableNum)}&rest=${encodeURIComponent(restId)}`;
     }
 
     function prefillOnboardingPlan(planText) {
@@ -1508,7 +1553,7 @@
       cart = {};
       activeCategory = "All";
       currentTable = 1;
-      saveState();
+      localStorage.setItem("restroos_active_rest_v8", activeRestId);
 
       const ownerTabOpen = !document.getElementById("tab-owner").classList.contains("hidden");
       if (ownerTabOpen && !hasOwnerAccessForActive()) {
@@ -1543,15 +1588,20 @@
       document.getElementById("upi-id-input").value = r.upi || "";
 
       document.getElementById("owner-panel-title").textContent = `${r.name} — Owner Panel`;
-      document.getElementById("owner-panel-sub").textContent = `Menu, food photos, discounts, review link & details managed here.`;
+      document.getElementById("owner-panel-sub").textContent = `Menu, food photos, discounts, review link & details synced to Supabase.`;
 
       document.getElementById("modal-rest-name").textContent = r.name;
       document.getElementById("modal-rest-tagline").textContent = r.tagline || PLATFORM_INFO.tagline;
     }
 
-    function init() {
+    async function init() {
       const params = new URLSearchParams(window.location.search);
       const tableParam = parseInt(params.get("table"), 10);
+      const restParam = params.get("rest");
+
+      if (restParam && restaurants.some(r => r.id === restParam)) {
+        activeRestId = restParam;
+      }
 
       document.getElementById("base-url-input").value = getCleanBaseUrl();
       if (window.location.protocol === "file:") {
@@ -1571,6 +1621,13 @@
         renderTabView("sales");
       }
 
+      syncAllUI();
+
+      // Fetch latest synced data from Supabase across devices
+      await loadRestaurantsFromSupabase();
+      if (restParam && restaurants.some(r => r.id === restParam)) {
+        activeRestId = restParam;
+      }
       syncAllUI();
     }
 
@@ -1865,7 +1922,7 @@
       };
 
       r.orders.unshift(newOrder);
-      saveState();
+      saveState(r);
 
       document.getElementById("last-order-id").textContent = `#${orderId}`;
       document.getElementById("last-order-summary-line").textContent =
@@ -1888,7 +1945,7 @@
       const r = getActiveRestaurant();
       const nextNum = r.tables.length > 0 ? Math.max(...r.tables.map(t => t.number)) + 1 : 1;
       r.tables.push({ number: nextNum, seats: 4, zone: "Main Hall" });
-      saveState();
+      saveState(r);
       populateTableSelect();
       renderTablesGrid();
       if (hasOwnerAccessForActive()) renderOwnerPanel();
@@ -1901,7 +1958,7 @@
       const grid = document.getElementById("tables-qr-grid");
 
       grid.innerHTML = r.tables.map(t => {
-        const tableUrl = `${cleanBase}?table=${t.number}`;
+        const tableUrl = buildTableQrUrl(cleanBase, t.number, r.id);
         return `
           <div class="hero-mesh text-white rounded-3xl border border-amber-400/35 p-4 shadow-lg flex flex-col items-center text-center space-y-3">
             <div class="w-full flex items-center justify-between text-xs">
@@ -1934,7 +1991,7 @@
         if (el) {
           el.innerHTML = "";
           new QRCode(el, {
-            text: `${cleanBase}?table=${t.number}`,
+            text: buildTableQrUrl(cleanBase, t.number, r.id),
             width: 118,
             height: 118,
             colorDark: "#0f172a",
@@ -1965,7 +2022,7 @@
       const item = r.menu.find(m => m.id === id);
       if (item) {
         item.inStock = !item.inStock;
-        saveState();
+        saveState(r);
         renderOwnerPanel();
         renderGuestMenu();
       }
@@ -1995,7 +2052,7 @@
 
       item.price = nextPrice;
       item.discountPct = nextDisc;
-      saveState();
+      saveState(r);
       renderOwnerPanel();
       renderGuestMenu();
       renderCart();
@@ -2006,7 +2063,7 @@
       const r = getActiveRestaurant();
       r.menu = r.menu.filter(m => m.id !== id);
       delete cart[id];
-      saveState();
+      saveState(r);
       renderCategoryTabs();
       renderOwnerPanel();
       renderGuestMenu();
@@ -2048,7 +2105,7 @@
       updateNewDishFinalPreview();
       clearNewDishImage();
 
-      saveState();
+      saveState(r);
       renderCategoryTabs();
       renderOwnerPanel();
       renderGuestMenu();
@@ -2072,7 +2129,7 @@
       r.city = document.getElementById("owner-edit-city").value.trim();
       r.googleReviewUrl = document.getElementById("owner-edit-review-url").value.trim();
 
-      saveState();
+      saveState(r);
       syncAllUI();
 
       const msg = document.getElementById("owner-save-msg");
@@ -2220,7 +2277,7 @@
       r.googleReviewUrl = document.getElementById("edit-rest-review-url").value.trim();
 
       activeRestId = r.id;
-      saveState();
+      saveState(r);
       syncAllUI();
 
       const msg = document.getElementById("admin-save-msg");
@@ -2254,7 +2311,7 @@
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || `rest${restaurants.length + 1}`;
       const id = "rest-" + Date.now();
 
-      restaurants.push({
+      const created = {
         id,
         name,
         tagline: PLATFORM_INFO.tagline,
@@ -2270,7 +2327,9 @@
         menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
         tables: JSON.parse(JSON.stringify(DEFAULT_TABLES)),
         orders: []
-      });
+      };
+
+      restaurants.push(created);
 
       document.getElementById("add-rest-name").value = "";
       document.getElementById("add-rest-owner").value = "";
@@ -2283,7 +2342,7 @@
       document.getElementById("add-rest-review-url").value = "";
 
       activeRestId = id;
-      saveState();
+      saveState(created);
       syncAllUI();
 
       const msg = document.getElementById("admin-create-msg");
@@ -2330,16 +2389,6 @@
     function resetAllDemoData() {
       localStorage.removeItem("restroos_restaurants_v8");
       localStorage.removeItem("restroos_active_rest_v8");
-      localStorage.removeItem("restroos_restaurants_v7");
-      localStorage.removeItem("restroos_active_rest_v7");
-      localStorage.removeItem("restroos_restaurants_v6");
-      localStorage.removeItem("restroos_restaurants_v5");
-      localStorage.removeItem("restroos_active_rest_v6");
-      localStorage.removeItem("restroos_active_rest_v5");
-      localStorage.removeItem("restroos_restaurants_v4");
-      localStorage.removeItem("restroos_active_rest_v4");
-      localStorage.removeItem("aarya_restaurants_v3");
-      localStorage.removeItem("aarya_active_rest_v3");
       sessionStorage.removeItem("restroos_session_auth_v3");
       location.reload();
     }
