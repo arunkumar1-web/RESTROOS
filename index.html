@@ -8,7 +8,22 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F5;
+      color: #0F172A;
+    }
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.22), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.14), transparent 40%),
+        linear-gradient(135deg, #0B1120 0%, #172033 55%, #271A10 100%);
+    }
+    .surface-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .qr-scan-frame {
@@ -31,42 +46,42 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-950">
 
   <!-- TOP NAVIGATION BAR (Clean Tabs Only) -->
-  <header id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+  <header id="main-navbar" class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <!-- Brand Logo Only -->
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('sales')">
-          <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+        <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('sales')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-amber-500/20 group-hover:scale-105 transition">
             <span>R</span>
           </div>
           <span class="font-extrabold text-slate-900 text-sm sm:text-base whitespace-nowrap tracking-tight">RESTROOS</span>
         </div>
 
         <!-- Tabs -->
-        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
-          <button onclick="switchTab('sales')" data-tab="sales" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+        <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70 overflow-x-auto no-scrollbar">
+          <button onclick="switchTab('sales')" data-tab="sales" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
             Sales Website
           </button>
-          <button onclick="switchTab('guest')" data-tab="guest" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <button onclick="switchTab('guest')" data-tab="guest" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
             Guest Menu (Live)
           </button>
-          <button onclick="switchTab('qr')" data-tab="qr" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <button onclick="switchTab('qr')" data-tab="qr" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
             QR & Tables
           </button>
-          <button onclick="switchTab('owner')" data-tab="owner" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <button onclick="switchTab('owner')" data-tab="owner" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
             🔒 Owner Panel
           </button>
-          <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
             🔒 Platform Admin
           </button>
         </nav>
 
         <!-- Direct Email Onboarding CTA -->
         <a href="mailto:arunkumar991040@gmail.com?subject=RESTROOS%20-%20New%20Restaurant%20Onboarding%20Request"
-           class="hidden xl:inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+           class="hidden xl:inline-flex items-center gap-1.5 bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition whitespace-nowrap">
           <span>Email RESTROOS</span>
         </a>
       </div>
@@ -74,9 +89,9 @@
   </header>
 
   <!-- GUEST MODE BANNER (Only shown when opened via ?table=N) -->
-  <div id="guest-only-bar" class="hidden bg-amber-950 text-amber-100 text-xs py-2 px-4 text-center no-print">
+  <div id="guest-only-bar" class="hidden bg-slate-900 text-amber-100 text-xs py-2 px-4 text-center border-b border-amber-500/20 no-print">
     <span>Scanning Table QR Mode • 1. Food Ordering & 2. Google Reviews Active</span>
-    <button onclick="exitGuestMode()" class="ml-3 underline text-amber-300 hover:text-white font-medium">
+    <button onclick="exitGuestMode()" class="ml-3 underline text-amber-300 hover:text-white font-semibold cursor-pointer">
       Switch to Sales / Menu View
     </button>
   </div>
@@ -86,61 +101,69 @@
 
     <!-- ==================== TAB 1: SALES, ONBOARDING REQUEST & PRICING ==================== -->
     <section id="tab-sales" class="tab-section">
-      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="hero-mesh text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
           <div class="grid lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex flex-wrap items-center gap-2 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-amber-300/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span>RESTROOS • Restaurant Management Platform</span>
               </div>
-              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                Apne restaurant ko digital banayein — <span class="text-amber-400">table QR se ordering aur Google reviews dono.</span>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.14]">
+                Apne restaurant ko digital banayein —
+                <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-300 bg-clip-text text-transparent">
+                  table QR se ordering aur Google reviews dono.
+                </span>
               </h1>
-              <p class="text-amber-300 font-bold text-base sm:text-xl">
+              <p class="text-amber-300 font-bold text-base sm:text-xl tracking-tight">
                 Manage Smart. Serve Better. Grow Faster.
               </p>
-              <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                RESTROOS ke saath har restaurant ka apna Owner Panel, live digital menu, aur Google Review boost flow hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
+              <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                RESTROOS ke saath har restaurant ka apna Owner Panel, live digital menu, aur Google Review boost flow hota hai. Naye restaurants niche request submit karke seedha <strong class="text-white font-semibold">arunkumar991040@gmail.com</strong> par details bhej sakte hain.
               </p>
-              <div class="flex flex-wrap gap-3 pt-2">
-                <button onclick="openGuestTable(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
+              <div class="flex flex-wrap gap-3.5 pt-2">
+                <button onclick="openGuestTable(1)" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 cursor-pointer">
                   Try Live Table 1 Menu
                 </button>
                 <button onclick="document.getElementById('onboarding-request-box').scrollIntoView({behavior:'smooth'})"
-                        class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
+                        class="bg-white/10 hover:bg-white/15 backdrop-blur border border-white/20 text-white font-bold px-6 py-3.5 rounded-2xl text-sm sm:text-base transition cursor-pointer">
                   Request Digital Setup
                 </button>
               </div>
-              <p class="text-xs text-slate-400">
-                * Platform: <strong class="text-slate-200">RESTROOS</strong> • Category: <strong class="text-slate-200">Restaurant Management Platform</strong> • Contact: <strong class="text-slate-200">arunkumar991040@gmail.com</strong>
-              </p>
+              <div class="pt-2 text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>Platform: <strong class="text-slate-200">RESTROOS</strong></span>
+                <span>•</span>
+                <span>Category: <strong class="text-slate-200">Restaurant Management Platform</strong></span>
+                <span>•</span>
+                <span>Contact: <strong class="text-amber-200">arunkumar991040@gmail.com</strong></span>
+              </div>
             </div>
 
             <div class="lg:col-span-5">
-              <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="bg-white/95 backdrop-blur text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl shadow-black/30 border border-amber-200/60 space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">How RESTROOS Works</span>
-                    <h3 class="font-bold text-lg">4 Simple Steps</h3>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">How RESTROOS Works</span>
+                    <h3 class="font-extrabold text-xl text-slate-900 mt-0.5">4 Simple Steps</h3>
                   </div>
-                  <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dual-Action QR</span>
+                  <span class="text-xs bg-amber-50 text-amber-800 border border-amber-200 font-bold px-3 py-1 rounded-full">Dual-Action QR</span>
                 </div>
-                <ol class="space-y-3 text-sm">
-                  <li class="flex gap-3">
-                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
-                    <div><strong>Restaurant Request:</strong> Naya restaurant apni details bhar kar request bhejta hai.</div>
+                <ol class="space-y-3.5 text-sm">
+                  <li class="flex gap-3.5 items-start p-2.5 rounded-2xl bg-slate-50/90">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-xs mt-0.5">1</span>
+                    <div class="leading-snug"><strong class="text-slate-900">Restaurant Request:</strong> Naya restaurant apni details bhar kar request bhejta hai.</div>
                   </li>
-                  <li class="flex gap-3">
-                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
-                    <div><strong>Owner ID & Review Link:</strong> Restaurant name, owner ID/pass, aur Google Review link set hota hai.</div>
+                  <li class="flex gap-3.5 items-start p-2.5 rounded-2xl bg-slate-50/90">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-xs mt-0.5">2</span>
+                    <div class="leading-snug"><strong class="text-slate-900">Owner ID & Review Link:</strong> Restaurant name, owner ID/pass, aur Google Review link set hota hai.</div>
                   </li>
-                  <li class="flex gap-3">
-                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
-                    <div><strong>Action 1 — Smart Ordering:</strong> Guest table QR scan karke menu dekhta hai aur aasani se order place karta hai.</div>
+                  <li class="flex gap-3.5 items-start p-2.5 rounded-2xl bg-slate-50/90">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-xs mt-0.5">3</span>
+                    <div class="leading-snug"><strong class="text-slate-900">Action 1 — Smart Ordering:</strong> Guest table QR scan karke menu dekhta hai aur aasani se order place karta hai.</div>
                   </li>
-                  <li class="flex gap-3">
-                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
-                    <div><strong>Action 2 — Google Reviews:</strong> Guest ek tap mein 5-star experience chunte hue seedha restaurant ke Google Review page par jaata hai.</div>
+                  <li class="flex gap-3.5 items-start p-2.5 rounded-2xl bg-slate-50/90">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-xs mt-0.5">4</span>
+                    <div class="leading-snug"><strong class="text-slate-900">Action 2 — Google Reviews:</strong> Guest ek tap mein 5-star experience chunte hue seedha restaurant ke Google Review page par jaata hai.</div>
                   </li>
                 </ol>
               </div>
@@ -150,79 +173,79 @@
       </div>
 
       <!-- Pricing Section -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Simple & Transparent Plans</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">RESTROOS Setup & Care Pricing</h2>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">Simple & Transparent Plans</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-3 tracking-tight text-slate-900">RESTROOS Setup & Care Pricing</h2>
           <p class="text-slate-600 text-sm mt-2">
             Apne restaurant ke size ke hisaab se plan chunein. All prices exclude GST (18% if applicable).
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+          <div class="surface-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-slate-300 transition">
             <div>
-              <div class="text-xs font-bold uppercase text-slate-500">Plan 1 • Starter</div>
-              <h3 class="text-xl font-bold mt-1">Digital QR Menu Only</h3>
-              <div class="mt-4 flex items-baseline gap-1">
-                <span class="text-3xl font-extrabold">₹4,999</span>
-                <span class="text-xs text-slate-500">one-time setup</span>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Plan 1 • Starter</div>
+              <h3 class="text-xl font-extrabold mt-1 text-slate-900">Digital QR Menu Only</h3>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="text-3xl sm:text-4xl font-extrabold text-slate-900">₹4,999</span>
+                <span class="text-xs text-slate-500 font-medium">one-time setup</span>
               </div>
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                <li>✓ Digital mobile menu with Veg/Non-Veg tags</li>
-                <li>✓ Up to 10 Table QR codes ready to print</li>
-                <li>✓ Zero app install for customers</li>
-                <li>✓ Easy price & item updates</li>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Digital mobile menu with Veg/Non-Veg tags</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Up to 10 Table QR codes ready to print</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Zero app install for customers</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Easy price & item updates</li>
               </ul>
             </div>
             <button type="button" onclick="prefillOnboardingPlan('Plan 1 — Starter (₹4,999)')"
-                    class="mt-6 block w-full text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    class="mt-7 block w-full text-center bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer">
               Request Plan 1
             </button>
           </div>
 
-          <div class="bg-white rounded-2xl border-2 border-amber-500 p-6 shadow-lg flex flex-col justify-between relative">
-            <span class="absolute -top-3 right-5 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">
+          <div class="bg-white rounded-3xl border-2 border-amber-400 p-6 sm:p-7 shadow-xl shadow-amber-500/10 flex flex-col justify-between relative">
+            <span class="absolute -top-3.5 right-6 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase shadow-sm">
               Most Popular
             </span>
             <div>
-              <div class="text-xs font-bold uppercase text-amber-600">Plan 2 • Complete Setup</div>
-              <h3 class="text-xl font-bold mt-1">QR Ordering + Google Reviews + Owner Panel</h3>
-              <div class="mt-4 flex items-baseline gap-1">
-                <span class="text-3xl font-extrabold">₹24,999</span>
-                <span class="text-xs text-slate-500">one-time setup + training</span>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Plan 2 • Complete Setup</div>
+              <h3 class="text-xl font-extrabold mt-1 text-slate-900">QR Ordering + Google Reviews + Owner Panel</h3>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="text-3xl sm:text-4xl font-extrabold text-slate-900">₹24,999</span>
+                <span class="text-xs text-slate-500 font-medium">one-time setup + training</span>
               </div>
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                <li>✓ Dual-purpose Table QR: Ordering + Google Reviews</li>
-                <li>✓ Instant table order summary & order tracking</li>
-                <li>✓ Dish photos, discounts & direct quantity input</li>
-                <li>✓ Dedicated Owner Login & Restaurant Profile</li>
-                <li>✓ Platform Admin Onboarding & Credential Control</li>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Dual-purpose Table QR: Ordering + Google Reviews</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Instant table order summary & order tracking</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Dish photos, discounts & direct quantity input</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Dedicated Owner Login & Restaurant Profile</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Platform Admin Onboarding & Credential Control</li>
               </ul>
             </div>
             <button type="button" onclick="prefillOnboardingPlan('Plan 2 — Complete Setup (₹24,999)')"
-                    class="mt-6 block w-full text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    class="mt-7 block w-full text-center bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm shadow-md transition cursor-pointer">
               Request Complete Setup
             </button>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div class="surface-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-slate-300 transition">
             <div>
-              <div class="text-xs font-bold uppercase text-emerald-700">Plan 3 • Peace of Mind</div>
-              <h3 class="text-xl font-bold mt-1">Monthly Care & Support</h3>
-              <div class="mt-4 flex items-baseline gap-1">
-                <span class="text-3xl font-extrabold">₹2,499</span>
-                <span class="text-xs text-slate-500">/ month</span>
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Plan 3 • Peace of Mind</div>
+              <h3 class="text-xl font-extrabold mt-1 text-slate-900">Monthly Care & Support</h3>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="text-3xl sm:text-4xl font-extrabold text-slate-900">₹2,499</span>
+                <span class="text-xs text-slate-500 font-medium">/ month</span>
               </div>
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                <li>✓ Cloud hosting & SSL security</li>
-                <li>✓ Nightly automated database backups</li>
-                <li>✓ Up to 10 menu & price updates every month</li>
-                <li>✓ Priority support via arunkumar991040@gmail.com</li>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Cloud hosting & SSL security</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Nightly automated database backups</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Up to 10 menu & price updates every month</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Priority support via arunkumar991040@gmail.com</li>
               </ul>
             </div>
             <button type="button" onclick="prefillOnboardingPlan('Plan 3 — Care Plan (₹2,499/mo)')"
-                    class="mt-6 block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    class="mt-7 block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer">
               Request Care Plan
             </button>
           </div>
@@ -231,7 +254,7 @@
 
       <!-- NEW RESTAURANT DIGITAL ONBOARDING REQUEST FORM (SENDS TO arunkumar991040@gmail.com) -->
       <div id="onboarding-request-box" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg space-y-5">
+        <div class="surface-card rounded-3xl p-6 sm:p-9 space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">RESTROOS • Digital Onboarding Request</span>
             <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Apne Restaurant Ko Digital Banane Ki Request Bhejein</h2>
@@ -245,36 +268,36 @@
               <div>
                 <label for="req-rest-name" class="block font-bold text-slate-700 mb-1">Restaurant Name *</label>
                 <input id="req-rest-name" type="text" required placeholder="e.g. Spice Darbar Kitchen"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition" />
               </div>
               <div>
                 <label for="req-owner-name" class="block font-bold text-slate-700 mb-1">Owner Full Name *</label>
                 <input id="req-owner-name" type="text" required placeholder="e.g. Vikram Sharma"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition" />
               </div>
               <div>
                 <label for="req-contact-phone" class="block font-bold text-slate-700 mb-1">Owner Phone Number *</label>
                 <input id="req-contact-phone" type="text" required placeholder="e.g. 9876543210"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 font-mono transition" />
               </div>
               <div>
                 <label for="req-contact-email" class="block font-bold text-slate-700 mb-1">Owner / Restaurant Email *</label>
                 <input id="req-contact-email" type="email" required placeholder="owner@restaurant.com"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition" />
               </div>
               <div>
                 <label for="req-city" class="block font-bold text-slate-700 mb-1">City & State *</label>
                 <input id="req-city" type="text" required placeholder="e.g. Hyderabad, Telangana"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition" />
               </div>
               <div>
                 <label for="req-tables" class="block font-bold text-slate-700 mb-1">Approximate Tables Count</label>
                 <input id="req-tables" type="number" min="1" placeholder="e.g. 12"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition" />
               </div>
               <div>
                 <label for="req-plan" class="block font-bold text-slate-700 mb-1">Preferred Plan</label>
-                <select id="req-plan" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 outline-none focus:border-amber-500 bg-white">
+                <select id="req-plan" class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition">
                   <option value="Plan 2 — Complete Setup (₹24,999)">Plan 2 — Complete Setup (₹24,999)</option>
                   <option value="Plan 1 — Starter (₹4,999)">Plan 1 — Starter (₹4,999)</option>
                   <option value="Plan 3 — Care Plan (₹2,499/mo)">Plan 3 — Care Plan (₹2,499/mo)</option>
@@ -283,20 +306,20 @@
               <div>
                 <label for="req-upi" class="block font-bold text-slate-700 mb-1">Restaurant UPI ID (Optional)</label>
                 <input id="req-upi" type="text" placeholder="e.g. spicedarbar@upi"
-                       class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono" />
+                       class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 font-mono transition" />
               </div>
             </div>
 
             <div>
               <label for="req-review-link" class="block font-bold text-slate-700 mb-1">Google Review Link (Optional)</label>
               <input id="req-review-link" type="url" placeholder="https://g.page/r/..."
-                     class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-mono text-xs" />
+                     class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 font-mono text-xs transition" />
             </div>
 
             <div>
               <label for="req-notes" class="block font-bold text-slate-700 mb-1">Address / Menu & Setup Notes</label>
               <textarea id="req-notes" rows="3" placeholder="Address, cuisine type, ya koi extra requirement likhein..."
-                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500"></textarea>
+                        class="w-full border border-slate-200 bg-slate-50/50 rounded-xl px-3.5 py-2.5 outline-none focus:bg-white focus:border-amber-500 transition"></textarea>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -336,10 +359,10 @@
     <!-- ==================== TAB 2: GUEST MOBILE MENU (1. ORDERING + 2. GOOGLE REVIEWS) ==================== -->
     <section id="tab-guest" class="tab-section hidden">
       <div class="max-w-2xl mx-auto px-4 py-6 pb-32">
-        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-amber-900 text-white rounded-2xl p-5 shadow-lg border border-amber-500/30">
+        <div class="hero-mesh text-white rounded-3xl p-6 shadow-xl border border-amber-400/25">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1.5">
+              <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3 py-0.5 rounded-full text-xs font-semibold mb-2">
                 <span id="guest-table-badge">Table 1</span>
                 <span>•</span>
                 <span id="guest-zone-badge">Main Hall</span>
@@ -349,14 +372,14 @@
             </div>
             <div class="text-right no-print">
               <label for="table-select" class="block text-[10px] uppercase tracking-wider text-amber-200 mb-1">Table</label>
-              <select id="table-select" onchange="changeGuestTable(this.value)" class="bg-white/95 text-slate-900 text-xs font-bold rounded-lg px-2.5 py-1.5 outline-none"></select>
+              <select id="table-select" onchange="changeGuestTable(this.value)" class="bg-white/95 text-slate-900 text-xs font-bold rounded-xl px-2.5 py-1.5 outline-none"></select>
             </div>
           </div>
 
           <!-- 2 Core QR Actions Bar: 1. Order Food & 2. Google Review -->
           <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/10">
             <button type="button" onclick="scrollToMenuSection()"
-                    class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
+                    class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
               <span>1. Order Food</span>
             </button>
             <button type="button" onclick="scrollToGoogleReviewSection()"
@@ -368,13 +391,13 @@
 
         <div id="guest-menu-controls" class="mt-4 space-y-3">
           <input id="menu-search" type="text" oninput="renderGuestMenu()" placeholder="Search biryani, kebabs, chai..."
-                 class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+                 class="w-full bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-sm shadow-xs outline-none focus:border-amber-500" />
 
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex gap-1.5">
-              <button onclick="setDietFilter('ALL')" id="filter-ALL" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All</button>
-              <button onclick="setDietFilter('VEG')" id="filter-VEG" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">🟢 Veg Only</button>
-              <button onclick="setDietFilter('NONVEG')" id="filter-NONVEG" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">🔴 Non-Veg</button>
+              <button onclick="setDietFilter('ALL')" id="filter-ALL" class="diet-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer">All</button>
+              <button onclick="setDietFilter('VEG')" id="filter-VEG" class="diet-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 cursor-pointer">🟢 Veg Only</button>
+              <button onclick="setDietFilter('NONVEG')" id="filter-NONVEG" class="diet-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 cursor-pointer">🔴 Non-Veg</button>
             </div>
             <span class="text-xs text-slate-500">Inclusive of taxes</span>
           </div>
@@ -385,13 +408,13 @@
         <div id="guest-menu-list" class="mt-4 space-y-3"></div>
 
         <!-- ACTION 1 CHECKOUT: PLACE ORDER -->
-        <div id="checkout-box" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div id="checkout-box" class="mt-8 surface-card rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">QR Action #1 • Food Ordering</span>
-              <h2 class="font-extrabold text-base">Your Order Summary</h2>
+              <h2 class="font-extrabold text-base sm:text-lg">Your Order Summary</h2>
             </div>
-            <span id="checkout-table-label" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Table 1</span>
+            <span id="checkout-table-label" class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Table 1</span>
           </div>
 
           <div id="cart-items-container" class="space-y-2.5 text-sm">
@@ -401,10 +424,10 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Cooking Instructions (Optional)</label>
             <div class="flex flex-wrap gap-1.5 mb-2">
-              <button type="button" onclick="addQuickNote('Less spicy')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ Less spicy</button>
-              <button type="button" onclick="addQuickNote('Extra spicy')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ Extra spicy</button>
-              <button type="button" onclick="addQuickNote('No onion')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ No onion</button>
-              <button type="button" onclick="addQuickNote('Serve together')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full">+ Serve together</button>
+              <button type="button" onclick="addQuickNote('Less spicy')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full cursor-pointer">+ Less spicy</button>
+              <button type="button" onclick="addQuickNote('Extra spicy')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full cursor-pointer">+ Extra spicy</button>
+              <button type="button" onclick="addQuickNote('No onion')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full cursor-pointer">+ No onion</button>
+              <button type="button" onclick="addQuickNote('Serve together')" class="text-[11px] bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full cursor-pointer">+ Serve together</button>
             </div>
             <input id="order-note" type="text" placeholder="e.g. Less spicy, extra raita..."
                    class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs outline-none focus:border-amber-500" />
@@ -449,7 +472,7 @@
         </div>
 
         <!-- ACTION 2: GOOGLE REVIEW BOOSTER CARD -->
-        <div id="google-review-box" class="mt-6 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl border border-amber-400/40 p-5 shadow-lg space-y-4">
+        <div id="google-review-box" class="mt-6 hero-mesh text-white rounded-3xl border border-amber-400/35 p-6 shadow-xl space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">QR Action #2 • Google Reviews</span>
@@ -472,7 +495,7 @@
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <a id="guest-google-review-btn" href="#" target="_blank" rel="noopener"
-               class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm text-center shadow transition">
+               class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm text-center shadow transition">
               Write Google Review Now ↗
             </a>
             <button type="button" onclick="copySuggestedReview()"
@@ -484,7 +507,7 @@
         </div>
       </div>
 
-      <div id="sticky-cart-bar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900 text-white px-4 py-3 shadow-2xl border-t border-slate-800">
+      <div id="sticky-cart-bar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur text-white px-4 py-3 shadow-2xl border-t border-slate-800">
         <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
           <div>
             <div id="sticky-cart-count" class="text-xs text-amber-400 font-bold">0 items selected</div>
@@ -492,7 +515,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button onclick="document.getElementById('checkout-box').scrollIntoView({behavior:'smooth'})"
-                    class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl">
+                    class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl cursor-pointer">
               Review
             </button>
             <button onclick="placeOrder()"
@@ -507,19 +530,19 @@
     <!-- ==================== TAB 3: QR CODE & TABLE STAND STUDIO ==================== -->
     <section id="tab-qr" class="tab-section hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-extrabold">Attractive Dual-Purpose Table QR Studio (Ordering + Google Reviews)</h2>
+              <h2 class="text-xl font-extrabold text-slate-900">Attractive Dual-Purpose Table QR Studio (Ordering + Google Reviews)</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
                 Active restaurant (<strong id="qr-rest-name">Restaurant</strong>) ke liye premium table QR stand cards generate aur print karein. Ek hi scan se <strong>1. Ordering</strong> aur <strong>2. Google Review</strong> dono ka access milta hai.
               </p>
             </div>
             <div class="flex gap-2">
-              <button onclick="addNewTable()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+              <button onclick="addNewTable()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
                 + Add Table
               </button>
-              <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm">
+              <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
                 Print All QRs
               </button>
             </div>
@@ -531,7 +554,7 @@
               <div class="flex gap-2">
                 <input id="base-url-input" type="text" oninput="renderTablesGrid()"
                        class="flex-1 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono bg-slate-50" />
-                <button onclick="resetToCurrentUrl()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap">
+                <button onclick="resetToCurrentUrl()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap cursor-pointer">
                   Use Current URL
                 </button>
               </div>
@@ -554,10 +577,10 @@
     <!-- ==================== TAB 4: RESTAURANT OWNER PANEL (AUTH REQUIRED) ==================== -->
     <section id="tab-owner" class="tab-section hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="surface-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
-            <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5">Owner Panel</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">RESTROOS • Restaurant Owner Panel</span>
+            <h2 id="owner-panel-title" class="text-2xl font-extrabold mt-0.5 text-slate-900">Owner Panel</h2>
             <p id="owner-panel-sub" class="text-xs sm:text-sm text-slate-600 mt-1">
               Aapke restaurant ki details, Google Review link, menu, food photos, discounts, aur stock yahan load hain.
             </p>
@@ -570,10 +593,10 @@
         </div>
 
         <!-- Restaurant Profile & Credentials Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h3 class="font-extrabold text-base sm:text-lg">My Restaurant Details & Credentials</h3>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900">My Restaurant Details & Credentials</h3>
               <p class="text-xs text-slate-500">Login karte hi aapke restaurant ki profile aur Google Review link yahan dikhti hain.</p>
             </div>
             <span id="owner-status-pill" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Active</span>
@@ -624,25 +647,25 @@
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="surface-card p-5 rounded-2xl">
             <div class="text-xs text-slate-500 font-semibold">Orders Logged</div>
-            <div id="kpi-orders" class="text-2xl font-extrabold mt-1">0</div>
+            <div id="kpi-orders" class="text-2xl font-extrabold mt-1 text-slate-900">0</div>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="surface-card p-5 rounded-2xl">
             <div class="text-xs text-slate-500 font-semibold">Total Order Value</div>
             <div id="kpi-sales" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</div>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="surface-card p-5 rounded-2xl">
             <div class="text-xs text-slate-500 font-semibold">Active Tables</div>
-            <div id="kpi-tables" class="text-2xl font-extrabold mt-1">0</div>
+            <div id="kpi-tables" class="text-2xl font-extrabold mt-1 text-slate-900">0</div>
           </div>
         </div>
 
         <!-- ADD NEW MENU ITEM WITH ORIGINAL PRICE, DISCOUNT % & FOOD IMAGE UPLOAD -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-extrabold text-lg">Add New Menu Item, Discount & Dish Photo</h3>
+              <h3 class="font-extrabold text-lg text-slate-900">Add New Menu Item, Discount & Dish Photo</h3>
               <p class="text-xs text-slate-500">Original Price (₹) aur Discount % daalein — final price automatically calculate hoga aur guest menu mein strike-through price + OFF badge ke saath dikhega.</p>
             </div>
           </div>
@@ -684,7 +707,7 @@
                   ✕
                 </button>
               </div>
-              <button onclick="addNewDish()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">
+              <button onclick="addNewDish()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">
                 + Add
               </button>
             </div>
@@ -692,10 +715,10 @@
         </div>
 
         <!-- MANAGE MENU, PHOTOS, DISCOUNTS & STOCK -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="surface-card rounded-3xl p-6">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="font-extrabold text-lg">Manage Menu, Photos, Discounts & Stock</h3>
-            <button onclick="resetAllDemoData()" class="text-xs text-rose-600 hover:underline font-semibold">Reset Default Demo Data</button>
+            <h3 class="font-extrabold text-lg text-slate-900">Manage Menu, Photos, Discounts & Stock</h3>
+            <button onclick="resetAllDemoData()" class="text-xs text-rose-600 hover:underline font-semibold cursor-pointer">Reset Default Demo Data</button>
           </div>
           <input id="row-dish-photo-input" type="file" accept="image/*" onchange="handleRowDishImageUpload(event)" class="hidden" />
           <div class="overflow-x-auto">
@@ -720,9 +743,9 @@
     <!-- ==================== TAB 6: PLATFORM ADMIN PANEL (AUTH REQUIRED) ==================== -->
     <section id="tab-admin" class="tab-section hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="hero-mesh text-white rounded-3xl p-6 shadow-lg flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">RESTROOS • Super / Platform Admin Control</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">RESTROOS • Super / Platform Admin Control</span>
             <h2 class="text-2xl font-extrabold mt-0.5">Restaurants, Owner IDs & Google Reviews</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
               Yahan se aap naya restaurant create karte waqt sabhi details + login ID/password + Google Review link set kar sakte hain.
@@ -739,9 +762,9 @@
         </div>
 
         <!-- Create New Restaurant + Full Owner Details -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="surface-card rounded-3xl p-6 space-y-4">
           <div>
-            <h3 class="text-lg font-extrabold">Create New Restaurant & Owner Credentials (Fill All Details)</h3>
+            <h3 class="text-lg font-extrabold text-slate-900">Create New Restaurant & Owner Credentials (Fill All Details)</h3>
             <p class="text-xs text-slate-500">Naye restaurant ki profile, login credentials aur Google Review link yahan se banayein.</p>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
@@ -792,17 +815,17 @@
           </div>
           <div class="flex items-center justify-between pt-2">
             <span id="admin-create-msg" class="text-xs font-bold text-emerald-700 hidden">✓ New restaurant & owner account created!</span>
-            <button onclick="createNewRestaurant()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer ml-auto">
+            <button onclick="createNewRestaurant()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer ml-auto">
               + Create Restaurant & Owner Account
             </button>
           </div>
         </div>
 
         <!-- Edit Selected Restaurant Full Details + Owner Credentials Form -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="surface-card rounded-3xl p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h3 class="text-lg font-extrabold">Edit Existing Restaurant Details & Owner Credentials</h3>
+              <h3 class="text-lg font-extrabold text-slate-900">Edit Existing Restaurant Details & Owner Credentials</h3>
               <p class="text-xs text-slate-500">Kisi bhi restaurant ki detail, Google Review link, ya login ID/password yahan se update karein.</p>
             </div>
             <div class="flex items-center gap-2">
@@ -878,8 +901,8 @@
         </div>
 
         <!-- All Restaurants Directory Table -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="text-lg font-extrabold mb-4">All Restaurants & Owner Credentials Directory</h3>
+        <div class="surface-card rounded-3xl p-6">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4">All Restaurants & Owner Credentials Directory</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="border-b border-slate-200 text-slate-500">
@@ -908,7 +931,7 @@
           <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">RESTROOS • Protected Access</span>
           <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900">Panel Login</h3>
         </div>
-        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none px-2">✕</button>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none px-2 cursor-pointer">✕</button>
       </div>
 
       <p id="auth-modal-desc" class="text-xs text-slate-600">
@@ -935,7 +958,7 @@
           <button type="button" onclick="closeAuthModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl text-xs cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
+          <button type="submit" class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
             Login & Unlock
           </button>
         </div>
@@ -944,7 +967,7 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 no-print">
+  <footer class="bg-white border-t border-slate-200/80 py-5 px-4 text-center text-xs text-slate-500 no-print">
     <div>
       <strong>RESTROOS</strong> • Restaurant Management Platform • Manage Smart. Serve Better. Grow Faster. •
       <a href="mailto:arunkumar991040@gmail.com" class="text-amber-700 font-bold hover:underline">arunkumar991040@gmail.com</a>
@@ -953,7 +976,7 @@
 
   <!-- ATTRACTIVE DUAL-ACTION QR STAND CARD MODAL (1. ORDERING + 2. GOOGLE REVIEWS) -->
   <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-amber-950 text-white rounded-3xl max-w-sm w-full p-6 text-center border-2 border-amber-400 shadow-2xl space-y-4">
+    <div class="hero-mesh text-white rounded-3xl max-w-sm w-full p-6 text-center border-2 border-amber-400 shadow-2xl space-y-4">
       <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
         <span>RESTROOS SMART STAND</span>
       </div>
@@ -969,7 +992,7 @@
       </div>
 
       <div>
-        <span id="modal-table-title" class="inline-block bg-amber-500 text-slate-950 text-xl font-extrabold px-4 py-1 rounded-full shadow">
+        <span id="modal-table-title" class="inline-block bg-amber-400 text-slate-950 text-xl font-extrabold px-4 py-1 rounded-full shadow">
           Table 1
         </span>
         <p id="modal-table-sub" class="text-xs text-slate-300 mt-1.5 font-medium">Main Hall • 4 Seats</p>
@@ -988,7 +1011,7 @@
       </div>
 
       <div class="flex gap-2 pt-1 no-print">
-        <button onclick="window.print()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
+        <button onclick="window.print()" class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
           Print Stand Card
         </button>
         <button onclick="closeQrModal()" class="flex-1 bg-white/15 hover:bg-white/25 text-white font-semibold py-2.5 rounded-xl text-xs cursor-pointer">
@@ -1586,11 +1609,11 @@
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         if (btn.dataset.tab === tabName) {
-          btn.classList.add("bg-amber-500", "text-slate-950");
-          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+          btn.classList.add("bg-white", "text-slate-950", "shadow-xs");
+          btn.classList.remove("text-slate-600", "hover:text-slate-900");
         } else {
-          btn.classList.remove("bg-amber-500", "text-slate-950");
-          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+          btn.classList.remove("bg-white", "text-slate-950", "shadow-xs");
+          btn.classList.add("text-slate-600", "hover:text-slate-900");
         }
       });
 
@@ -1637,8 +1660,8 @@
       ["ALL", "VEG", "NONVEG"].forEach(f => {
         const btn = document.getElementById("filter-" + f);
         btn.className = f === filter
-          ? "diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white"
-          : "diet-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700";
+          ? "diet-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer"
+          : "diet-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 cursor-pointer";
       });
       renderGuestMenu();
     }
@@ -1649,8 +1672,8 @@
       const container = document.getElementById("category-tabs");
       container.innerHTML = cats.map(c => `
         <button onclick="selectCategory('${c.replace(/'/g, "\\'")}')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
-            activeCategory === c ? "bg-amber-500 text-slate-950" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+            activeCategory === c ? "bg-amber-400 text-slate-950 shadow-xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
           }">
           ${c}
         </button>
@@ -1676,7 +1699,7 @@
 
       const list = document.getElementById("guest-menu-list");
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">Koi dish nahi mili. Filter change karke dekhein.</div>`;
+        list.innerHTML = `<div class="surface-card rounded-2xl p-6 text-center text-xs text-slate-500">Koi dish nahi mili. Filter change karke dekhein.</div>`;
         return;
       }
 
@@ -1686,7 +1709,7 @@
         const finalPrice = getDiscountedPrice(item);
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-3 ${!item.inStock ? 'opacity-60' : ''}">
+          <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3 transition hover:border-amber-300/70 ${!item.inStock ? 'opacity-60' : ''}">
             <div class="flex items-start gap-3 min-w-0">
               ${item.image ? `
                 <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0" />
@@ -1709,16 +1732,16 @@
                 <span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-3 py-1.5 rounded-xl">Out of Stock</span>
               ` : qty === 0 ? `
                 <button onclick="updateCart(${item.id}, 1)"
-                  class="bg-amber-50 hover:bg-amber-500 text-amber-800 hover:text-slate-950 border border-amber-300 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer">
+                  class="bg-amber-50 hover:bg-amber-400 text-amber-900 hover:text-slate-950 border border-amber-300 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer">
                   + ADD
                 </button>
               ` : `
-                <div class="inline-flex items-center bg-amber-500 text-slate-950 rounded-xl font-extrabold text-xs overflow-hidden shadow-sm">
-                  <button onclick="updateCart(${item.id}, -1)" class="px-2.5 py-1.5 hover:bg-amber-400 cursor-pointer">−</button>
+                <div class="inline-flex items-center bg-amber-400 text-slate-950 rounded-xl font-extrabold text-xs overflow-hidden shadow-sm">
+                  <button onclick="updateCart(${item.id}, -1)" class="px-2.5 py-1.5 hover:bg-amber-300 cursor-pointer">−</button>
                   <input type="number" min="0" max="999" value="${qty}" aria-label="Quantity for ${item.name}"
                          onchange="setCartQty(${item.id}, this.value)"
-                         class="w-11 text-center bg-white text-slate-950 font-extrabold text-xs py-1 outline-none border-y border-amber-500" />
-                  <button onclick="updateCart(${item.id}, 1)" class="px-2.5 py-1.5 hover:bg-amber-400 cursor-pointer">+</button>
+                         class="w-11 text-center bg-white text-slate-950 font-extrabold text-xs py-1 outline-none border-y border-amber-400" />
+                  <button onclick="updateCart(${item.id}, 1)" class="px-2.5 py-1.5 hover:bg-amber-300 cursor-pointer">+</button>
                 </div>
               `}
             </div>
@@ -1880,9 +1903,9 @@
       grid.innerHTML = r.tables.map(t => {
         const tableUrl = `${cleanBase}?table=${t.number}`;
         return `
-          <div class="bg-gradient-to-b from-slate-900 to-slate-800 text-white rounded-2xl border border-amber-400/40 p-4 shadow-md flex flex-col items-center text-center space-y-3">
+          <div class="hero-mesh text-white rounded-3xl border border-amber-400/35 p-4 shadow-lg flex flex-col items-center text-center space-y-3">
             <div class="w-full flex items-center justify-between text-xs">
-              <span class="bg-amber-500 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">Table ${t.number}</span>
+              <span class="bg-amber-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">Table ${t.number}</span>
               <span class="text-slate-300 text-[11px]">${t.zone} • ${t.seats} seats</span>
             </div>
             <div class="p-2.5 bg-white rounded-2xl shadow-inner qr-scan-frame">
@@ -1894,7 +1917,7 @@
             </div>
             <div class="w-full grid grid-cols-2 gap-2 pt-0.5 no-print">
               <button onclick="openQrModal(${t.number}, '${tableUrl.replace(/'/g, "\\'")}')"
-                class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold py-2 rounded-xl cursor-pointer">
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold py-2 rounded-xl cursor-pointer">
                 Stand Card
               </button>
               <button onclick="openGuestTable(${t.number})"
@@ -2296,8 +2319,8 @@
               <div class="text-slate-500">${r.plan || '—'}</div>
             </td>
             <td class="py-3 text-right space-x-2 whitespace-nowrap">
-              <button onclick="selectActiveRestaurant('${r.id}'); loadRestaurantIntoAdminForm('${r.id}');" class="text-xs font-bold text-amber-700 hover:underline">Select & Edit</button>
-              <button onclick="selectActiveRestaurant('${r.id}'); switchTab('owner');" class="text-xs font-bold text-blue-700 hover:underline">Owner Panel</button>
+              <button onclick="selectActiveRestaurant('${r.id}'); loadRestaurantIntoAdminForm('${r.id}');" class="text-xs font-bold text-amber-700 hover:underline cursor-pointer">Select & Edit</button>
+              <button onclick="selectActiveRestaurant('${r.id}'); switchTab('owner');" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">Owner Panel</button>
             </td>
           </tr>
         `;
